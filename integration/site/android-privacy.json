@@ -1,0 +1,32 @@
+{
+  "id": "android-closed-beta",
+  "title": "FinBuddy for Android · closed beta",
+  "paragraphs": [
+    "FinBuddy for Android lets you use a private ledger on this phone or explore sample records. Google sign-in is optional. Version 1.0.1 added personal account sync. Version 1.1.1 adds shared profiles, invitations and member permissions.",
+    "Choose Use on this device to keep your ledger and saved receipts on this phone. FinBuddy encrypts them with a key held in Android Keystore. Signing in later leaves those records on this device and does not upload them. Appearance settings, including your choice of app icon, stay on the phone. The icon can follow the active profile’s colour or use a colour you choose. Changes to the sample household clear when you leave it.",
+    "Choose Continue with Google to use your existing Google Account. The first sign-in can create a FinBuddy account. Firebase Authentication handles sign-in, receives account information such as your email address, name and profile photo when available, and keeps a session on the phone. Google receives technical information such as your IP address and app version to operate and protect sign-in.",
+    "When you sign in, FinBuddy uses your account ID to retrieve and save records, notes, labels, receipts and plans through Google Firebase and the FinBuddy API. Home uses the device clock and the first part of your display name for a greeting. FinBuddy can fetch your profile photo from Google and show it during your session. It remembers the selected profile on this phone for each account.",
+    "Personal records stay with your signed-in account. In a Household or Business profile, members can see records and receipts for the tools the owner shares. Members with edit access can change those records. Contributions may show the contributor’s name. An invitation stores the recipient’s email address, role, selected tools and expiry. Owners can cancel invitations, change access, remove members or archive a profile. Members can leave. Community publishing and developer token controls remain on the website.",
+    "Scanning is optional. You can take a photo or choose an image or PDF. Google ML Kit reads the file on the phone and suggests expense details. If you save an expense while signed in, FinBuddy uploads the fields you keep and any attached file to the selected profile. Choose Clear file before saving to keep the suggestions without uploading the new file. FinBuddy may keep temporary copies in its private cache while importing or viewing a receipt.",
+    "Google ML Kit sends technical and usage information to Google over HTTPS for diagnostics, analytics and abuse prevention. This can include an installation identifier, app version, device and operating system details, image dimensions and format, recognition events, errors and processing times. The browser analytics preference applies only to the browser.",
+    "Starting in version 1.2.0, you can turn on SMS expense import for new INR spending alerts from supported banks, cards and UPI services. Android asks for SMS permission after you enable import. FinBuddy checks incoming texts on this device, including in the background, and adds an expense when it recognises a payment. If Android removes access, imports pause and FinBuddy shows how to restore permission. Turn off import in Settings to stop checking new texts.",
+    "FinBuddy attaches the matching text, sender and time to the expense and keeps that copy encrypted on this phone. You can view or remove the copy in Expense details. Private offline imports stay on this phone. In Android versions with profile-specific SMS import, signed-in imports sync the amount, date, category, recognised merchant and payment method to the selected profile. People with Expenses access to that profile can see these fields. FinBuddy records an installation identifier and the account and profile assignment to allow one importing phone per profile. Turn off imports on the assigned phone before enabling them on another phone.",
+    "In Android versions with Import earlier SMS, you can choose a date range and grant Android permission to read messages already in your inbox. FinBuddy scans on this phone when you choose Scan messages. When you import recognised payment alerts, FinBuddy skips an alert if its amount matches an expense in the selected ledger. The results page shows which alerts were imported and why each skipped alert was left out.",
+    "You can also turn on Usage diagnostics in More → Settings → Privacy in FinBuddy. Dynatrace receives app and device information, app activity and the results of SMS permission and import actions. These diagnostics exclude SMS contents, senders, and expense details. Usage diagnostics is off until you enable it and can be turned off at any time.",
+    "You can edit or delete individual records in the app. Clearing app storage or uninstalling FinBuddy erases the device ledger, local copies of receipts, cache and preferences. Original files in other apps remain under your control. The maintainer cannot recover your device ledger. Sign out on a shared phone. Signing out or uninstalling leaves your cloud records intact."
+  ],
+  "links": [
+    [
+      "Request FinBuddy account and data deletion",
+      "#your-choices"
+    ],
+    [
+      "How Google ML Kit processes data",
+      "https://developers.google.com/ml-kit/terms"
+    ],
+    [
+      "ML Kit data disclosures for Android",
+      "https://developers.google.com/ml-kit/android-data-disclosure"
+    ]
+  ]
+}

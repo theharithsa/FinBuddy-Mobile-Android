@@ -15,6 +15,7 @@ This checkout builds the Kotlin and Jetpack Compose client with package `app.myf
 | Firebase and shared API | [Repository.kt](../../app/src/main/java/app/myfinbuddy/android/Repository.kt), [DataPersonal.kt](../../app/src/main/java/app/myfinbuddy/android/DataPersonal.kt), [DataTransport.kt](../../app/src/main/java/app/myfinbuddy/android/DataTransport.kt) |
 | Ledger and planning logic | [Domain.kt](../../app/src/main/java/app/myfinbuddy/android/Domain.kt), [PlanMath.kt](../../app/src/main/java/app/myfinbuddy/android/PlanMath.kt) |
 | SMS permissions and expense import | [SMS import contract](references/sms-import.md) |
+| Hosted Android API, beta page, and disclosure | [Hosted Android source](../../integration/README.md) |
 | Receipt recognition and files | [LedgerRecognition.kt](../../app/src/main/java/app/myfinbuddy/android/LedgerRecognition.kt), [LedgerFiles.kt](../../app/src/main/java/app/myfinbuddy/android/LedgerFiles.kt) |
 | Appearance and launcher aliases | [AppIcons.kt](../../app/src/main/java/app/myfinbuddy/android/AppIcons.kt), [AndroidManifest.xml](../../app/src/main/AndroidManifest.xml) |
 
@@ -22,4 +23,4 @@ Google Credential Manager and Firebase Auth establish a signed-in session. Perso
 
 Private records and attachments are encrypted locally using Android Keystore. Keep the private ledger independent of cloud sign-in and the sample workspace. Verify a same-package update over a prior test installation to check data retention. An uninstall or storage reset removes private data.
 
-For device tests, use [project-testing](../project-testing/SKILL.md). For changes to telemetry or distribution, use [project-observability](../project-observability/SKILL.md) or [project-deployment](../project-deployment/SKILL.md). The [web repository](https://github.com/theharithsa/finbuddy) owns the server-side access and data contracts consumed by the app.
+For device tests, use [project-testing](../project-testing/SKILL.md). For changes to telemetry or distribution, use [project-observability](../project-observability/SKILL.md) or [project-deployment](../project-deployment/SKILL.md). The [web repository](https://github.com/theharithsa/finbuddy) owns shared server-side access, data contracts, and hosting. It consumes the Android-specific API and website source from a pinned revision of this repository. [Android work history](references/work-history.md)

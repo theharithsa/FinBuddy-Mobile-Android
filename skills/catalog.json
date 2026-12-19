@@ -74,6 +74,7 @@
       "sourcePaths": [
         "app",
         "gradle",
+        "integration",
         "tools/build-local.sh"
       ],
       "entrypoints": [
@@ -87,6 +88,7 @@
         "app/build.gradle",
         "app/src/main/AndroidManifest.xml",
         "app/src/main/java/app/myfinbuddy/android/DataContract.kt",
+        "integration/api/src/android/routes.ts",
         "skills/service-android/references/sms-import.md"
       ],
       "testCommands": [
