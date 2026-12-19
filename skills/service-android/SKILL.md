@@ -24,3 +24,9 @@ Google Credential Manager and Firebase Auth establish a signed-in session. Perso
 Private records and attachments are encrypted locally using Android Keystore. Keep the private ledger independent of cloud sign-in and the sample workspace. Verify a same-package update over a prior test installation to check data retention. An uninstall or storage reset removes private data.
 
 For device tests, use [project-testing](../project-testing/SKILL.md). For changes to telemetry or distribution, use [project-observability](../project-observability/SKILL.md) or [project-deployment](../project-deployment/SKILL.md). The [web repository](https://github.com/theharithsa/finbuddy) owns shared server-side access, data contracts, and hosting. It consumes the Android-specific API and website source from a pinned revision of this repository. [Android work history](references/work-history.md)
+
+## Pull request checks
+
+The required FinBuddy Android job aggregates a debug APK, minified unsigned release bundle, debug and release lint, JVM tests and isolated emulator journeys. CI runs the named sample, permission-denial and offline ledger tests without production services. Keep the selected journey IDs and output paths in [the CI config](../../.github/android-pr.json) synchronized with the tests. Inspect the tested commit and check receipts before reporting passage.
+
+The [default branch ruleset](../../.github/rulesets/default-branch.json) names the five Android check contexts and their verified GitHub Actions producer. Verify the effective rules on GitHub after a checked workflow is merged.

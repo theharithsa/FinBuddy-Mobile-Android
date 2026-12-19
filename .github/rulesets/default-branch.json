@@ -29,7 +29,12 @@
         "required_status_checks": [
           { "context": "FinBuddy skills", "integration_id": 15368 },
           { "context": "FinBuddy Android", "integration_id": 15368 },
-          { "context": "GitGuardian Security Checks", "integration_id": 46505 }
+          { "context": "GitGuardian Security Checks", "integration_id": 46505 },
+          { "context": "FinBuddy Android debug apk", "integration_id": 15368 },
+          { "context": "FinBuddy Android release bundle", "integration_id": 15368 },
+          { "context": "FinBuddy Android release lint", "integration_id": 15368 },
+          { "context": "FinBuddy Android jvm tests", "integration_id": 15368 },
+          { "context": "FinBuddy Android emulator flows", "integration_id": 15368 }
         ]
       }
     }

@@ -1,0 +1,26 @@
+{
+  "gradleRoot": ".",
+  "module": ":app",
+  "java": "25",
+  "compileSdk": "37.0",
+  "buildTools": "36.0.0",
+  "emulatorApi": "35",
+  "debugVariant": "Debug",
+  "releaseVariant": "Release",
+  "reports": {
+    "debug apk": "app/build/outputs/apk/debug/*.apk",
+    "release bundle": "app/build/outputs/bundle/release/*.aab",
+    "mapping": "app/build/outputs/mapping/release/mapping.txt",
+    "release lint": "app/build/reports/lint-results-release.xml",
+    "jvm tests": "app/build/test-results/testDebugUnitTest/TEST-*.xml",
+    "emulator flows": "app/build/outputs/androidTest-results/connected/**/TEST-*.xml"
+  },
+  "flows": {
+    "launch": "app.myfinbuddy.android.WorkspaceTest#fontPickerAndRecreation",
+    "navigation": "app.myfinbuddy.android.PlanDeviceTest#budgetsExcludeUnbudgetedSpendingAndOpenFilteredLedger",
+    "create-edit-save-reopen": "app.myfinbuddy.android.SmsDeviceTest#privateImportAndConcurrentEditPersistAndRemovingTheAttachmentKeepsTheExpense",
+    "denied-or-invalid": "app.myfinbuddy.android.SmsDeviceTest#missingPermissionPausesAndPreservesTheSelectedLedger",
+    "offline-recovery": "app.myfinbuddy.android.WorkspaceTest#encryptedWorkspaceReopensWithAttachment",
+    "sample-create-expense": "app.myfinbuddy.android.WorkspaceTest#animatedExpenseEntryChangesBalance"
+  }
+}
