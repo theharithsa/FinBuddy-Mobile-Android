@@ -49,8 +49,8 @@ jobs:
           distribution: temurin
           java-version: '25'
           cache: gradle
-      - name: Install the Android platform
-        run: sdkmanager 'platforms;android-37.0'
+      - name: Verify the hosted Android platform
+        run: test -r "$ANDROID_HOME/platforms/android-37.0/android.jar"
       - name: Run tests, lint and packaging
         run: >-
           sh ./gradlew --no-daemon --console=plain
