@@ -1,0 +1,15 @@
+# Android work history
+
+Track Android work in the [FinBuddy Android repository](https://github.com/theharithsa/FinBuddy-Mobile-Android/issues) and the [Android project](https://github.com/users/theharithsa/projects/7). The original FinBuddy URLs redirect for transferred issues. The pull requests below remain the review and deployment records in the shared FinBuddy repository.
+
+| Android issue | Original FinBuddy issue | Original pull requests |
+| --- | --- | --- |
+| [#3](https://github.com/theharithsa/FinBuddy-Mobile-Android/issues/3) · One importing phone per profile | [#267](https://github.com/theharithsa/finbuddy/issues/267) | [Implementation #268](https://github.com/theharithsa/finbuddy/pull/268) · [Promotion #270](https://github.com/theharithsa/finbuddy/pull/270) |
+| [#4](https://github.com/theharithsa/FinBuddy-Mobile-Android/issues/4) · Local storage and receipt scanning disclosure | [#252](https://github.com/theharithsa/finbuddy/issues/252) | [#253](https://github.com/theharithsa/finbuddy/pull/253) · [#254](https://github.com/theharithsa/finbuddy/pull/254) |
+| [#5](https://github.com/theharithsa/FinBuddy-Mobile-Android/issues/5) · Google sign-in and account deletion disclosure | [#255](https://github.com/theharithsa/finbuddy/issues/255) | [#256](https://github.com/theharithsa/finbuddy/pull/256) · [#257](https://github.com/theharithsa/finbuddy/pull/257) |
+| [#6](https://github.com/theharithsa/FinBuddy-Mobile-Android/issues/6) · Shared profile and receipt disclosure | [#258](https://github.com/theharithsa/finbuddy/issues/258) | [#259](https://github.com/theharithsa/finbuddy/pull/259) · [#260](https://github.com/theharithsa/finbuddy/pull/260) |
+| [#7](https://github.com/theharithsa/FinBuddy-Mobile-Android/issues/7) · Android 1.2.0 SMS and diagnostics disclosure | [#261](https://github.com/theharithsa/finbuddy/issues/261) | [#262](https://github.com/theharithsa/finbuddy/pull/262) · [#263](https://github.com/theharithsa/finbuddy/pull/263) |
+| [#8](https://github.com/theharithsa/FinBuddy-Mobile-Android/issues/8) · Android beta signup page | [#264](https://github.com/theharithsa/finbuddy/issues/264) | [#265](https://github.com/theharithsa/finbuddy/pull/265) · [#266](https://github.com/theharithsa/finbuddy/pull/266) |
+| [#9](https://github.com/theharithsa/FinBuddy-Mobile-Android/issues/9) · Import earlier SMS with amount matching | [#269](https://github.com/theharithsa/finbuddy/issues/269) | [#268](https://github.com/theharithsa/finbuddy/pull/268) · [#270](https://github.com/theharithsa/finbuddy/pull/270) |
+
+Project drafts for the [1.1.1 baseline](https://github.com/theharithsa/FinBuddy-Mobile-Android/issues/10) and physical checks for [Google sign-in](https://github.com/theharithsa/FinBuddy-Mobile-Android/issues/11), [in-place upgrades](https://github.com/theharithsa/FinBuddy-Mobile-Android/issues/12), [receipts](https://github.com/theharithsa/FinBuddy-Mobile-Android/issues/13) and [launcher icons](https://github.com/theharithsa/FinBuddy-Mobile-Android/issues/14) are now repository issues on the same board.
