@@ -1,8 +1,8 @@
 # FinBuddy for Android
 
-[Join the closed beta](https://groups.google.com/g/finbuddy-android-closed-beta) · [1.1.1 release status](artifacts/play-review/1.1.1/Release-status.md) · [Icon gallery](artifacts/FinBuddy-App-Icons.png) · [Watch the new launch and profile switcher](artifacts/FinBuddy-1.1.0-Walkthrough.mp4) · [See the original design review](design/Review.md)
+[Join the closed beta](https://groups.google.com/g/finbuddy-android-closed-beta) · [FinBuddy for Android](https://myfinbuddy.app/android) · [Original design review](design/Review.md) · [Contributing and project skills](skills/README.md)
 
-FinBuddy is a Kotlin and Jetpack Compose app for Android 8.0 and later. The [1.1.0 walkthrough](artifacts/FinBuddy-1.1.0-Walkthrough.mp4) shows an Android emulator opening a test account, switching from Personal to a shared household and managing profiles. The name and records are fictional. The recording uses a simulated network delay and the initials fallback for an account without a photo.
+FinBuddy is a Kotlin and Jetpack Compose app for Android 8.0 and later. The maintainer's 1.1.0 walkthrough in `artifacts/FinBuddy-1.1.0-Walkthrough.mp4` shows an Android emulator opening a test account, switching from Personal to a shared household and managing profiles. The name and records are fictional. The recording uses a simulated network delay and the initials fallback for an account without a photo.
 
 ## Category icons and SMS expense import
 
@@ -16,16 +16,16 @@ Choose **Import earlier SMS** from the same settings page to review supported pa
 
 A one-time history scan works independently of automatic import. If a signed-in profile already uses another phone for SMS import, release that assignment before scanning on this phone.
 
-See the [1.2.0 release record](artifacts/Play-1.2.0.md) for the original SMS rollout and its Google Play permission review.
+The maintainer's 1.2.0 release record in `artifacts/Play-1.2.0.md` covers the original SMS rollout and its Google Play permission review.
 
 ## App icons in 1.1.1
 
-Open **More → Settings → App icon**. Preview Classic, Porcelain or Origami on the landscape and tap **Apply icon**. Closing the sheet discards your preview. [Watch the picker and Android launcher](artifacts/FinBuddy-1.1.1-Icons.mp4).
+Open **More → Settings → App icon**. Preview Classic, Porcelain or Origami on the landscape and tap **Apply icon**. Closing the sheet discards your preview. The maintainer's recording in `artifacts/FinBuddy-1.1.1-Icons.mp4` shows the picker and launcher.
 
 * **Match accent** is on by default. Your launcher follows your active profile’s palette, including changes to the household or business colour. In private mode the icon uses your personal palette.
 * Turn it off to choose one of ten colours independently of the palette. The style and colour preference stay on this phone across profiles, restarts and sign-outs. **Reset appearance** restores Classic, matching enabled, Google Sans, Lavender and the system display mode.
 * If your launcher uses Android themed icons, the system can apply wallpaper colours. [Android adaptive icons](https://developer.android.com/develop/ui/compose/system/icon_design_adaptive) also adapt to the launcher’s shape. A home screen can take a moment to refresh.
-* [See the 30 combinations](artifacts/FinBuddy-App-Icons.png), [download the PNGs](artifacts/FinBuddy-App-Icons.zip) or [inspect the artwork](design/icons/README.md).
+* The [artwork source](design/icons/README.md) describes all 30 combinations and their launcher assets.
 
 ## In 1.1.0
 
@@ -38,7 +38,7 @@ Open **More → Settings → App icon**. Preview Classic, Porcelain or Origami o
 
 For the free Play beta, [join the tester group](https://groups.google.com/g/finbuddy-android-closed-beta), [opt in with the same Google Account](https://play.google.com/apps/testing/app.myfinbuddy.android) and [install or update FinBuddy](https://play.google.com/store/apps/details?id=app.myfinbuddy.android). Use test data in the beta.
 
-**Upgrading through Google Play** · [FinBuddy 1.1.1](artifacts/play-review/1.1.1/Release-status.md) is available to closed Alpha testers in all 178 countries and regions as of 13 December 2026. The [Android privacy notice](https://myfinbuddy.app/docs/privacy-policy.html#android-closed-beta) is live. The update from [1.0.1](artifacts/Play-1.0.1.md) adds shared profiles, personal greetings and launcher icons. Update in place through Play to keep your private ledger. Uninstalling FinBuddy or clearing its storage erases that ledger. If you already have a private ledger, Home offers **Continue with Google** and **Stay offline**. You can also open **More → Continue with Google** later.
+**Upgrading through Google Play** · The 1.1.1 beta reached all 178 countries and regions on 13 December 2026. The update from 1.0.1 adds shared profiles, personal greetings and launcher icons. Update in place through Play to keep your private ledger. Uninstalling FinBuddy or clearing its storage erases that ledger. If you already have a private ledger, Home offers **Continue with Google** and **Stay offline**. You can also open **More → Continue with Google** later. [Android privacy notice](https://myfinbuddy.app/docs/privacy-policy.html#android-closed-beta)
 
 * **Continue with Google** opens the last available profile for that Google account. Choose the same Google account you use at [myfinbuddy.app](https://myfinbuddy.app/). Saving an attached receipt uploads it to the selected profile. Members with Expenses access can see receipts saved in a shared profile. Tap **Clear file** before saving to keep just the extracted details. Use **More → Refresh workspace** to pull in edits from the web. Use **More → Sign out** and **Use on this device** to return to private records.
 * **Explore sample household** opens fictional data. Add a ₹1,250 expense to see the balance fall from ₹45,560 to ₹44,310. Under **Savings → FinVision**, change the monthly deposit to ₹9,500. The forecast updates independently of your holdings. Leaving the sample or restarting the process discards sample changes.
@@ -86,6 +86,10 @@ Before uploading, verify that the signed release shows **Continue with Google** 
 ## Verification
 
 The 1.1.1 build passed 21 JVM tests and 14 Android tests. An offline upgrade from the developer-signed 1.0.1 preserved a private expense and applied the saved Ocean palette. The 1.1.0 release passed 18 JVM and 12 Android tests. The signed 1.0.1 → 1.1.0 upgrade preserved a private expense in airplane mode. Profile roles, switching and revocation were tested with synthetic accounts. A Google photo response was simulated. The signed 1.1.1 APK opened Google sign-in, returned to the welcome screen on cancellation and ran offline in airplane mode. A live Google account, an update installed through Play and a physical camera remain unverified. See [test details](TESTING.md).
+
+## Pull requests
+
+Update the relevant project skill or its guidance in each PR. GitHub requires **FinBuddy skills**, **FinBuddy Android** and **GitGuardian Security Checks** to pass against the current `main`. The Android job runs JVM tests, debug and release lint, and debug APK and release bundle builds. [Project skills](skills/README.md) · [FinBuddy Android project](https://github.com/users/theharithsa/projects/7)
 
 ## Design sources
 

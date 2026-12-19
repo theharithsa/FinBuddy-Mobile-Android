@@ -7,7 +7,9 @@ description: Verify FinBuddy Android changes with JVM, lint, device or isolated 
 
 [TESTING.md](../../TESTING.md) is the runnable test guide. Match the checks to the code or contract that changed.
 
-The [PR workflow](../../.github/workflows/android-ci.yml) validates the skill catalog and the pull request's skill changes. It also runs JVM tests, debug and release lint, the debug APK build and the release bundle build without local Firebase or signing files.
+The [PR workflow](../../.github/workflows/android-ci.yml) compares the PR's merge candidate with the target branch. Make a content change to the relevant registered skill or its Markdown guidance in the PR. The skills check validates the catalog, metadata and local links, and ignores whitespace-only changes. To reproduce the PR skills check locally from a merge candidate, install [the validator requirements](../../.github/skill-check-requirements.txt) and run `python tools/check-skills.py --base HEAD^1`.
+
+The Android check uses JDK 25 and the Android 17 platform provided by the hosted runner. It runs JVM tests, debug and release lint, the debug APK build and the release bundle build without local Firebase or signing files.
 
 | Change | Verify |
 | --- | --- |
