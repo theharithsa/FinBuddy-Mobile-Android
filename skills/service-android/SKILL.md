@@ -28,3 +28,5 @@ For device tests, use [project-testing](../project-testing/SKILL.md). For change
 ## Pull request checks
 
 The required FinBuddy Android job aggregates a debug APK, minified unsigned release bundle, debug and release lint, JVM tests and isolated emulator journeys. CI runs the named sample, permission-denial and offline ledger tests without production services. Keep the selected journey IDs and output paths in [the CI config](../../.github/android-pr.json) synchronized with the tests. Inspect the tested commit and check receipts before reporting passage.
+
+The [default branch ruleset](../../.github/rulesets/default-branch.json) names the five Android check contexts and their verified GitHub Actions producer. Verify the effective rules on GitHub after a checked workflow is merged.
