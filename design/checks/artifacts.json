@@ -1,0 +1,28 @@
+{
+  "start": "2026-12-13T02:07:03.821Z",
+  "files": [
+    {
+      "name": "FinBuddy-Android.mp4",
+      "bytes": 12988416,
+      "sha256": "372025d0751340fe5a73668b95ec40fb6557595745853a4d62444f922f9e778f"
+    },
+    {
+      "name": "Preview.png",
+      "bytes": 819569,
+      "sha256": "1dac23d5aba81fdb8df97a1c523378df6e2b2fb9756751a58a7cfb04976ca989"
+    },
+    {
+      "name": "FinBuddy.html",
+      "bytes": 261655,
+      "sha256": "c6ec644fba004ffbd5ddc3eae107b62238b478753b6ebce5b2b0ce8df637cab9"
+    }
+  ],
+  "layout": {
+    "screens": 74,
+    "layouts": 296,
+    "controls": 2456,
+    "keyboardDismissals": 4,
+    "reducedMotion": 4
+  },
+  "finish": "2026-12-13T02:07:05.685Z"
+}

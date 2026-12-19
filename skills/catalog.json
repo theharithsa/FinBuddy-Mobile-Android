@@ -1,0 +1,100 @@
+{
+  "$schema": "https://raw.githubusercontent.com/theharithsa/app-launchpad-template/bad1c398767d43630b45617cdf18d984ed3606b1/schemas/catalog.schema.json",
+  "schemaVersion": 1,
+  "skills": [
+    {
+      "id": "project-design",
+      "kind": "workflow",
+      "path": "skills/project-design/SKILL.md",
+      "description": "Design FinBuddy Android journeys, Compose screens, loading states, motion and accessibility before implementing a visible change.",
+      "dependsOn": []
+    },
+    {
+      "id": "project-implementation",
+      "kind": "workflow",
+      "path": "skills/project-implementation/SKILL.md",
+      "description": "Implement features or fixes in the FinBuddy Android app while preserving ledger contracts, existing data and profile access.",
+      "dependsOn": []
+    },
+    {
+      "id": "project-testing",
+      "kind": "workflow",
+      "path": "skills/project-testing/SKILL.md",
+      "description": "Verify FinBuddy Android changes with JVM, lint, device or isolated Firebase tests and report the evidence tied to the tested build.",
+      "dependsOn": []
+    },
+    {
+      "id": "project-observability",
+      "kind": "workflow",
+      "path": "skills/project-observability/SKILL.md",
+      "description": "Maintain and verify FinBuddy Android Dynatrace actions, diagnostics opt-in, and telemetry privacy for native app changes.",
+      "dependsOn": []
+    },
+    {
+      "id": "project-deployment",
+      "kind": "workflow",
+      "path": "skills/project-deployment/SKILL.md",
+      "description": "Prepare, submit or verify a FinBuddy Android release on the authorized Google Play track and record its packaging and rollout evidence.",
+      "dependsOn": [
+        "project-testing",
+        "project-documentation"
+      ]
+    },
+    {
+      "id": "project-documentation",
+      "kind": "workflow",
+      "path": "skills/project-documentation/SKILL.md",
+      "description": "Update FinBuddy Android user instructions, test evidence, release notes, reviewer instructions or supporting privacy documentation.",
+      "dependsOn": []
+    },
+    {
+      "id": "project-handoff",
+      "kind": "workflow",
+      "path": "skills/project-handoff/SKILL.md",
+      "description": "Resume or hand off FinBuddy Android work using the actual checkout, release artifact and current provider evidence.",
+      "dependsOn": []
+    },
+    {
+      "id": "service-android",
+      "kind": "service",
+      "path": "skills/service-android/SKILL.md",
+      "description": "Maintain the native FinBuddy app built with Kotlin and Jetpack Compose, including private ledgers, Google sign-in, shared profiles, and SMS expense import.",
+      "dependsOn": [
+        "project-implementation",
+        "project-testing",
+        "project-observability",
+        "project-deployment"
+      ]
+    }
+  ],
+  "services": [
+    {
+      "id": "android",
+      "skillId": "service-android",
+      "sourcePaths": [
+        "app",
+        "gradle",
+        "tools/build-local.sh"
+      ],
+      "entrypoints": [
+        "app/src/main/java/app/myfinbuddy/android/MainActivity.kt",
+        "app/src/main/java/app/myfinbuddy/android/TransactionSmsReceiver.kt"
+      ],
+      "owner": "theharithsa",
+      "status": "active",
+      "dependsOn": [],
+      "contracts": [
+        "app/build.gradle",
+        "app/src/main/AndroidManifest.xml",
+        "app/src/main/java/app/myfinbuddy/android/DataContract.kt",
+        "skills/service-android/references/sms-import.md"
+      ],
+      "testCommands": [
+        "./gradlew :app:testDebugUnitTest :app:lintDebug :app:assembleDebug",
+        "./gradlew -PfinbuddyEmulators=true :app:assembleDebug :app:assembleDebugAndroidTest :app:testDebugUnitTest"
+      ],
+      "continuation": "skills/service-android/continuation.md",
+      "lastReviewedRevision": null
+    }
+  ]
+}

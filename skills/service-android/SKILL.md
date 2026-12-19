@@ -1,0 +1,25 @@
+---
+name: service-android
+description: Maintain the native FinBuddy app built with Kotlin and Jetpack Compose, including private ledgers, Google sign-in, shared profiles, and SMS expense import.
+---
+
+# FinBuddy Android service
+
+This checkout builds the Kotlin and Jetpack Compose client with package `app.myfinbuddy.android`. Current version, SDK levels and Firebase configuration checks are in [app/build.gradle](../../app/build.gradle). Use the [service continuation](continuation.md) for dated source, test and release evidence.
+
+| Work area | Start here |
+| --- | --- |
+| Application, navigation and state | [MainActivity.kt](../../app/src/main/java/app/myfinbuddy/android/MainActivity.kt), [BuddyModel.kt](../../app/src/main/java/app/myfinbuddy/android/BuddyModel.kt) |
+| Sign-in and shared access | [Accounts.kt](../../app/src/main/java/app/myfinbuddy/android/Accounts.kt), [Profiles.kt](../../app/src/main/java/app/myfinbuddy/android/Profiles.kt) |
+| Private device storage | [LocalBooks.kt](../../app/src/main/java/app/myfinbuddy/android/LocalBooks.kt) |
+| Firebase and shared API | [Repository.kt](../../app/src/main/java/app/myfinbuddy/android/Repository.kt), [DataPersonal.kt](../../app/src/main/java/app/myfinbuddy/android/DataPersonal.kt), [DataTransport.kt](../../app/src/main/java/app/myfinbuddy/android/DataTransport.kt) |
+| Ledger and planning logic | [Domain.kt](../../app/src/main/java/app/myfinbuddy/android/Domain.kt), [PlanMath.kt](../../app/src/main/java/app/myfinbuddy/android/PlanMath.kt) |
+| SMS permissions and expense import | [SMS import contract](references/sms-import.md) |
+| Receipt recognition and files | [LedgerRecognition.kt](../../app/src/main/java/app/myfinbuddy/android/LedgerRecognition.kt), [LedgerFiles.kt](../../app/src/main/java/app/myfinbuddy/android/LedgerFiles.kt) |
+| Appearance and launcher aliases | [AppIcons.kt](../../app/src/main/java/app/myfinbuddy/android/AppIcons.kt), [AndroidManifest.xml](../../app/src/main/AndroidManifest.xml) |
+
+Google Credential Manager and Firebase Auth establish a signed-in session. Personal's regular ledger uses owner-scoped Firestore and Storage. Shared profiles use the membership API and its current permissions. Both signed-in destinations use the SMS import API for assignments and imported expenses. Recovery from a failed shared request must respect the selected account and profile. Keep the user in control of which ledger receives each record.
+
+Private records and attachments are encrypted locally using Android Keystore. Keep the private ledger independent of cloud sign-in and the sample workspace. Verify a same-package update over a prior test installation to check data retention. An uninstall or storage reset removes private data.
+
+For device tests, use [project-testing](../project-testing/SKILL.md). For changes to telemetry or distribution, use [project-observability](../project-observability/SKILL.md) or [project-deployment](../project-deployment/SKILL.md). The [web repository](https://github.com/theharithsa/finbuddy) owns the server-side access and data contracts consumed by the app.

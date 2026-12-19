@@ -1,0 +1,18 @@
+---
+name: project-documentation
+description: Update FinBuddy Android user instructions, test evidence, release notes, reviewer instructions or supporting privacy documentation.
+---
+
+# FinBuddy Android documentation
+
+Choose the surface that owns the information.
+
+| Surface | Include |
+| --- | --- |
+| [README](../../README.md) | Current user routes and supported behavior, build prerequisites and join links |
+| [TESTING.md](../../TESTING.md) | Reproduction steps and observed checks tied to a build and environment |
+| Local release records in `artifacts/` | Signed artifact, checksum, test evidence, Play status, reviewer walkthrough and backend revision when relevant |
+| [Design reviews](../../design/Review.md) | Approved journeys, scenarios, motion and limitations of the prototype |
+| [Public Android privacy notice](https://myfinbuddy.app/docs/privacy-policy.html#android-closed-beta) | Disclosures for local storage, uploads, SDKs and permissions, maintained in the [FinBuddy web repository](https://github.com/theharithsa/finbuddy) |
+
+Check menu names and visible states against the current app. For SMS or receipt changes, describe what stays on the device, what the selected cloud profile receives, and exactly when permission is requested. Stage reviewer videos and screenshots with synthetic data. For release status, report the current Play state and link to the submission when available.

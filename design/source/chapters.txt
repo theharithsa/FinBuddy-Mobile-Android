@@ -1,0 +1,51 @@
+;FFMETADATA1
+title=FinBuddy • Android design walkthrough
+comment=Interactive design preview with fictional household data. No accounts or payments are connected.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=0
+END=5400
+title=Welcome and monthly balance
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=5400
+END=16500
+title=Scan a receipt and save
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=16500
+END=30100
+title=Record a bill once
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=30100
+END=38600
+title=Expenses, overview and budgets
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=38600
+END=45300
+title=Savings and FinVision
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=45300
+END=53600
+title=Compare deposit plans
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=53600
+END=64900
+title=Shared profiles and permissions
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=64900
+END=73000
+title=Settings and dark theme

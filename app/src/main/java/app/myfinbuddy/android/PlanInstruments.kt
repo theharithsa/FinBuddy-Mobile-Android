@@ -1,0 +1,50 @@
+package app.myfinbuddy.android
+
+// FinVision instrument and asset labels © 2026 Suhas Manjunath. See bundled FinVision MIT notice.
+internal val planAssetCategories = mapOf(
+    "debt.savingsBank" to "Savings Bank Account",
+    "debt.fixedDeposit" to "Bank Fixed Deposits",
+    "debt.recurringDeposit" to "Recurring Deposits",
+    "debt.ppf" to "PPF (Public Provident Fund)",
+    "debt.epf" to "EPF / VPF",
+    "debt.nscKvp" to "NSC / KVP",
+    "debt.scss" to "SCSS / POMIS",
+    "debt.debtMutualFunds" to "Debt Mutual Funds",
+    "debt.govtBonds" to "Govt Bonds / RBI Bonds / SGBs",
+    "debt.companyFD" to "Corporate / Company FDs",
+    "debt.npsDebt" to "NPS - Debt Allocation",
+    "debt.otherDebt" to "Other Debt",
+    "equity.directEquity" to "Direct Equity (Demat)",
+    "equity.equityMutualFunds" to "Equity Mutual Funds (incl. ELSS)",
+    "equity.npsEquity" to "NPS - Equity Allocation",
+    "equity.pms" to "PMS (Portfolio Mgmt Services)",
+    "equity.aif" to "AIF (Alternative Investment Funds)",
+    "equity.ulipEquity" to "ULIP - Equity Portion",
+    "equity.esopRsu" to "ESOPs / RSUs",
+    "equity.gratuity" to "Gratuity",
+    "equity.superannuation" to "Superannuation / Pension Funds",
+    "equity.otherEquity" to "Other Equity",
+    "realAssets.gold" to "Gold (SGBs / ETF / Physical)",
+    "realAssets.realEstate" to "Real Estate (REITs / Property)",
+    "cash.liquidFunds" to "Cash & Liquid Funds",
+    "cash.alternatives" to "Alternative Investments",
+)
+
+internal val planInstruments = mapOf(
+    "MF_SIP" to "Mutual Fund SIP",
+    "ELSS_SIP" to "ELSS SIP",
+    "INDEX_FUND_SIP" to "Index Fund SIP",
+    "ETF_SIP" to "ETF SIP",
+    "RD" to "Recurring Deposit",
+    "PPF" to "PPF Contribution",
+    "EPF_VPF" to "EPF / VPF",
+    "DEBT_FUND_SIP" to "Debt Fund SIP",
+    "NPS" to "NPS Contribution",
+    "PENSION_FUND" to "Pension Fund Contribution",
+    "STOCK_SIP" to "Stock SIP / Monthly Equity Buy",
+    "REIT_SIP" to "REIT SIP",
+    "GOLD_SIP" to "Gold SIP",
+    "LIQUID_FUND_SIP" to "Liquid Fund Sweep",
+    "CUSTOM" to "Custom Instrument",
+)
+

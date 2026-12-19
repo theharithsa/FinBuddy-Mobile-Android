@@ -1,0 +1,235 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.RECEIVE_SMS" />
+    <uses-permission android:name="android.permission.READ_SMS" />
+    <uses-feature android:name="android.hardware.telephony" android:required="false" />
+    <application android:name=".BuddyApp" android:icon="@mipmap/ic_classic_lavender" android:label="FinBuddy"
+        android:theme="@style/Theme.FinBuddy" android:allowBackup="false" android:fullBackupContent="false"
+        android:dataExtractionRules="@xml/data_extraction_rules" android:supportsRtl="true">
+        <receiver android:name=".TransactionSmsReceiver" android:exported="true"
+            android:permission="android.permission.BROADCAST_SMS">
+            <intent-filter>
+                <action android:name="android.provider.Telephony.SMS_RECEIVED" />
+            </intent-filter>
+        </receiver>
+        <activity android:name=".FinBuddyActivity" android:exported="false" android:theme="@style/Theme.FinBuddy.Launch"
+            android:windowSoftInputMode="adjustResize" />
+        <!-- Give Recents the stable activity's identity before a palette switch can disable this alias. -->
+        <activity android:name=".IconEntryActivity" android:exported="false" android:relinquishTaskIdentity="true"
+            android:theme="@style/Theme.FinBuddy.Launch" />
+        <!-- Keep the previous launch component as the default alias so upgrades retain its identity. -->
+        <activity-alias android:name="${applicationId}.MainActivity" android:targetActivity=".IconEntryActivity"
+            android:enabled="true" android:exported="true" android:icon="@mipmap/ic_classic_lavender">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name="${applicationId}.icons.ClassicOcean" android:targetActivity=".IconEntryActivity"
+            android:enabled="false" android:exported="true" android:icon="@mipmap/ic_classic_ocean">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name="${applicationId}.icons.ClassicForest" android:targetActivity=".IconEntryActivity"
+            android:enabled="false" android:exported="true" android:icon="@mipmap/ic_classic_forest">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name="${applicationId}.icons.ClassicMarigold" android:targetActivity=".IconEntryActivity"
+            android:enabled="false" android:exported="true" android:icon="@mipmap/ic_classic_marigold">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name="${applicationId}.icons.ClassicRose" android:targetActivity=".IconEntryActivity"
+            android:enabled="false" android:exported="true" android:icon="@mipmap/ic_classic_rose">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name="${applicationId}.icons.ClassicIndigo" android:targetActivity=".IconEntryActivity"
+            android:enabled="false" android:exported="true" android:icon="@mipmap/ic_classic_indigo">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name="${applicationId}.icons.ClassicClay" android:targetActivity=".IconEntryActivity"
+            android:enabled="false" android:exported="true" android:icon="@mipmap/ic_classic_clay">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name="${applicationId}.icons.ClassicJade" android:targetActivity=".IconEntryActivity"
+            android:enabled="false" android:exported="true" android:icon="@mipmap/ic_classic_jade">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name="${applicationId}.icons.ClassicSlate" android:targetActivity=".IconEntryActivity"
+            android:enabled="false" android:exported="true" android:icon="@mipmap/ic_classic_slate">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name="${applicationId}.icons.ClassicMonochrome" android:targetActivity=".IconEntryActivity"
+            android:enabled="false" android:exported="true" android:icon="@mipmap/ic_classic_monochrome">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name="${applicationId}.icons.PorcelainLavender" android:targetActivity=".IconEntryActivity"
+            android:enabled="false" android:exported="true" android:icon="@mipmap/ic_porcelain_lavender">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name="${applicationId}.icons.PorcelainOcean" android:targetActivity=".IconEntryActivity"
+            android:enabled="false" android:exported="true" android:icon="@mipmap/ic_porcelain_ocean">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name="${applicationId}.icons.PorcelainForest" android:targetActivity=".IconEntryActivity"
+            android:enabled="false" android:exported="true" android:icon="@mipmap/ic_porcelain_forest">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name="${applicationId}.icons.PorcelainMarigold" android:targetActivity=".IconEntryActivity"
+            android:enabled="false" android:exported="true" android:icon="@mipmap/ic_porcelain_marigold">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name="${applicationId}.icons.PorcelainRose" android:targetActivity=".IconEntryActivity"
+            android:enabled="false" android:exported="true" android:icon="@mipmap/ic_porcelain_rose">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name="${applicationId}.icons.PorcelainIndigo" android:targetActivity=".IconEntryActivity"
+            android:enabled="false" android:exported="true" android:icon="@mipmap/ic_porcelain_indigo">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name="${applicationId}.icons.PorcelainClay" android:targetActivity=".IconEntryActivity"
+            android:enabled="false" android:exported="true" android:icon="@mipmap/ic_porcelain_clay">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name="${applicationId}.icons.PorcelainJade" android:targetActivity=".IconEntryActivity"
+            android:enabled="false" android:exported="true" android:icon="@mipmap/ic_porcelain_jade">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name="${applicationId}.icons.PorcelainSlate" android:targetActivity=".IconEntryActivity"
+            android:enabled="false" android:exported="true" android:icon="@mipmap/ic_porcelain_slate">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name="${applicationId}.icons.PorcelainMonochrome" android:targetActivity=".IconEntryActivity"
+            android:enabled="false" android:exported="true" android:icon="@mipmap/ic_porcelain_monochrome">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name="${applicationId}.icons.OrigamiLavender" android:targetActivity=".IconEntryActivity"
+            android:enabled="false" android:exported="true" android:icon="@mipmap/ic_origami_lavender">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name="${applicationId}.icons.OrigamiOcean" android:targetActivity=".IconEntryActivity"
+            android:enabled="false" android:exported="true" android:icon="@mipmap/ic_origami_ocean">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name="${applicationId}.icons.OrigamiForest" android:targetActivity=".IconEntryActivity"
+            android:enabled="false" android:exported="true" android:icon="@mipmap/ic_origami_forest">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name="${applicationId}.icons.OrigamiMarigold" android:targetActivity=".IconEntryActivity"
+            android:enabled="false" android:exported="true" android:icon="@mipmap/ic_origami_marigold">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name="${applicationId}.icons.OrigamiRose" android:targetActivity=".IconEntryActivity"
+            android:enabled="false" android:exported="true" android:icon="@mipmap/ic_origami_rose">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name="${applicationId}.icons.OrigamiIndigo" android:targetActivity=".IconEntryActivity"
+            android:enabled="false" android:exported="true" android:icon="@mipmap/ic_origami_indigo">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name="${applicationId}.icons.OrigamiClay" android:targetActivity=".IconEntryActivity"
+            android:enabled="false" android:exported="true" android:icon="@mipmap/ic_origami_clay">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name="${applicationId}.icons.OrigamiJade" android:targetActivity=".IconEntryActivity"
+            android:enabled="false" android:exported="true" android:icon="@mipmap/ic_origami_jade">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name="${applicationId}.icons.OrigamiSlate" android:targetActivity=".IconEntryActivity"
+            android:enabled="false" android:exported="true" android:icon="@mipmap/ic_origami_slate">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name="${applicationId}.icons.OrigamiMonochrome" android:targetActivity=".IconEntryActivity"
+            android:enabled="false" android:exported="true" android:icon="@mipmap/ic_origami_monochrome">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <provider android:name="androidx.core.content.FileProvider" android:authorities="${applicationId}.files" android:exported="false" android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/paths" />
+        </provider>
+    </application>
+</manifest>

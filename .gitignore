@@ -1,0 +1,15 @@
+.gradle/
+.kotlin/
+.idea/
+*.iml
+local.properties
+**/build/
+**/google-services.json
+*.jks
+*.keystore
+*.p12
+*.pfx
+key.properties
+artifacts/
+firebase-debug.log
+.DS_Store
