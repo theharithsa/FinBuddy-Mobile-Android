@@ -17,6 +17,16 @@
         <!-- Give Recents the stable activity's identity before a palette switch can disable this alias. -->
         <activity android:name=".IconEntryActivity" android:exported="false" android:relinquishTaskIdentity="true"
             android:theme="@style/Theme.FinBuddy.Launch" />
+        <!-- Independent of the selected launcher icon. IconEntryActivity discards external data. -->
+        <activity-alias android:name="${applicationId}.BrowserEntry" android:targetActivity=".IconEntryActivity"
+            android:enabled="true" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="finbuddy" android:host="open" android:path="/app" />
+            </intent-filter>
+        </activity-alias>
         <!-- Keep the previous launch component as the default alias so upgrades retain its identity. -->
         <activity-alias android:name="${applicationId}.MainActivity" android:targetActivity=".IconEntryActivity"
             android:enabled="true" android:exported="true" android:icon="@mipmap/ic_classic_lavender">

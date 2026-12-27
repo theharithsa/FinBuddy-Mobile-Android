@@ -16,6 +16,7 @@
     "emulator flows": "app/build/outputs/androidTest-results/connected/**/TEST-*.xml"
   },
   "flows": {
+    "browser-entry": "app.myfinbuddy.android.BrowserEntryTest#browserOpensWorkspaceWithoutForwardingData",
     "launch": "app.myfinbuddy.android.WorkspaceTest#fontPickerAndRecreation",
     "navigation": "app.myfinbuddy.android.PlanDeviceTest#budgetsExcludeUnbudgetedSpendingAndOpenFilteredLedger",
     "create-edit-save-reopen": "app.myfinbuddy.android.SmsDeviceTest#privateImportAndConcurrentEditPersistAndRemovingTheAttachmentKeepsTheExpense",
