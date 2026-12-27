@@ -14,6 +14,7 @@ This checkout builds the Kotlin and Jetpack Compose client with package `app.myf
 | Private device storage | [LocalBooks.kt](../../app/src/main/java/app/myfinbuddy/android/LocalBooks.kt) |
 | Firebase and shared API | [Repository.kt](../../app/src/main/java/app/myfinbuddy/android/Repository.kt), [DataPersonal.kt](../../app/src/main/java/app/myfinbuddy/android/DataPersonal.kt), [DataTransport.kt](../../app/src/main/java/app/myfinbuddy/android/DataTransport.kt) |
 | Ledger and planning logic | [Domain.kt](../../app/src/main/java/app/myfinbuddy/android/Domain.kt), [PlanMath.kt](../../app/src/main/java/app/myfinbuddy/android/PlanMath.kt) |
+| Spending calendar and money reports | [MoneyInsights.kt](../../app/src/main/java/app/myfinbuddy/android/MoneyInsights.kt), [SpendingCalendar.kt](../../app/src/main/java/app/myfinbuddy/android/SpendingCalendar.kt), [MoneyReports.kt](../../app/src/main/java/app/myfinbuddy/android/MoneyReports.kt) |
 | SMS permissions and expense import | [SMS import contract](references/sms-import.md) |
 | Hosted Android API, beta page, and disclosure | [Hosted Android source](../../integration/README.md) |
 | Receipt recognition and files | [LedgerRecognition.kt](../../app/src/main/java/app/myfinbuddy/android/LedgerRecognition.kt), [LedgerFiles.kt](../../app/src/main/java/app/myfinbuddy/android/LedgerFiles.kt) |

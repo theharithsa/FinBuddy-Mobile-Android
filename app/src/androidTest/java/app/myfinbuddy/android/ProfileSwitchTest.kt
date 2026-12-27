@@ -57,7 +57,7 @@ class ProfileSwitchTest {
                 val api = DataTransport("prod", user.getIdToken(false).await().token!!)
                 api.json("POST", "/profiles", mapOf("id" to id, "name" to title, "kind" to type, "color" to "ocean"))
                 api.json("POST", "$team/invitations", viewer + ("email" to memberEmail))
-                api.json("POST", "$team/expenses", mapOf("amount" to 123.0, "date" to indiaToday().toString(),
+                api.json("POST", "$team/expenses", mapOf("amount" to 123.0, "date" to vm.today.withDayOfMonth(1).toString(),
                     "category" to "Groceries", "description" to "Shared fruit"), UUID.randomUUID().toString())
                 auth.signOut()
                 val member = auth.createUserWithEmailAndPassword(memberEmail, password).await().user!!
@@ -98,6 +98,13 @@ class ProfileSwitchTest {
             verifyIcon("Ocean")
             rule.onNodeWithContentDescription("Add expense").assertDoesNotExist()
             rule.onNodeWithText("Personal fruit").assertDoesNotExist()
+            rule.onNodeWithText("More").performClick()
+            rule.onNodeWithText("Money reports").performScrollTo().performClick()
+            rule.waitUntil(10_000) { rule.onAllNodesWithText("Total spent").fetchSemanticsNodes().isNotEmpty() }
+            rule.onNodeWithContentDescription("Insight 1 of 3").assertExists()
+            rule.onNodeWithText("₹123").assertExists()
+            rule.onNodeWithText("₹39").assertDoesNotExist()
+            rule.onNodeWithText("Home").performClick()
             openMenu(title)
             rule.onNodeWithText("Personal").performClick()
             settled()

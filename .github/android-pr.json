@@ -21,6 +21,7 @@
     "create-edit-save-reopen": "app.myfinbuddy.android.SmsDeviceTest#privateImportAndConcurrentEditPersistAndRemovingTheAttachmentKeepsTheExpense",
     "denied-or-invalid": "app.myfinbuddy.android.SmsDeviceTest#missingPermissionPausesAndPreservesTheSelectedLedger",
     "offline-recovery": "app.myfinbuddy.android.WorkspaceTest#encryptedWorkspaceReopensWithAttachment",
-    "sample-create-expense": "app.myfinbuddy.android.WorkspaceTest#animatedExpenseEntryChangesBalance"
+    "sample-create-expense": "app.myfinbuddy.android.WorkspaceTest#animatedExpenseEntryChangesBalance",
+    "calendar-and-reports": "app.myfinbuddy.android.MoneyInsightsDeviceTest#sampleCalendarAndReportsWorkOffline"
   }
 }

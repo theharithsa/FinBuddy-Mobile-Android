@@ -155,6 +155,10 @@ internal val LocalLandscapeCache = staticCompositionLocalOf<android.util.LruCach
             }
             if(vm.canRead("income"))Item("Wallet","Income",value=value(income)){vm.go("income")}
         }
+        if (vm.hasMoneyReports()) {
+            Spacer(Modifier.height(10.dp))
+            Item("Sparkles", "Money reports", "Spending, budgets and savings", tone = "purple") { vm.go("reports") }
+        }
         if(vm.canRead("bills") && !vm.canRead("expenses")){
             Item("CalendarDays","Bills & EMIs","View schedules"){vm.go("bills")}
         } else if(vm.canRead("bills")){
