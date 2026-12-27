@@ -6,6 +6,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
@@ -18,6 +19,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -60,14 +62,7 @@ internal fun MoneyReportsScreen(vm: BuddyModel) {
         }
     }
     Page("Money reports", vm) {
-        SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
-            ReportCadence.entries.forEachIndexed { index, option ->
-                SegmentedButton(selected = option == cadence, onClick = { cadence = option },
-                    shape = SegmentedButtonDefaults.itemShape(index, ReportCadence.entries.size)) {
-                    Text(option.label, style = MaterialTheme.typography.labelMedium)
-                }
-            }
-        }
+        ReportCadencePicker(cadence) { cadence = it }
         Row(Modifier.fillMaxWidth().padding(top = 14.dp, bottom = 10.dp), verticalAlignment = Alignment.CenterVertically) {
             SmallButton("ChevronLeft", "Previous report period") { chosenMonth = period.shift(-1).firstMonth.toString() }
             AnimatedContent(period, Modifier.weight(1f), label = "Report period") { value ->
@@ -109,6 +104,30 @@ internal fun MoneyReportsScreen(vm: BuddyModel) {
                 Panel { Text("Money reports are unavailable for this profile.") }
             } else {
                 key(period, stories) { ReportStories(stories, snapshot, period, vm.masked) }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ReportCadencePicker(cadence: ReportCadence, select: (ReportCadence) -> Unit) {
+    val fontScale = LocalDensity.current.fontScale
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        if (maxWidth.value / fontScale < 300f) {
+            FlowRow(Modifier.selectableGroup(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                ReportCadence.entries.forEach { option ->
+                    FilterChip(selected = option == cadence, onClick = { select(option) },
+                        label = { Text(option.label) })
+                }
+            }
+        } else {
+            SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+                ReportCadence.entries.forEachIndexed { index, option ->
+                    SegmentedButton(selected = option == cadence, onClick = { select(option) },
+                        shape = SegmentedButtonDefaults.itemShape(index, ReportCadence.entries.size)) {
+                        Text(option.label, style = MaterialTheme.typography.labelMedium)
+                    }
+                }
             }
         }
     }
