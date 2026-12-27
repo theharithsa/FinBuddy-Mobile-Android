@@ -33,7 +33,12 @@ class MoneyInsightsDeviceTest {
             rule.onNodeWithText("Calendar").performClick()
             rule.onNodeWithText("₹12,740").assertExists()
             rule.onNodeWithText("Today").performClick()
-            rule.onNodeWithText(formatDate(vm.today.toString())).assertExists()
+            val date = vm.today.toString()
+            val today = formatDate(date)
+            val total = vm.rows("expenses").filter { it.str("date").take(10) == date }.sumOf { it.expensePaise }
+            rule.onNodeWithContentDescription("$today, ${money(total)}").assertIsSelected()
+            rule.onNode(SemanticsMatcher.keyIsDefined(SemanticsActions.ScrollToIndex)).performScrollToNode(hasText(today))
+            rule.onNodeWithText(today).assertIsDisplayed()
             rule.onNodeWithText("List").performClick()
             rule.onNode(hasSetTextAction()).assertTextContains("Chai and breakfast")
             rule.onNodeWithText("Fuel and travel").assertDoesNotExist()
