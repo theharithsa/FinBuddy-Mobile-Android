@@ -5,6 +5,8 @@ description: Maintain the native FinBuddy app built with Kotlin and Jetpack Comp
 
 # FinBuddy Android service
 
+Keep the package-scoped finbuddy://open/app browser alias independent of palette aliases. IconEntryActivity opens the normal workspace with a fresh intent. Never forward external extras, routes, account identity or query data.
+
 This checkout builds the Kotlin and Jetpack Compose client with package `app.myfinbuddy.android`. Current version, SDK levels and Firebase configuration checks are in [app/build.gradle](../../app/build.gradle). Use the [service continuation](continuation.md) for dated source, test and release evidence.
 
 | Work area | Start here |
