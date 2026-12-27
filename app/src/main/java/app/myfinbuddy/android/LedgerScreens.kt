@@ -2,6 +2,7 @@
 
 package app.myfinbuddy.android
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.*
 import androidx.compose.foundation.*
 import androidx.compose.foundation.gestures.detectTransformGestures
@@ -23,6 +24,8 @@ import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -168,6 +171,11 @@ private val orderOptions = listOf("Newest first", "Oldest first", "Highest amoun
 @Composable
 private fun LedgerExpenses(vm: BuddyModel) {
     var selected by remember { mutableStateOf<Rec?>(null) }
+    var calendarView by rememberSaveable { mutableStateOf(false) }
+    val focus = LocalFocusManager.current
+    val keyboard = LocalSoftwareKeyboardController.current
+    var calendarMonth by rememberSaveable { mutableStateOf<String?>(null) }
+    var calendarDay by rememberSaveable { mutableStateOf<String?>(null) }
     var search by rememberSaveable { mutableStateOf("") }
     var category by rememberSaveable { mutableStateOf(vm.expenseFilter) }
     var person by rememberSaveable { mutableStateOf("") }
@@ -208,6 +216,7 @@ private fun LedgerExpenses(vm: BuddyModel) {
     }
     val list = rememberLazyListState()
     LaunchedEffect(lower, upper, search, category, person, order) { list.scrollToItem(0) }
+    BackHandler(enabled = calendarView && selected == null && vm.addExpense == null) { calendarView = false }
     Column(Modifier.fillMaxSize().padding(horizontal = 20.dp)) {
         Row(Modifier.fillMaxWidth().heightIn(min = 64.dp), verticalAlignment = Alignment.CenterVertically) {
             Text("Expenses", modifier = Modifier.weight(1f), style = MaterialTheme.typography.headlineLarge,
@@ -216,7 +225,24 @@ private fun LedgerExpenses(vm: BuddyModel) {
                 Glyph("ChartNoAxesCombined")
             }
         }
-        LazyColumn(state = list, contentPadding = PaddingValues(bottom = 20.dp)) {
+        SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().padding(bottom = 12.dp)) {
+            SegmentedButton(selected = !calendarView, onClick = { calendarView = false },
+                shape = SegmentedButtonDefaults.itemShape(0, 2)) { Text("List") }
+            SegmentedButton(selected = calendarView, onClick = {
+                focus.clearFocus()
+                keyboard?.hide()
+                calendarView = true
+            },
+                shape = SegmentedButtonDefaults.itemShape(1, 2)) { Text("Calendar") }
+        }
+        if (calendarView) {
+            val current = YearMonth.from(vm.today)
+            val month = minOf(calendarMonth?.let(YearMonth::parse) ?: vm.month, current)
+            SpendingCalendar(vm, month, calendarDay?.ledgerDate, { next, day ->
+                calendarMonth = next.toString()
+                calendarDay = day?.toString()
+            }) { selected = it }
+        } else LazyColumn(state = list, contentPadding = PaddingValues(bottom = 20.dp)) {
             item {
                 if (vm.smsScope != null && vm.smsImport.supportsSms()) {
                     TextButton(onClick = { vm.go("smsImport") }) {
@@ -268,16 +294,7 @@ private fun LedgerExpenses(vm: BuddyModel) {
                             color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13.sp,
                             modifier = Modifier.padding(top = 15.dp, bottom = 3.dp))
                     }
-                    val categoryName = row.str("category")
-                    val (icon, tone) = vm.categoryMark(categoryName)
-                    val subtitle = listOfNotNull(
-                        if (grouped) null else formatDate(date), categoryName, row.str("app").ifBlank { null },
-                        if (row.isSmsExpense()) "SMS" else null,
-                        if (vm.profileId.isNotBlank()) row.str("createdBy").takeIf { it.isNotBlank() }?.let { "Added by $it" } else null
-                    ).joinToString(" · ")
-                    Item(icon, row.str("description").ifBlank { categoryName }, subtitle, "−" + money(row.expensePaise), tone) {
-                        selected = row
-                    }
+                    LedgerExpenseRow(vm, row, showDate = !grouped) { selected = row }
                 }
             }
         }
@@ -322,6 +339,20 @@ private fun LedgerExpenses(vm: BuddyModel) {
         }
     }
     selected?.let { row -> LedgerDetails(vm, row) { selected = null } }
+}
+
+@Composable
+internal fun LedgerExpenseRow(vm: BuddyModel, row: Rec, showDate: Boolean, open: () -> Unit) {
+    val category = row.str("category")
+    val (icon, tone) = vm.categoryMark(category)
+    val details = listOfNotNull(
+        if (showDate) formatDate(row.str("date")) else null,
+        category,
+        row.str("app").ifBlank { null },
+        if (row.isSmsExpense()) "SMS" else null,
+        if (vm.profileId.isNotBlank()) row.str("createdBy").takeIf { it.isNotBlank() }?.let { "Added by $it" } else null,
+    ).joinToString(" · ")
+    Item(icon, row.str("description").ifBlank { category }, details, "−" + money(row.expensePaise), tone, open)
 }
 
 @Composable

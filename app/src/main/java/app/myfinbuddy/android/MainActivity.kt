@@ -176,6 +176,7 @@ private val symbols=listOf("House","ReceiptText","Plus","Landmark","LayoutDashbo
                     dest=="welcome"->SignIn(vm)
                     !vm.loaded->Unit
                     dest=="home"->Home(vm)
+                    dest=="reports"->MoneyReportsScreen(vm)
                     dest in listOf("expenses","income","bills")->LedgerScreen(vm,dest)
                     dest in listOf("savings","vision","budgets","overview")->PlanningScreen(vm,dest)
                     else->MoreScreen(vm,dest)
