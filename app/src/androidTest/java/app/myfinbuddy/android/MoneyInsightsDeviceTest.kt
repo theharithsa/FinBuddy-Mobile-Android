@@ -1,5 +1,6 @@
 package app.myfinbuddy.android
 
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.lifecycle.ViewModelProvider
@@ -82,7 +83,12 @@ class MoneyInsightsDeviceTest {
         fun openCalendar(amount: String) {
             rule.onNodeWithText("Expenses").performClick()
             rule.onNodeWithText("Calendar").performClick()
-            rule.onNodeWithContentDescription("${formatDate(vm.today.toString())}, $amount").performClick()
+            rule.onNodeWithContentDescription("${formatDate(vm.today.toString())}, $amount").performScrollTo().performClick()
+        }
+
+        fun calendarExpense(title: String) {
+            rule.onNode(SemanticsMatcher.keyIsDefined(SemanticsActions.ScrollToIndex)).performScrollToNode(hasText(title))
+            rule.onNodeWithText(title).assertIsDisplayed()
         }
 
         var created = false
@@ -101,7 +107,7 @@ class MoneyInsightsDeviceTest {
 
             openCalendar("₹530")
             rule.onNodeWithText("2 expenses").assertIsDisplayed()
-            rule.onNodeWithText("Private groceries").assertExists()
+            calendarExpense("Private groceries")
 
             openReports()
             rule.onNodeWithText("₹530").assertExists()
@@ -134,7 +140,7 @@ class MoneyInsightsDeviceTest {
             }
             save("expenses", mapOf("description" to "Cloud groceries", "category" to "Shopping", "date" to today, "amount" to 840.0))
             openCalendar("₹840")
-            rule.onNodeWithText("Cloud groceries").assertExists()
+            calendarExpense("Cloud groceries")
             rule.onNodeWithText("Private groceries").assertDoesNotExist()
             openReports()
             rule.onNodeWithText("₹840").assertExists()
@@ -148,7 +154,7 @@ class MoneyInsightsDeviceTest {
             rule.onNodeWithText("Use on this device").performScrollTo().performClick()
             ready()
             openCalendar("₹530")
-            rule.onNodeWithText("Private groceries").assertExists()
+            calendarExpense("Private groceries")
             rule.onNodeWithText("Cloud groceries").assertDoesNotExist()
         } finally {
             rule.runOnIdle { vm.exit() }
