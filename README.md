@@ -53,6 +53,8 @@ For the free Play beta, [join the tester group](https://groups.google.com/g/finb
 | --- | --- |
 | Home | Change months, hide amounts, inspect the balance calculation, check the next bill and open recent entries. |
 | Expenses | Add, edit, filter and delete entries. Attach a photo or PDF up to 5 MB. Review on-device recognition results before saving. Recognition checks the first three PDF pages. |
+| Spending calendar | Tap the calendar icon in Expenses to see the full month. Swipe between months, choose a day, then tap a purchase for details. Back restores your search and filters. |
+| Money reports | Open from Home or More. Swipe through monthly, quarterly or yearly insights. Tap a chart bar, category or peak day to review the purchases. Try a smaller category spend to see how your total and cash left would change. |
 | Income, bills and EMIs | Record income, schedule bills, record a payment or link an existing expense to avoid counting it twice. |
 | Savings and FinVision | Record dated holdings, allocate savings to goals and adjust monthly deposits and growth assumptions. |
 | Overview and budgets | Compare months, explore spending by category and set category limits. |

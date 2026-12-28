@@ -14,6 +14,8 @@ Use the [approved design review](../../design/Review.md), [walkthrough](../../de
 
 ## Spending calendar and money reports
 
-- In **Expenses → Calendar**, show the whole selected month for the open profile. Keep the list's filters and search when returning to **List**. A selected date shows the exact total and opens the existing expense details. Count only elapsed dates in the no-spend streak.
-- Open **Money reports** from Home or More. Show monthly, calendar quarterly and calendar yearly reviews with swipe and button navigation. Compare an in-progress period with the corresponding portion of the previous period. Show when current monthly limits are used for a historical report. Distinguish recorded holding balances from cash left after recorded expenses.
-- Use the active workspace's read grants and respect the Home amount-visibility setting in the report cards. Keep report calculations on the device. Use fictional records to verify the views in private, Personal and shared profiles.
+- In Expenses, use the calendar icon to open a full-screen, swipeable month. The calendar includes all entries for that month. Back restores the list’s search, filters and position. Keep the search surface compact with a 48 dp touch target and show only applied filter chips.
+- Scale the date shading to the highest spend in the displayed month. Give TalkBack the full date and amount even when the grid uses dots or abbreviated values. A selected date shows the exact total and links to expense details. Count only elapsed dates in the no-spend streak.
+- Open **Money reports** from Home or More. Give each story the full screen, with controls inside the system bars. Offer swipe and button navigation and an accessible frequency menu when the monthly, quarterly and yearly tabs do not fit. Keep the chart and caption scrollable at large text sizes.
+- Compare in-progress periods over matched days. Label the current limits used in historical reports and distinguish holding balances from recorded cash flow. Chart bars, categories and peak days open the transactions behind those figures. Spending scenarios recalculate locally and never write to the ledger.
+- Use the active workspace’s read grants and respect the Home amount-visibility setting throughout the reader. Verify private, Personal and shared profiles with fictional records.

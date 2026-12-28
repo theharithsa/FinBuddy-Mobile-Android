@@ -81,7 +81,7 @@ private fun Labels(vm: BuddyModel, kind: String) {
             Text("Person labels show who an expense was for. They don’t grant access to your records.",
                 style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
-        if (custom.size > 5) Field("Find " + title.lowercase(), search, { search = it })
+        if (custom.size > 5) CompactSearch("Find " + title.lowercase(), search, { search = it })
         Section("Custom", if (writable) "Add $noun" else "") { editing = emptyMap() }
         val matches = custom.filter { it.str("name").contains(search.trim(), true) }
         if (matches.isEmpty()) Text(
@@ -244,7 +244,7 @@ private fun Recurring(vm: BuddyModel) {
             Spacer(Modifier.height(10.dp))
         }
         Section("Ready to use")
-        Field("Search templates", query, { query = it })
+        CompactSearch("Search templates", query, { query = it })
         val defaults = standardTemplates.filter(::matches)
         if (defaults.isEmpty()) Text("No matching suggestions.")
         defaults.forEach { t ->

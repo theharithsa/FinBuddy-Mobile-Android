@@ -1,177 +1,224 @@
 package app.myfinbuddy.android
 
-import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.*
-import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import java.math.BigDecimal
 import java.math.RoundingMode
 import java.time.LocalDate
 import java.time.YearMonth
+import java.time.temporal.ChronoUnit.MONTHS
+import kotlin.math.sqrt
 import kotlinx.coroutines.launch
 
 private val weekLabels = listOf("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
+private val firstMonth = YearMonth.of(1, 1)
 
 @Composable
 internal fun SpendingCalendar(
     vm: BuddyModel,
     month: YearMonth,
     picked: LocalDate?,
-    changeMonth: (YearMonth, LocalDate?) -> Unit,
+    onClose: () -> Unit,
+    onSelection: (YearMonth, LocalDate?) -> Unit,
     showExpense: (Rec) -> Unit,
 ) {
-    val rows = vm.rows("expenses")
     val today = vm.today
-    val calendar = remember(rows, month, today) { expenseCalendar(rows, month, today) }
-    val day = calendar.selection(picked, today)
-    val list = rememberLazyListState()
+    val latest = YearMonth.from(today)
+    val lastPage = MONTHS.between(firstMonth, latest).toInt()
+    val pager = rememberPagerState(
+        initialPage = MONTHS.between(firstMonth, month).toInt().coerceIn(0, lastPage),
+        pageCount = { lastPage + 1 },
+    )
     val scope = rememberCoroutineScope()
+    val current = firstMonth.plusMonths(pager.settledPage.toLong())
+    LaunchedEffect(current) {
+        if (month != current) onSelection(current, null)
+    }
 
-    LazyColumn(
-        state = list,
-        contentPadding = PaddingValues(bottom = 24.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        item("month") {
-            CalendarMonth(
-                calendar = calendar,
-                selected = day.date,
-                today = today,
-                move = changeMonth,
-                pick = { date ->
-                    changeMonth(month, date)
-                    val details = list.layoutInfo.visibleItemsInfo.firstOrNull { it.index == 1 }
-                    if (details == null || details.offset + details.size > list.layoutInfo.viewportEndOffset) {
-                        scope.launch { list.animateScrollToItem(1) }
-                    }
-                },
-            )
-        }
-        item("selected-day") {
-            Panel {
-                Column(Modifier.semantics { liveRegion = LiveRegionMode.Polite }) {
-                    Text(formatDate(day.date.toString()), Modifier.semantics { heading() },
-                        style = MaterialTheme.typography.titleMedium)
-                    Text(money(day.total), style = MaterialTheme.typography.headlineMedium)
-                    val count = day.expenses.size
-                    Text(
-                        if (count == 0) "No expenses recorded on this day."
-                        else "$count ${if (count == 1) "expense" else "expenses"}",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
+    Column(Modifier.fillMaxSize()) {
+        Row(Modifier.fillMaxWidth().padding(horizontal = 6.dp).heightIn(min = 54.dp),
+            verticalAlignment = Alignment.CenterVertically) {
+            SmallButton("ArrowLeft", "Back to expenses", onClose)
+            Text("Spending calendar", Modifier.weight(1f).semantics { heading() },
+                style = MaterialTheme.typography.titleLarge, maxLines = 1,
+                autoSize = TextAutoSize.StepBased(minFontSize = 13.sp, maxFontSize = 21.sp))
+            TextButton(onClick = {
+                scope.launch {
+                    pager.scrollToPage(lastPage)
+                    onSelection(latest, today)
                 }
-            }
+            }) { Text("Today", style = MaterialTheme.typography.titleSmall) }
         }
-        items(day.expenses, key = { "day-expense-" + it.str("id") }) { row ->
-            LedgerExpenseRow(vm, row, showDate = false) { showExpense(row) }
-        }
-        if (calendar.total > 0) {
-            item("streak") { CalendarStreak(calendar.streak) }
+        HorizontalPager(pager, Modifier.fillMaxSize(), verticalAlignment = Alignment.Top) { page ->
+            val displayed = firstMonth.plusMonths(page.toLong())
+            val rows = vm.rows("expenses")
+            val calendar = remember(rows, displayed, today) { expenseCalendar(rows, displayed, today) }
+            CalendarMonth(vm, calendar, calendar.selection(picked, today),
+                previous = if (page > 0) ({ scope.launch { pager.animateScrollToPage(page - 1) } }) else null,
+                next = if (page < lastPage) ({ scope.launch { pager.animateScrollToPage(page + 1) } }) else null,
+                select = { date -> onSelection(displayed, date) },
+                showExpense = showExpense)
         }
     }
 }
 
 @Composable
 private fun CalendarMonth(
+    vm: BuddyModel,
     calendar: ExpenseCalendar,
-    selected: LocalDate,
-    today: LocalDate,
-    move: (YearMonth, LocalDate?) -> Unit,
-    pick: (LocalDate) -> Unit,
+    day: ExpenseDay,
+    previous: (() -> Unit)?,
+    next: (() -> Unit)?,
+    select: (LocalDate) -> Unit,
+    showExpense: (Rec) -> Unit,
 ) {
-    val month = calendar.month
-    val currentMonth = YearMonth.from(today)
     val colors = MaterialTheme.colorScheme
-    val offset = month.atDay(1).dayOfWeek.value - 1
-    val positions: List<ExpenseDay?> = List(offset) { null } + calendar.days
-    val useShortWeekLabels = LocalDensity.current.fontScale > 1.25f
-    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            AnimatedContent(month, Modifier.weight(1f), label = "Calendar month") { displayed ->
-                Text(displayed.format(insightMonthFormat), style = MaterialTheme.typography.titleLarge,
-                    modifier = Modifier.semantics { heading() })
-            }
-            IconButton(onClick = { move(month.minusMonths(1), null) },
-                modifier = Modifier.semantics { contentDescription = "Previous calendar month" }) {
-                Glyph("ChevronLeft")
-            }
-            IconButton(onClick = { move(month.plusMonths(1), null) }, enabled = month < currentMonth,
-                modifier = Modifier.semantics { contentDescription = "Next calendar month" }) {
-                Glyph("ChevronRight", tint = if (month < currentMonth) colors.onSurface else colors.outline)
-            }
-        }
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Column(Modifier.weight(1f)) {
-                Text("Spent this month", style = MaterialTheme.typography.labelMedium, color = colors.onSurfaceVariant)
-                Text(money(calendar.total), style = MaterialTheme.typography.headlineMedium)
-            }
-            OutlinedButton(onClick = { move(currentMonth, today) }) { Text("Today") }
-        }
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(3.dp)) {
-            weekLabels.forEach { label ->
-                Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
-                    Text(if (useShortWeekLabels) label.take(2) else label,
-                        style = MaterialTheme.typography.labelSmall, color = colors.onSurfaceVariant,
-                        maxLines = 1, overflow = TextOverflow.Clip)
+    val offset = calendar.month.atDay(1).dayOfWeek.value - 1
+    val weeks = (offset + calendar.days.size + 6) / 7
+    val peak = calendar.days.maxOf { it.total }.coerceAtLeast(1)
+    val largeText = LocalDensity.current.fontScale > 1.25f
+    val summary = remember { BringIntoViewRequester() }
+    val scope = rememberCoroutineScope()
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        // Leave space for the day's summary and first purchase on a portrait phone.
+        val rowHeight = ((maxHeight - 353.dp) / weeks).coerceIn(48.dp, 98.dp)
+        val totalWidth = maxWidth * .53f
+        LazyColumn(Modifier.fillMaxSize().semantics { contentDescription = "Monthly expenses" },
+            contentPadding = PaddingValues(bottom = 20.dp)) {
+            item("month") {
+                Row(Modifier.fillMaxWidth().padding(start = 18.dp, end = 6.dp, top = 8.dp, bottom = 14.dp),
+                    verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text(calendar.month.format(insightMonthFormat), Modifier.semantics { heading() },
+                            color = colors.onSurfaceVariant, style = MaterialTheme.typography.titleMedium)
+                        Text(money(calendar.total), style = MaterialTheme.typography.headlineLarge)
+                    }
+                    IconButton(onClick = { previous?.invoke() }, enabled = previous != null,
+                        modifier = Modifier.semantics { contentDescription = "Previous calendar month" }) {
+                        Glyph("ChevronLeft")
+                    }
+                    IconButton(onClick = { next?.invoke() }, enabled = next != null,
+                        modifier = Modifier.semantics { contentDescription = "Next calendar month" }) {
+                        Glyph("ChevronRight")
+                    }
+                }
+                Column(Modifier.padding(horizontal = 10.dp)) {
+                    Row(Modifier.fillMaxWidth().padding(bottom = 8.dp)) {
+                        weekLabels.forEach { label ->
+                            Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
+                                Text(if (largeText) label.take(1) else label,
+                                    style = MaterialTheme.typography.labelSmall, color = colors.onSurfaceVariant)
+                            }
+                        }
+                    }
+                    repeat(weeks) { week ->
+                        HorizontalDivider(color = colors.outlineVariant, thickness = .5.dp)
+                        Row(Modifier.fillMaxWidth()) {
+                            repeat(7) { column ->
+                                val date = calendar.days.getOrNull(week * 7 + column - offset)
+                                if (date == null) Spacer(Modifier.weight(1f))
+                                else CalendarCell(
+                                    date, vm.today, date.date == day.date, peak, rowHeight, largeText, Modifier.weight(1f),
+                                ) {
+                                    select(date.date)
+                                    scope.launch { summary.bringIntoView() }
+                                }
+                            }
+                        }
+                    }
+                    HorizontalDivider(color = colors.outlineVariant, thickness = .5.dp)
+                    Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 10.dp),
+                        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+                        val activeDays = calendar.days.count { it.expenses.isNotEmpty() }
+                        Text(if (activeDays == 1) "1 spending day" else "$activeDays spending days",
+                            Modifier.weight(1f), style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
+                        if (calendar.total > 0) {
+                            Text("Less", style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
+                            repeat(4) { index ->
+                                Box(Modifier.size(11.dp).background(dayTint(index / 3f), RoundedCornerShape(3.dp)))
+                            }
+                            Text("More", style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
+                        }
+                    }
+                }
+                // Keep the summary composed even on short screens so a tap can reveal it.
+                Row(
+                    Modifier.fillMaxWidth().padding(top = 6.dp).bringIntoViewRequester(summary)
+                        .background(colors.surfaceContainer, RoundedCornerShape(topStart = 26.dp, topEnd = 26.dp))
+                        .semantics { liveRegion = LiveRegionMode.Polite }
+                        .padding(horizontal = 20.dp, vertical = 14.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Column(Modifier.weight(1f)) {
+                        Text(formatDate(day.date.toString()), Modifier.semantics { heading() },
+                            style = MaterialTheme.typography.titleMedium)
+                        val count = day.expenses.size
+                        Text(when (count) {
+                            0 -> "No expenses recorded"
+                            1 -> "1 expense"
+                            else -> "$count expenses"
+                        }, style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
+                    }
+                    Text(money(day.total), Modifier.widthIn(max = totalWidth),
+                        style = MaterialTheme.typography.titleLarge, color = colors.primary)
                 }
             }
-        }
-        positions.chunked(7).forEach { week ->
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(3.dp)) {
-                repeat(7) { column ->
-                    val day = week.getOrNull(column)
-                    if (day == null) {
-                        Spacer(Modifier.weight(1f))
-                    } else {
-                        CalendarCell(day, today, day.date == selected, Modifier.weight(1f)) { pick(day.date) }
+            items(day.expenses, key = { "day-expense-" + it.str("id") }) { row ->
+                Box(Modifier.padding(horizontal = 18.dp)) {
+                    LedgerExpenseRow(vm, row, showDate = false) { showExpense(row) }
+                }
+            }
+            if (calendar.total > 0) {
+                item("streak") {
+                    val streak = calendar.streak
+                    Row(Modifier.padding(horizontal = 20.dp, vertical = 12.dp),
+                        horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Glyph("Flame", 20, colors.primary)
+                        Column {
+                            val days = streak?.days ?: 0
+                            Text("Longest no-spend streak · $days " + if (days == 1) "day" else "days",
+                                style = MaterialTheme.typography.titleSmall)
+                            if (streak != null) {
+                                val start = formatDate(streak.start.toString())
+                                Text(if (days == 1) start else "$start – ${formatDate(streak.end.toString())}",
+                                    style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
+                            }
+                        }
                     }
                 }
             }
         }
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(5.dp, Alignment.End),
-            verticalAlignment = Alignment.CenterVertically) {
-            Text("Less", style = MaterialTheme.typography.labelSmall, color = colors.onSurfaceVariant)
-            repeat(5) { level ->
-                Box(Modifier.size(12.dp).clip(RoundedCornerShape(4.dp)).background(calendarTone(level)))
-            }
-            Text("More", style = MaterialTheme.typography.labelSmall, color = colors.onSurfaceVariant)
-        }
     }
 }
 
-private fun spendLevel(paise: Long): Int = when {
-    paise >= 500_000L -> 4
-    paise >= 100_000L -> 3
-    paise >= 50_000L -> 2
-    paise > 0 -> 1
-    else -> 0
-}
-
 @Composable
-private fun calendarTone(level: Int): Color {
-    val colors = MaterialTheme.colorScheme
-    return lerp(colors.surfaceContainer, colors.primary, level * .105f)
-}
+private fun dayTint(strength: Float) = lerp(
+    MaterialTheme.colorScheme.surface, MaterialTheme.colorScheme.primary, .09f + strength * .32f,
+)
 
 private fun compactCalendarAmount(paise: Long): String {
     if (paise < 100_000) return money(paise)
@@ -189,64 +236,54 @@ private fun CalendarCell(
     day: ExpenseDay,
     today: LocalDate,
     selected: Boolean,
+    peak: Long,
+    rowHeight: Dp,
+    largeText: Boolean,
     modifier: Modifier,
     pick: () -> Unit,
 ) {
     val future = day.date > today && day.expenses.isEmpty()
     val colors = MaterialTheme.colorScheme
-    val shape = RoundedCornerShape(10.dp)
-    val background by animateColorAsState(
-        if (future) colors.surface else calendarTone(spendLevel(day.total)), label = "Day spending color",
-    )
-    val marker = if (selected) colors.primary else Color.Transparent
+    val shape = RoundedCornerShape(13.dp)
+    val background by animateColorAsState(when {
+        selected -> colors.primary
+        day.total > 0 -> dayTint(sqrt(day.total.toFloat() / peak))
+        else -> colors.surface
+    }, label = "Selected date")
+    val ink = when {
+        selected -> colors.onPrimary
+        future -> colors.onSurfaceVariant.copy(alpha = .55f)
+        day.date == today && day.total == 0L -> colors.primary
+        else -> colors.onSurface
+    }
     val description = if (future) "${formatDate(day.date.toString())}, future date"
         else "${formatDate(day.date.toString())}, ${money(day.total)}"
-    val largeText = LocalDensity.current.fontScale > 1.25f
     Column(
-        modifier
-            .heightIn(min = 53.dp)
-            .clip(shape)
-            .background(background)
-            .border(if (selected) 1.5.dp else 0.dp, marker, shape)
-            .selectable(selected, enabled = !future, role = Role.Button, onClick = pick)
+        modifier.heightIn(min = rowHeight).selectable(selected, enabled = !future, role = Role.Button, onClick = pick)
             .semantics { contentDescription = description }
-            .padding(horizontal = 1.dp, vertical = 5.dp),
+            .padding(horizontal = 1.dp, vertical = 3.dp)
+            .background(background, shape)
+            .then(if (!selected && day.date == today) Modifier.border(1.dp, colors.primary, shape) else Modifier)
+            .padding(vertical = 3.dp),
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text(day.date.dayOfMonth.toString(), Modifier.clearAndSetSemantics { },
-            style = MaterialTheme.typography.labelMedium,
-            color = when {
-                future -> colors.onSurfaceVariant.copy(alpha = .6f)
-                day.date == today -> colors.primary
-                else -> colors.onSurface
-            })
-        if (!future && !largeText) {
-            Text(compactCalendarAmount(day.total), Modifier.clearAndSetSemantics { },
-                style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
-                maxLines = 1, overflow = TextOverflow.Ellipsis)
-        } else if (!future && day.total > 0) {
-            Box(Modifier.padding(top = 3.dp).size(5.dp).background(colors.primary, CircleShape))
+            style = MaterialTheme.typography.bodyLarge, color = ink,
+            fontWeight = if (selected || day.date == today) FontWeight.Bold else FontWeight.Normal)
+        if (day.total == 0L) {
+            if (largeText) Spacer(Modifier.height(8.dp))
+            else Spacer(Modifier.height(15.dp))
+        } else {
+            val amount = compactCalendarAmount(day.total)
+            BoxWithConstraints(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                if (largeText || 6.dp * amount.length * LocalDensity.current.fontScale > maxWidth) {
+                    Box(Modifier.padding(top = 3.dp).size(5.dp).background(ink, CircleShape))
+                } else {
+                    Text(amount, Modifier.clearAndSetSemantics { }, color = ink,
+                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp, lineHeight = 15.sp), maxLines = 1)
+                }
+            }
         }
-    }
-}
-
-@Composable
-private fun CalendarStreak(streak: NoExpenseStreak?) {
-    Panel("mint") {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Glyph("Flame", 20, MaterialTheme.colorScheme.primary)
-            Text("Longest no-spend streak", style = MaterialTheme.typography.titleMedium)
-        }
-        Text(if (streak == null) "0 days" else "${streak.days} ${if (streak.days == 1) "day" else "days"}",
-            style = MaterialTheme.typography.headlineSmall)
-        Text(
-            when {
-                streak == null -> "An expense was recorded each day."
-                streak.days == 1 -> "No expenses recorded on ${formatDate(streak.start.toString())}."
-                else -> "${formatDate(streak.start.toString())} – ${formatDate(streak.end.toString())}"
-            },
-            style = MaterialTheme.typography.bodyMedium,
-        )
     }
 }

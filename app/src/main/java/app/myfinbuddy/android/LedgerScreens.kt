@@ -11,6 +11,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -157,25 +158,15 @@ internal fun LedgerRemove(vm: BuddyModel, kind: String, row: Rec, title: String,
     )
 }
 
-@Composable
-fun LedgerScreen(vm: BuddyModel, dest: String) {
-    when (dest) {
-        "income" -> LedgerIncome(vm)
-        "bills" -> LedgerBills(vm)
-        "expenses" -> LedgerExpenses(vm)
-    }
-}
-
 private val orderOptions = listOf("Newest first", "Oldest first", "Highest amount", "Lowest amount")
 
 @Composable
-private fun LedgerExpenses(vm: BuddyModel) {
+internal fun LedgerExpenses(vm: BuddyModel, calendarView: Boolean, toggleCalendar: (Boolean) -> Unit) {
     var selected by remember { mutableStateOf<Rec?>(null) }
-    var calendarView by rememberSaveable { mutableStateOf(false) }
     val focus = LocalFocusManager.current
     val keyboard = LocalSoftwareKeyboardController.current
-    var calendarMonth by rememberSaveable { mutableStateOf<String?>(null) }
-    var calendarDay by rememberSaveable { mutableStateOf<String?>(null) }
+    var calendarMonth by rememberSaveable(vm.month) { mutableStateOf(vm.month.toString()) }
+    var calendarDay by rememberSaveable(vm.month) { mutableStateOf<String?>(null) }
     var search by rememberSaveable { mutableStateOf("") }
     var category by rememberSaveable { mutableStateOf(vm.expenseFilter) }
     var person by rememberSaveable { mutableStateOf("") }
@@ -216,85 +207,80 @@ private fun LedgerExpenses(vm: BuddyModel) {
     }
     val list = rememberLazyListState()
     LaunchedEffect(lower, upper, search, category, person, order) { list.scrollToItem(0) }
-    BackHandler(enabled = calendarView && selected == null && vm.addExpense == null) { calendarView = false }
-    Column(Modifier.fillMaxSize().padding(horizontal = 20.dp)) {
-        Row(Modifier.fillMaxWidth().heightIn(min = 64.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text("Expenses", modifier = Modifier.weight(1f), style = MaterialTheme.typography.headlineLarge,
-                fontWeight = FontWeight.SemiBold)
-            IconButton(onClick = { vm.go("overview") }, modifier = Modifier.semantics { contentDescription = "Spending overview" }) {
-                Glyph("ChartNoAxesCombined")
-            }
+    BackHandler(enabled = calendarView && selected == null && vm.addExpense == null) { toggleCalendar(false) }
+    AnimatedContent(calendarView, modifier = Modifier.fillMaxSize(), label = "Expense view") { calendar ->
+        if (calendar) {
+            SpendingCalendar(vm, YearMonth.parse(calendarMonth), calendarDay?.ledgerDate,
+                onClose = { toggleCalendar(false) },
+                onSelection = { month, day ->
+                    calendarMonth = month.toString()
+                    calendarDay = day?.toString()
+                },
+                showExpense = { selected = it })
+            return@AnimatedContent
         }
-        SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().padding(bottom = 12.dp)) {
-            SegmentedButton(selected = !calendarView, onClick = { calendarView = false },
-                shape = SegmentedButtonDefaults.itemShape(0, 2)) { Text("List") }
-            SegmentedButton(selected = calendarView, onClick = {
-                focus.clearFocus()
-                keyboard?.hide()
-                calendarView = true
-            },
-                shape = SegmentedButtonDefaults.itemShape(1, 2)) { Text("Calendar") }
-        }
-        if (calendarView) {
-            val current = YearMonth.from(vm.today)
-            val month = minOf(calendarMonth?.let(YearMonth::parse) ?: vm.month, current)
-            SpendingCalendar(vm, month, calendarDay?.ledgerDate, { next, day ->
-                calendarMonth = next.toString()
-                calendarDay = day?.toString()
-            }) { selected = it }
-        } else LazyColumn(state = list, contentPadding = PaddingValues(bottom = 20.dp)) {
-            item {
+        Column(Modifier.fillMaxSize().padding(horizontal = 18.dp)) {
+            Row(Modifier.fillMaxWidth().heightIn(min = 56.dp), verticalAlignment = Alignment.CenterVertically) {
+                Text("Expenses", modifier = Modifier.weight(1f), style = MaterialTheme.typography.headlineMedium,
+                    autoSize = TextAutoSize.StepBased(16.sp, 27.sp), maxLines = 1)
                 if (vm.smsScope != null && vm.smsImport.supportsSms()) {
-                    TextButton(onClick = { vm.go("smsImport") }) {
-                        Glyph("TransactionSms", 19)
-                        Spacer(Modifier.width(7.dp))
-                        Text("SMS import")
-                    }
+                    SmallButton("TransactionSms", "SMS import") { vm.go("smsImport") }
                 }
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    OutlinedTextField(search, { search = it }, placeholder = { Text("Search expenses") },
-                        leadingIcon = { Glyph("Search", 21) }, singleLine = true,
-                        modifier = Modifier.weight(1f), shape = RoundedCornerShape(18.dp))
-                    IconButton(onClick = { filters = true }, modifier = Modifier.semantics { contentDescription = "Filter expenses" }) {
-                        Glyph("SlidersHorizontal")
-                    }
-                }
-                if (start == null) MonthPicker(vm) else {
-                    TextButton(onClick = { start = null; end = null }) {
-                        Text("${lower.format(datePattern)} – ${upper.format(datePattern)}  ×")
-                    }
-                }
-                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    listOf(category.ifBlank { "Category" }, people[person] ?: "Person", order).forEachIndexed { i, label ->
-                        FilterChip(selected = when (i) { 0 -> category.isNotBlank(); 1 -> person.isNotBlank(); else -> order != orderOptions.first() },
-                            onClick = { filters = true }, label = { Text(label) })
-                    }
-                }
-                Row(Modifier.fillMaxWidth().padding(vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Text("${rows.size} " + if (rows.size == 1) "expense" else "expenses", modifier = Modifier.weight(1f),
-                        color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    AnimatedContent(targetState = total, label = "Filtered total") {
-                        Text(money(it), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
-                    }
-                }
-                if (rows.isEmpty()) {
-                    Panel {
-                        Text("No expenses found", style = MaterialTheme.typography.titleMedium)
-                        Text("Try a different month or clear your filters.")
-                        TextButton(onClick = { resetFilters() }) { Text("Clear filters") }
-                    }
+                SmallButton("ChartNoAxesCombined", "Spending overview") { vm.go("overview") }
+                SmallButton("CalendarDays", "Calendar") {
+                    focus.clearFocus()
+                    keyboard?.hide()
+                    toggleCalendar(true)
                 }
             }
-            val grouped = order == orderOptions[0] || order == orderOptions[1]
-            itemsIndexed(rows, key = { _, record -> record.str("id") }) { index, row ->
-                val date = row.str("date").take(10)
-                Column(Modifier.animateItem()) {
-                    if (grouped && rows.getOrNull(index - 1)?.str("date")?.take(10) != date) {
-                        Text((if (date == vm.today.toString()) "Today · " else "") + formatDate(date),
-                            color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13.sp,
-                            modifier = Modifier.padding(top = 15.dp, bottom = 3.dp))
+            LazyColumn(state = list, contentPadding = PaddingValues(bottom = 20.dp)) {
+                item {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        CompactSearch("Search expenses", search, { search = it }, Modifier.weight(1f))
+                        IconButton(onClick = { filters = true }, modifier = Modifier.semantics { contentDescription = "Filter expenses" }) {
+                            Glyph("SlidersHorizontal", 21)
+                        }
                     }
-                    LedgerExpenseRow(vm, row, showDate = !grouped) { selected = row }
+                    if (start == null) MonthPicker(vm) else {
+                        TextButton(onClick = { start = null; end = null }) {
+                            Text("${lower.format(datePattern)} – ${upper.format(datePattern)}  ×")
+                        }
+                    }
+                    val applied = listOfNotNull(category.takeIf { it.isNotEmpty() }, people[person],
+                        order.takeIf { it != orderOptions.first() })
+                    if (applied.isNotEmpty()) {
+                        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            applied.forEach { label ->
+                                FilterChip(selected = true, onClick = { filters = true }, label = { Text(label) })
+                            }
+                        }
+                    }
+                    Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Text("${rows.size} " + if (rows.size == 1) "expense" else "expenses", modifier = Modifier.weight(1f),
+                            color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
+                        AnimatedContent(targetState = total, label = "Filtered total") {
+                            Text(money(it), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
+                        }
+                    }
+                    if (rows.isEmpty()) {
+                        Panel {
+                            Text("No expenses found", style = MaterialTheme.typography.titleMedium)
+                            Text("Try a different month or clear your filters.")
+                            TextButton(onClick = { resetFilters() }) { Text("Clear filters") }
+                        }
+                    }
+                }
+                val grouped = order == orderOptions[0] || order == orderOptions[1]
+                itemsIndexed(rows, key = { _, record -> record.str("id") }) { index, row ->
+                    val date = row.str("date").take(10)
+                    Column(Modifier.animateItem()) {
+                        if (grouped && rows.getOrNull(index - 1)?.str("date")?.take(10) != date) {
+                            Text((if (date == vm.today.toString()) "Today · " else "") + formatDate(date),
+                                color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13.sp,
+                                modifier = Modifier.padding(top = 15.dp, bottom = 3.dp))
+                        }
+                        LedgerExpenseRow(vm, row, showDate = !grouped) { selected = row }
+                    }
                 }
             }
         }

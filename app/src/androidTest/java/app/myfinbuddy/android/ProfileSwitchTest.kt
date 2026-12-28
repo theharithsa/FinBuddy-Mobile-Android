@@ -104,6 +104,7 @@ class ProfileSwitchTest {
             rule.onNodeWithContentDescription("Insight 1 of 3").assertExists()
             rule.onNodeWithText("₹123").assertExists()
             rule.onNodeWithText("₹39").assertDoesNotExist()
+            rule.onNodeWithContentDescription("Close report").performClick()
             rule.onNodeWithText("Home").performClick()
             openMenu(title)
             rule.onNodeWithText("Personal").performClick()
