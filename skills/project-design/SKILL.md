@@ -15,6 +15,7 @@ Use the [approved design review](../../design/Review.md), [walkthrough](../../de
 ## Spending calendar and money reports
 
 - In Expenses, use the calendar icon to open a full-screen, swipeable month. The calendar includes all entries for that month. Back restores the list’s search, filters and position. Keep the search surface compact with a 48 dp touch target and show only applied filter chips.
+- Use rounded square date tiles. Take both dimensions from the width of one of seven equal columns, with equal insets. Keep any extra vertical space for the selected day’s purchases. Centre dates without spending and replace an amount with a dot if the amount cannot fit.
 - Scale the date shading to the highest spend in the displayed month. Give TalkBack the full date and amount even when the grid uses dots or abbreviated values. A selected date shows the exact total and links to expense details. Count only elapsed dates in the no-spend streak.
 - Open **Money reports** from Home or More. Give each story the full screen, with controls inside the system bars. Offer swipe and button navigation and an accessible frequency menu when the monthly, quarterly and yearly tabs do not fit. Keep the chart and caption scrollable at large text sizes.
 - Compare in-progress periods over matched days. Label the current limits used in historical reports and distinguish holding balances from recorded cash flow. Chart bars, categories and peak days open the transactions behind those figures. Spending scenarios recalculate locally and never write to the ledger.

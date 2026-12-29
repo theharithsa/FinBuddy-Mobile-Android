@@ -18,12 +18,14 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import java.math.BigDecimal
 import java.math.RoundingMode
@@ -103,8 +105,6 @@ private fun CalendarMonth(
     val summary = remember { BringIntoViewRequester() }
     val scope = rememberCoroutineScope()
     BoxWithConstraints(Modifier.fillMaxSize()) {
-        // Leave space for the day's summary and first purchase on a portrait phone.
-        val rowHeight = ((maxHeight - 353.dp) / weeks).coerceIn(48.dp, 98.dp)
         val totalWidth = maxWidth * .53f
         LazyColumn(Modifier.fillMaxSize().semantics { contentDescription = "Monthly expenses" },
             contentPadding = PaddingValues(bottom = 20.dp)) {
@@ -141,7 +141,7 @@ private fun CalendarMonth(
                                 val date = calendar.days.getOrNull(week * 7 + column - offset)
                                 if (date == null) Spacer(Modifier.weight(1f))
                                 else CalendarCell(
-                                    date, vm.today, date.date == day.date, peak, rowHeight, largeText, Modifier.weight(1f),
+                                    date, vm.today, date.date == day.date, peak, largeText, Modifier.weight(1f),
                                 ) {
                                     select(date.date)
                                     scope.launch { summary.bringIntoView() }
@@ -237,14 +237,13 @@ private fun CalendarCell(
     today: LocalDate,
     selected: Boolean,
     peak: Long,
-    rowHeight: Dp,
     largeText: Boolean,
     modifier: Modifier,
     pick: () -> Unit,
 ) {
     val future = day.date > today && day.expenses.isEmpty()
     val colors = MaterialTheme.colorScheme
-    val shape = RoundedCornerShape(13.dp)
+    val shape = RoundedCornerShape(percent = 24)
     val background by animateColorAsState(when {
         selected -> colors.primary
         day.total > 0 -> dayTint(sqrt(day.total.toFloat() / peak))
@@ -258,30 +257,37 @@ private fun CalendarCell(
     }
     val description = if (future) "${formatDate(day.date.toString())}, future date"
         else "${formatDate(day.date.toString())}, ${money(day.total)}"
-    Column(
-        modifier.heightIn(min = rowHeight).selectable(selected, enabled = !future, role = Role.Button, onClick = pick)
-            .semantics { contentDescription = description }
-            .padding(horizontal = 1.dp, vertical = 3.dp)
-            .background(background, shape)
-            .then(if (!selected && day.date == today) Modifier.border(1.dp, colors.primary, shape) else Modifier)
-            .padding(vertical = 3.dp),
-        verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Text(day.date.dayOfMonth.toString(), Modifier.clearAndSetSemantics { },
-            style = MaterialTheme.typography.bodyLarge, color = ink,
-            fontWeight = if (selected || day.date == today) FontWeight.Bold else FontWeight.Normal)
-        if (day.total == 0L) {
-            if (largeText) Spacer(Modifier.height(8.dp))
-            else Spacer(Modifier.height(15.dp))
-        } else {
-            val amount = compactCalendarAmount(day.total)
-            BoxWithConstraints(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-                if (largeText || 6.dp * amount.length * LocalDensity.current.fontScale > maxWidth) {
-                    Box(Modifier.padding(top = 3.dp).size(5.dp).background(ink, CircleShape))
-                } else {
-                    Text(amount, Modifier.clearAndSetSemantics { }, color = ink,
-                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp, lineHeight = 15.sp), maxLines = 1)
+    // Keep room for taps on narrow phones. Only the column width determines the tile size.
+    Box(modifier.heightIn(min = 48.dp).padding(2.dp), contentAlignment = Alignment.Center) {
+        BoxWithConstraints(
+            Modifier.fillMaxWidth().aspectRatio(1f).clip(shape).background(background)
+                .then(if (!selected && day.date == today) Modifier.border(1.dp, colors.primary, shape) else Modifier)
+                .selectable(selected, enabled = !future, role = Role.Button, onClick = pick)
+                .semantics { contentDescription = description },
+            contentAlignment = Alignment.Center,
+        ) {
+            val compact = largeText || maxHeight < with(LocalDensity.current) { 38.sp.toDp() }
+            val detailHeight = if (compact) 8.dp else with(LocalDensity.current) { 15.sp.toDp() }
+            val tileWidth = maxWidth
+            val dateHeight = (maxHeight - detailHeight - 2.dp).coerceAtLeast(0.dp)
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                Text(day.date.dayOfMonth.toString(),
+                    Modifier.heightIn(max = dateHeight).clearAndSetSemantics { },
+                    style = MaterialTheme.typography.bodyLarge.copy(lineHeight = 1.2.em), color = ink,
+                    maxLines = 1, autoSize = TextAutoSize.StepBased(minFontSize = 10.sp, maxFontSize = 16.sp),
+                    fontWeight = if (selected || day.date == today) FontWeight.Bold else FontWeight.Normal)
+                if (day.total > 0L) {
+                    Box(Modifier.height(detailHeight), contentAlignment = Alignment.Center) {
+                        val amount = compactCalendarAmount(day.total)
+                        val style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp, lineHeight = 15.sp)
+                        val fits = !compact && rememberTextMeasurer().measure(amount, style, softWrap = false)
+                            .size.width <= with(LocalDensity.current) { (tileWidth - 4.dp).roundToPx() }
+                        if (fits) {
+                            Text(amount, Modifier.clearAndSetSemantics { }, color = ink, style = style, maxLines = 1)
+                        } else {
+                            Box(Modifier.size(5.dp).background(ink, CircleShape))
+                        }
+                    }
                 }
             }
         }

@@ -22,6 +22,16 @@ class MoneyInsightsDeviceTest {
 
     private fun nextInsight() = rule.onNodeWithText("Next insight").performClick()
 
+    private fun assertSquareDays() {
+        val days = rule.onAllNodes(isSelectable() and hasAnyAncestor(hasContentDescription("Monthly expenses")))
+            .fetchSemanticsNodes()
+        assertTrue("Expected a complete month of day tiles", days.size >= 28)
+        days.forEach { day ->
+            assertTrue("Empty calendar tile", day.size.width > 0)
+            assertEquals("Calendar date must be square", day.size.width, day.size.height)
+        }
+    }
+
     private fun chooseCadence(label: String) {
         if (rule.onAllNodesWithText(label).fetchSemanticsNodes().isEmpty()) {
             rule.onNodeWithContentDescription("Report frequency").performClick()
@@ -43,8 +53,10 @@ class MoneyInsightsDeviceTest {
             rule.onNodeWithText("List").assertDoesNotExist()
             rule.onNode(hasSetTextAction()).assertDoesNotExist()
             rule.onAllNodesWithText("₹12,740").onFirst().assertExists()
+            assertSquareDays()
             rule.onNodeWithContentDescription("Previous calendar month").performClick()
             rule.onNodeWithText("₹10,600").assertExists()
+            assertSquareDays()
             rule.onNodeWithText("Today").performClick()
             val date = vm.today.toString()
             val today = formatDate(date)
