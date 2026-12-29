@@ -270,7 +270,7 @@ private fun RecordPayment(vm: BuddyModel, occurrence: Occurrence, dismiss: () ->
                     vm.pay(bill, occurrence.dueDate, chosen.str("date").take(10), chosen.str("id"), finish)
                 }
             } else {
-                Field("Search expenses", search, { search = it; count = 15 })
+                CompactSearch("Search expenses", search, { search = it; count = 15 })
                 if (available.isEmpty()) Text("No matching unlinked expenses.")
                 available.take(count).forEach { e ->
                     Item("ReceiptText", e.str("description").ifBlank { e.str("category") },

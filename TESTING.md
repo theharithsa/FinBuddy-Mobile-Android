@@ -45,6 +45,12 @@ The 1.1.1 baseline covered the following fourteen instrumented scenarios. The 1.
 
 Stop the backend emulators after testing and remove the four port reversals. Rebuild without `-PfinbuddyEmulators=true` for a normal installation. The two builds use the same Gradle output path.
 
+## Full-screen calendar and reports
+
+On 29 December 2026 the post-build-8 redesign passed 38 unit tests and all 21 instrumented tests on an Android 17 emulator with isolated Firebase services. The tested emulator APK SHA-256 was `622d734b3d43432f9963853594a3934f7ecb8bdce14fd5609d85b0fa5de99b3e`. A separate build using the standard Firebase configuration produced the debug APK and minified release bundle. Debug and release lint each reported zero errors and the existing Gradle version advisory.
+
+Repeat `MoneyInsightsDeviceTest` on a 320 dp wide phone in dark mode with font scale 1.3 and animator duration scale zero. Both journeys passed under those settings. The sample journey checks the list search after leaving the calendar, switches months, masks and reveals the report, opens purchases and changes a simulated category reduction. The private and Personal journey verifies period totals and separation across sign-in and sign-out. `ProfileSwitchTest` verifies that a shared member with expense-only access sees only that profile’s spending insights.
+
 ## Version 1.2.0 verification
 
 On 15 December 2026, 28 JVM tests and 17 instrumented tests passed. The instrumented suite used Android 17 and isolated Firebase Auth, Firestore, Storage and Functions emulators. The SMS cases cover category mapping, classification, concurrent private writes, encrypted attachments, permission recovery and Personal sync. The sync test confirmed that a retry preserves an edited expense and that message text and sender details stay on the phone.

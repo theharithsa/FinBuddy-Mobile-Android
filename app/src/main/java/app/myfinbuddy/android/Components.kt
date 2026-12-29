@@ -5,19 +5,24 @@ import androidx.compose.animation.core.*
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.*
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.*
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.*
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.*
 import androidx.core.graphics.PathParser
@@ -161,6 +166,49 @@ private val hexTone = Regex("#[0-9a-fA-F]{6}")
         Text(label,style=MaterialTheme.typography.titleMedium)
     }
 }
+@Composable
+internal fun CompactSearch(label: String, value: String, change: (String) -> Unit, modifier: Modifier = Modifier) {
+    val colors = MaterialTheme.colorScheme
+    val type = MaterialTheme.typography.bodyMedium
+    val focus = LocalFocusManager.current
+    var focused by remember { mutableStateOf(false) }
+    val shape = RoundedCornerShape(12.dp)
+    Box(modifier, contentAlignment = Alignment.CenterEnd) {
+        BasicTextField(
+            value = value,
+            onValueChange = change,
+            modifier = Modifier.fillMaxWidth().onFocusChanged { focused = it.isFocused }
+                .semantics { contentDescription = label },
+            textStyle = type.copy(color = colors.onSurface),
+            singleLine = true,
+            cursorBrush = SolidColor(colors.primary),
+            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+            keyboardActions = KeyboardActions(onSearch = { focus.clearFocus() }),
+        ) { input ->
+            Box(Modifier.heightIn(min = 48.dp), contentAlignment = Alignment.CenterStart) {
+                Row(
+                    Modifier.fillMaxWidth().heightIn(min = 38.dp).background(colors.surfaceContainer, shape)
+                        .then(if (focused) Modifier.border(1.dp, colors.primary, shape) else Modifier)
+                        .padding(start = 12.dp, end = if (value.isEmpty()) 10.dp else 46.dp, top = 6.dp, bottom = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Glyph("Search", 18, if (focused) colors.primary else colors.onSurfaceVariant)
+                    Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
+                        if (value.isEmpty()) Text(label, style = type, color = colors.onSurfaceVariant)
+                        input()
+                    }
+                }
+            }
+        }
+        if (value.isNotEmpty()) {
+            IconButton(onClick = { change("") }, modifier = Modifier.semantics { contentDescription = "Clear search" }) {
+                Glyph("X", 17, colors.onSurfaceVariant)
+            }
+        }
+    }
+}
+
 @Composable fun Field(label:String,value:String,onChange:(String)->Unit,numeric:Boolean=false){
     OutlinedTextField(value,onChange,Modifier.fillMaxWidth().padding(vertical=5.dp),label={Text(label)},singleLine=true,
         shape=RoundedCornerShape(16.dp),keyboardOptions=KeyboardOptions(keyboardType=if(numeric)KeyboardType.Decimal else KeyboardType.Text))

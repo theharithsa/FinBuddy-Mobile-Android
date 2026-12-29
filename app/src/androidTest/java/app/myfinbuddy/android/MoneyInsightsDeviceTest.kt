@@ -1,6 +1,5 @@
 package app.myfinbuddy.android
 
-import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.lifecycle.ViewModelProvider
@@ -21,6 +20,25 @@ import java.util.UUID
 class MoneyInsightsDeviceTest {
     @get:Rule val rule = createAndroidComposeRule<FinBuddyActivity>()
 
+    private fun nextInsight() = rule.onNodeWithText("Next insight").performClick()
+
+    private fun assertSquareDays() {
+        val days = rule.onAllNodes(isSelectable() and hasAnyAncestor(hasContentDescription("Monthly expenses")))
+            .fetchSemanticsNodes()
+        assertTrue("Expected a complete month of day tiles", days.size >= 28)
+        days.forEach { day ->
+            assertTrue("Empty calendar tile", day.size.width > 0)
+            assertEquals("Calendar date must be square", day.size.width, day.size.height)
+        }
+    }
+
+    private fun chooseCadence(label: String) {
+        if (rule.onAllNodesWithText(label).fetchSemanticsNodes().isEmpty()) {
+            rule.onNodeWithContentDescription("Report frequency").performClick()
+        }
+        rule.onNodeWithText(label).performClick()
+    }
+
     @Test
     fun sampleCalendarAndReportsWorkOffline() {
         val vm = rule.runOnIdle { ViewModelProvider(rule.activity)[BuddyModel::class.java] }
@@ -30,24 +48,58 @@ class MoneyInsightsDeviceTest {
             rule.onNodeWithText("Expenses").performClick()
             rule.onNode(hasSetTextAction()).performTextInput("Chai and breakfast")
             rule.onNodeWithText("Fuel and travel").assertDoesNotExist()
-            rule.onNodeWithText("Calendar").performClick()
-            rule.onNodeWithText("₹12,740").assertExists()
+            rule.onNodeWithContentDescription("Calendar").performClick()
+            rule.onNodeWithContentDescription("Add expense").assertDoesNotExist()
+            rule.onNodeWithText("List").assertDoesNotExist()
+            rule.onNode(hasSetTextAction()).assertDoesNotExist()
+            rule.onAllNodesWithText("₹12,740").onFirst().assertExists()
+            assertSquareDays()
+            rule.onNodeWithContentDescription("Previous calendar month").performClick()
+            rule.onNodeWithText("₹10,600").assertExists()
+            assertSquareDays()
             rule.onNodeWithText("Today").performClick()
             val date = vm.today.toString()
             val today = formatDate(date)
             val total = vm.rows("expenses").filter { it.str("date").take(10) == date }.sumOf { it.expensePaise }
             rule.onNodeWithContentDescription("$today, ${money(total)}").assertIsSelected()
-            rule.onNode(SemanticsMatcher.keyIsDefined(SemanticsActions.ScrollToIndex)).performScrollToNode(hasText(today))
-            rule.onNodeWithText(today).assertIsDisplayed()
-            rule.onNodeWithText("List").performClick()
+            rule.onNodeWithText(today).performScrollTo().assertIsDisplayed()
+            rule.onNodeWithContentDescription("Back to expenses").performClick()
             rule.onNode(hasSetTextAction()).assertTextContains("Chai and breakfast")
             rule.onNodeWithText("Fuel and travel").assertDoesNotExist()
+            rule.onNodeWithContentDescription("Clear search").performClick()
+            rule.onNodeWithText("Fuel and travel").performScrollTo().assertIsDisplayed()
 
             rule.onNode(hasText("More") and hasClickAction()).performClick()
             rule.onNodeWithText("Money reports").performScrollTo().performClick()
             rule.waitUntil(10_000) { rule.onAllNodesWithText("₹12,740").fetchSemanticsNodes().isNotEmpty() }
-            rule.onNodeWithText("Next insight").performScrollTo().performClick()
+            rule.onNodeWithContentDescription("Add expense").assertDoesNotExist()
+            rule.onNodeWithContentDescription("Hide amounts").performClick()
+            rule.onNodeWithText("₹12,740").assertDoesNotExist()
+            rule.onNodeWithText("Amounts hidden").assertIsDisplayed()
+            rule.onNodeWithContentDescription("Show amounts").performClick()
+            nextInsight()
             rule.onNodeWithText("Where it went").assertIsDisplayed()
+            rule.onNode(hasText("Shopping") and hasClickAction()).performScrollTo().performClick()
+            rule.onNodeWithText("Household groceries").assertIsDisplayed()
+            rule.onNodeWithText("Chai and breakfast").assertDoesNotExist()
+            rule.onNodeWithContentDescription("Close purchases").performClick()
+            nextInsight()
+            rule.onNodeWithText("Shopping is closest to its limit").performScrollTo().assertIsDisplayed()
+            nextInsight()
+            rule.onNodeWithText("Around ₹85 left per ₹100 earned").performScrollTo().assertIsDisplayed()
+            nextInsight()
+            rule.onNodeWithText("What changed").assertIsDisplayed()
+            nextInsight()
+            rule.onNodeWithText("Your spending rhythm").assertIsDisplayed()
+            nextInsight()
+            rule.onNodeWithText("₹827").assertExists()
+            rule.onNodeWithText("20%").performScrollTo().performClick()
+            rule.onNodeWithText("₹1,654").assertExists()
+            rule.onNodeWithText("Done").performClick()
+            rule.onNodeWithContentDescription("Add expense").assertIsDisplayed()
+            rule.runOnIdle { assertEquals(1_274_000L, vm.rows("expenses").filter {
+                it.str("date").startsWith(vm.month.toString())
+            }.sumOf { it.expensePaise }) }
         } finally {
             rule.runOnIdle { vm.exit() }
         }
@@ -87,13 +139,14 @@ class MoneyInsightsDeviceTest {
 
         fun openCalendar(amount: String) {
             rule.onNodeWithText("Expenses").performClick()
-            rule.onNodeWithText("Calendar").performClick()
+            rule.onNodeWithContentDescription("Calendar").performClick()
             rule.onNodeWithContentDescription("${formatDate(vm.today.toString())}, $amount").performScrollTo().performClick()
         }
 
         fun calendarExpense(title: String) {
-            rule.onNode(SemanticsMatcher.keyIsDefined(SemanticsActions.ScrollToIndex)).performScrollToNode(hasText(title))
+            rule.onNodeWithContentDescription("Monthly expenses").performScrollToNode(hasText(title))
             rule.onNodeWithText(title).assertIsDisplayed()
+            rule.onNodeWithContentDescription("Back to expenses").performClick()
         }
 
         var created = false
@@ -111,7 +164,7 @@ class MoneyInsightsDeviceTest {
             save("holdings", mapOf("name" to "Private savings", "kind" to "Savings", "asOf" to today, "amountPaise" to 52_000L))
 
             openCalendar("₹530")
-            rule.onNodeWithText("2 expenses").assertIsDisplayed()
+            rule.onNodeWithText("2 expenses").performScrollTo().assertIsDisplayed()
             calendarExpense("Private groceries")
 
             openReports()
@@ -120,17 +173,17 @@ class MoneyInsightsDeviceTest {
             waitForText("₹75")
             rule.onNodeWithText("Current month").performClick()
             waitForText("₹530")
-            rule.onNodeWithText("Next insight").performScrollTo().performClick()
+            nextInsight()
             rule.onNodeWithText("Where it went").assertIsDisplayed()
-            rule.onNodeWithText("Next insight").performScrollTo().performClick()
+            nextInsight()
             rule.onNodeWithText("Budget check-in").assertIsDisplayed()
             rule.onNodeWithText("₹450 of ₹1,000").assertExists()
-            rule.onNodeWithText("Next insight").performScrollTo().performClick()
+            nextInsight()
             rule.onNodeWithText("Cash left after recorded expenses").assertIsDisplayed()
             rule.onNodeWithText("₹970").assertExists()
-            rule.onNodeWithText("Quarterly").performClick()
+            chooseCadence("Quarterly")
             waitForText(ReportCadence.Quarterly.containing(YearMonth.from(vm.today)).title)
-            rule.onNodeWithText("Yearly").performClick()
+            chooseCadence("Yearly")
             waitForText(ReportCadence.Yearly.containing(YearMonth.from(vm.today)).title)
 
             rule.runOnIdle {
@@ -150,9 +203,9 @@ class MoneyInsightsDeviceTest {
             openReports()
             rule.onNodeWithText("₹840").assertExists()
             rule.onNodeWithText("₹530").assertDoesNotExist()
-            rule.onNodeWithText("Quarterly").performClick()
+            chooseCadence("Quarterly")
             waitForText("₹840")
-            rule.onNodeWithText("Yearly").performClick()
+            chooseCadence("Yearly")
             waitForText("₹840")
 
             rule.runOnIdle { vm.exit() }

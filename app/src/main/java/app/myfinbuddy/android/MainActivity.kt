@@ -12,8 +12,10 @@ import androidx.compose.animation.core.*
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.*
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.*
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.*
@@ -78,11 +80,11 @@ class FinBuddyActivity:ComponentActivity(){
         setContent {
             BuddyTheme(vm) {
                 val view=LocalView.current
-                val night=LocalNight.current
+                val darkBars = LocalNight.current || vm.dest == "reports"
                 SideEffect{
                     WindowCompat.getInsetsController(window,view).apply {
-                        isAppearanceLightStatusBars=!night
-                        isAppearanceLightNavigationBars=!night
+                        isAppearanceLightStatusBars = !darkBars
+                        isAppearanceLightNavigationBars = !darkBars
                     }
                 }
                 val scenes=remember { android.util.LruCache<Int,ImageBitmap>(4) }
@@ -136,7 +138,8 @@ private val symbols=listOf("House","ReceiptText","Plus","Landmark","LayoutDashbo
                                 .background(MaterialTheme.colorScheme.primaryContainer,CircleShape))
                             Glyph(symbols[index],23,color)
                         }
-                        Text(tab.replaceFirstChar { it.uppercase() },style=MaterialTheme.typography.labelSmall,color=color)
+                        Text(tab.replaceFirstChar { it.uppercase() }, style = MaterialTheme.typography.labelSmall,
+                            color = color, maxLines = 1, autoSize = TextAutoSize.StepBased(9.sp, 12.sp))
                     }
                 }
             }
@@ -151,9 +154,13 @@ private val symbols=listOf("House","ReceiptText","Plus","Landmark","LayoutDashbo
         vm.message=null
     }
     BackHandler(enabled=vm.dest !in listOf("home","welcome","start","retry") && vm.addExpense==null){vm.back()}
-    Scaffold(bottomBar={if(vm.loaded) Dock(vm)},snackbarHost={SnackbarHost(snacks)}) {pad->
-        Box(Modifier.fillMaxSize().padding(pad).consumeWindowInsets(pad).imePadding(),contentAlignment=Alignment.TopCenter) {
-            AnimatedContent(targetState=vm.dest,modifier=Modifier.widthIn(max=680.dp).fillMaxHeight(),
+    var calendarOpen by rememberSaveable(vm.dest) { mutableStateOf(false) }
+    val reportOpen = vm.dest == "reports"
+    Scaffold(bottomBar={if(vm.loaded && !reportOpen && !calendarOpen) Dock(vm)},snackbarHost={SnackbarHost(snacks)}) {pad->
+        // Report artwork extends behind the system bars. The reader insets its own controls.
+        val insets = if (reportOpen) Modifier else Modifier.padding(pad).consumeWindowInsets(pad)
+        Box(Modifier.fillMaxSize().then(insets).imePadding(),contentAlignment=Alignment.TopCenter) {
+            AnimatedContent(targetState=vm.dest,modifier=Modifier.widthIn(max=if(reportOpen) Dp.Infinity else 680.dp).fillMaxHeight(),
                 transitionSpec={
                     if (initialState == "start" || targetState == "start") {
                         (fadeIn(tween(260)) + slideInVertically(tween(340, easing = LinearOutSlowInEasing)) { it/38 })
@@ -177,7 +184,9 @@ private val symbols=listOf("House","ReceiptText","Plus","Landmark","LayoutDashbo
                     !vm.loaded->Unit
                     dest=="home"->Home(vm)
                     dest=="reports"->MoneyReportsScreen(vm)
-                    dest in listOf("expenses","income","bills")->LedgerScreen(vm,dest)
+                    dest=="expenses"->LedgerExpenses(vm, calendarOpen) { calendarOpen = it }
+                    dest=="income"->LedgerIncome(vm)
+                    dest=="bills"->LedgerBills(vm)
                     dest in listOf("savings","vision","budgets","overview")->PlanningScreen(vm,dest)
                     else->MoreScreen(vm,dest)
                 }
