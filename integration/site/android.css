@@ -127,10 +127,10 @@
 .android .columns h3 { border-top: 2px solid #bcaddf; margin: 0 0 12px; padding-top: 18px; }
 .android details { border-top: 1px solid #c9bfdd; }
 .android details:last-child { border-bottom: 1px solid #c9bfdd; }
-.android summary { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 18px 8px 18px 0; font-weight: 650; line-height: 1.45; cursor: pointer; }
+.android summary { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 18px .8em 18px 0; font-weight: 650; line-height: 1.45; cursor: pointer; }
 .android summary::-webkit-details-marker { display: none; }
-.android summary::after { content: "+"; font-size: 1.55rem; font-weight: 400; color: var(--violet); line-height: 1; }
-.android details[open] summary::after { transform: rotate(45deg); }
+.android summary::after { content: "+"; display: grid; place-items: center; width: 1em; flex: none; font-size: 1.55rem; font-weight: 400; color: var(--violet); line-height: 1; }
+.android details[open] summary::after { transform: rotate(45deg) scale(.85); }
 .android details p { margin-bottom: 24px; }
 .android details a { color: var(--violet); text-decoration: underline; text-underline-offset: 4px; overflow-wrap: anywhere; }
 .android .scenario { background: #f6dfce; }
