@@ -5,6 +5,8 @@ description: Design FinBuddy Android journeys, Compose screens, loading states, 
 
 # FinBuddy Android design
 
+On the Android website use responsive chapter layouts, real device screenshots, keyboard-operable Day and Night and food spending examples, and a static reduced-motion path. Check 320–1366 px and enlarged text including expanded questions.
+
 Use the [approved design review](../../design/Review.md), [walkthrough](../../design/FinBuddy-Android.mp4) and current Compose implementation as the starting point. The [web app](https://myfinbuddy.app/) establishes product behavior and profile semantics. Check what the Android app currently supports before promising parity.
 
 - Plan entry, loading, empty, error, permission-denied and success states for each affected journey. Keep Google sign-in, private offline and the sample workspace in one app. Show the destination profile before a financial action and clear stale screens and drafts during account or profile transitions.
