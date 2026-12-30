@@ -1,11 +1,11 @@
 .android { --lavender: #ebe5ff; line-height: 1.55; }
 .pocket, .stories article { display:grid; grid-template-columns: 1fr 1.1fr; gap: 6%; align-items:center; padding-block: clamp(40px,5vw,80px); }
-.beta { display:inline-flex; gap:10px; align-items:center; padding:7px 15px; background:#d8f1df; color:#185435; border-radius:100px; font-weight:650; }
-.beta::before { content:""; width:9px; height:9px; background:#207047; border-radius:50%; }
 .pocket h1 { max-width:12ch; font-size:clamp(3.2rem,6.6vw,6.8rem); }
 .pocket em { display:block; }
 .android .actions { margin:26px 0 14px; }
 .fine { font-size:.9rem; color:var(--muted); }
+.pocket .fine + .fine { margin-top:6px; }
+.signup .fine { margin-bottom:22px; }
 .landscape { position:relative; overflow:hidden; aspect-ratio:1.05; background:#dfd7ff; border-radius:8%; }
 .landscape svg { position:absolute; width:100%; height:100%; }
 .phone { width: min(66%,254px); margin:auto; aspect-ratio:9/19; border-radius:13% / 6.16%; overflow:hidden; box-shadow:0 0 0 5px #251d35,0 0 0 7px #756e82,0 24px 45px #29165b38; position:relative; }
@@ -16,10 +16,9 @@
 .dusk { right:14%; top:18%; transform:rotate(7deg); }
 .signup { background:var(--lavender); padding-block:clamp(38px,5vw,76px); }
 .android h2 { margin:16px 0 22px; font-size:clamp(2.5rem,5vw,4.6rem); }
-.signup ol { display:grid; grid-template-columns:repeat(3,1fr); gap:5%; padding:0; margin:40px 0 24px; list-style:none; }
+.signup ul { display:grid; grid-template-columns:repeat(3,1fr); gap:5%; padding:0; margin:40px 0 24px; list-style:none; }
 .signup li { border-top:1px solid #bdb0e1; padding-top:24px; }
 .signup h3 { display:flex; align-items:center; gap:12px; font-size:1.35rem; }
-.signup h3::before { content:counter(list-item); display:grid; place-items:center; background:var(--accent); color:white; width:36px; height:36px; border-radius:50%; font-size:1rem; }
 .signup li p { margin:14px 0 6px; }
 .play { display:block; width:182px; margin-left:-12px; }
 .android details { border-top:1px solid #c8bddf; padding-top:8px; }
@@ -39,9 +38,9 @@
 .trial a:not(.button) { text-decoration:underline; text-underline-offset:4px; }
 .trial .primary { color:var(--dark); background:var(--lavender); }
 @media(max-width:820px) {
-  .pocket, .signup ol, .stories article, .stories article:nth-of-type(even) { grid-template-columns:1fr; gap:28px; }
+  .pocket, .signup ul, .stories article, .stories article:nth-of-type(even) { grid-template-columns:1fr; gap:28px; }
   .landscape { width:min(100%,520px); margin:auto; }
   .pocket h1 { font-size:clamp(3rem,12vw,5.4rem); }
   .stories article .phone { order:2; width:min(60%,215px); margin-block:12px; }
-  .signup ol { gap:16px; }
+  .signup ul { gap:16px; }
 }

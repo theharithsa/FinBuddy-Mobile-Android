@@ -1,6 +1,6 @@
 # FinBuddy for Android
 
-[Join the closed beta](https://groups.google.com/g/finbuddy-android-closed-beta) · [FinBuddy for Android](https://myfinbuddy.app/android) · [Original design review](design/Review.md) · [Contributing and project skills](skills/README.md)
+[Get FinBuddy on Google Play](https://play.google.com/store/apps/details?id=app.myfinbuddy.android) · [FinBuddy for Android](https://myfinbuddy.app/android) · [Original design review](design/Review.md) · [Contributing and project skills](skills/README.md)
 
 FinBuddy is a Kotlin and Jetpack Compose app for Android 8.0 and later. The maintainer's 1.1.0 walkthrough in `artifacts/FinBuddy-1.1.0-Walkthrough.mp4` shows an Android emulator opening a test account, switching from Personal to a shared household and managing profiles. The name and records are fictional. The recording uses a simulated network delay and the initials fallback for an account without a photo.
 
@@ -36,9 +36,9 @@ Open **More → Settings → App icon**. Preview Classic, Porcelain or Origami o
 
 ## Try it on a phone
 
-For the free Play beta, [join the tester group](https://groups.google.com/g/finbuddy-android-closed-beta), [opt in with the same Google Account](https://play.google.com/apps/testing/app.myfinbuddy.android) and [install or update FinBuddy](https://play.google.com/store/apps/details?id=app.myfinbuddy.android). Use test data in the beta.
+[Install FinBuddy from Google Play](https://play.google.com/store/apps/details?id=app.myfinbuddy.android) on a phone with Android 8.0 or later. If the listing is unavailable for your device, [use FinBuddy in your browser](https://myfinbuddy.app/signin). Choose **Explore sample household** in the Android app to try it with fictional records.
 
-**Upgrading through Google Play** · The 1.1.1 beta reached all 178 countries and regions on 13 December 2026. The update from 1.0.1 adds shared profiles, personal greetings and launcher icons. Update in place through Play to keep your private ledger. Uninstalling FinBuddy or clearing its storage erases that ledger. If you already have a private ledger, Home offers **Continue with Google** and **Stay offline**. You can also open **More → Continue with Google** later. [Android privacy notice](https://myfinbuddy.app/docs/privacy-policy.html#android-closed-beta)
+**Upgrading through Google Play** · Update in place through Play to keep your private ledger. Uninstalling FinBuddy or clearing its storage erases that ledger. If you already have a private ledger, Home offers **Continue with Google** and **Stay offline**. You can also open **More → Continue with Google** later. [Android privacy notice](https://myfinbuddy.app/docs/privacy-policy.html#android-closed-beta)
 
 * **Continue with Google** opens the last available profile for that Google account. Choose the same Google account you use at [myfinbuddy.app](https://myfinbuddy.app/). Saving an attached receipt uploads it to the selected profile. Members with Expenses access can see receipts saved in a shared profile. Tap **Clear file** before saving to keep just the extracted details. Use **More → Refresh workspace** to pull in edits from the web. Use **More → Sign out** and **Use on this device** to return to private records.
 * **Explore sample household** opens fictional data. Add a ₹1,250 expense to see the balance fall from ₹45,560 to ₹44,310. Under **Savings → FinVision**, change the monthly deposit to ₹9,500. The forecast updates independently of your holdings. Leaving the sample or restarting the process discards sample changes.
