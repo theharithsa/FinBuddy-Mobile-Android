@@ -36,7 +36,7 @@ Open **More → Settings → App icon**. Preview Classic, Porcelain or Origami o
 
 ## Try it on a phone
 
-[Install FinBuddy from Google Play](https://play.google.com/store/apps/details?id=app.myfinbuddy.android) on a phone with Android 8.0 or later. Choose **Explore sample household** to try it with fictional records.
+[Install FinBuddy from Google Play](https://play.google.com/store/apps/details?id=app.myfinbuddy.android) on a phone with Android 8.0 or later. If the listing is unavailable for your device, [use FinBuddy in your browser](https://myfinbuddy.app/signin). Choose **Explore sample household** in the Android app to try it with fictional records.
 
 **Upgrading through Google Play** · Update in place through Play to keep your private ledger. Uninstalling FinBuddy or clearing its storage erases that ledger. If you already have a private ledger, Home offers **Continue with Google** and **Stay offline**. You can also open **More → Continue with Google** later. [Android privacy notice](https://myfinbuddy.app/docs/privacy-policy.html#android-closed-beta)
 
