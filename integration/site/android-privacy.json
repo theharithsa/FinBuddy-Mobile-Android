@@ -1,6 +1,6 @@
 {
   "id": "android-closed-beta",
-  "title": "FinBuddy for Android · closed beta",
+  "title": "FinBuddy for Android",
   "paragraphs": [
     "FinBuddy for Android lets you use a private ledger on this phone or explore sample records. Google sign-in is optional. Version 1.0.1 added personal account sync. Version 1.1.1 adds shared profiles, invitations and member permissions.",
     "Choose Use on this device to keep your ledger and saved receipts on this phone. FinBuddy encrypts them with a key held in Android Keystore. Signing in later leaves those records on this device and does not upload them. Appearance settings, including your choice of app icon, stay on the phone. The icon can follow the active profile’s colour or use a colour you choose. Changes to the sample household clear when you leave it.",
