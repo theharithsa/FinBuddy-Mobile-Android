@@ -5,6 +5,8 @@ description: Update FinBuddy Android user instructions, test evidence, release n
 
 # FinBuddy Android documentation
 
+Keep the Android website focused on what the app shows. Put setup answers below the install action. Preserve the two sign-in labels, limits, optional SMS choice, support and update warning.
+
 Review each Android tour chapter against reachable Compose screens. Check the SMS history amount rule, in-place upgrade warning, sample arithmetic and Play and browser links in both publication targets. Label illustrative amounts explicitly.
 
 Choose the surface that owns the information.

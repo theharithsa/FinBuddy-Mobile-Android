@@ -5,6 +5,8 @@ description: Maintain the native FinBuddy app built with Kotlin and Jetpack Comp
 
 # FinBuddy Android service
 
+For the Android landing page use only sample screens from the Play listing or review fixtures. Check for private data before publishing. Verify the six landscape and screenshot groups against the generated host page and hash each added PNG in the web integration lock. No Kotlin or Play release is needed for site-only changes.
+
 Maintain the Android tour in integration/site/android.html and android.css. Match the live navigation, permissions and local storage model. Test both Home illustrations and both example totals. Keep the integration API and privacy files outside visual changes.
 
 This checkout builds the Kotlin and Jetpack Compose client with package `app.myfinbuddy.android`. Current version, SDK levels and Firebase configuration checks are in [app/build.gradle](../../app/build.gradle). Use the [service continuation](continuation.md) for dated source, test and release evidence.

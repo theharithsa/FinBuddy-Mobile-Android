@@ -96,7 +96,7 @@
         "./gradlew -PfinbuddyEmulators=true :app:assembleDebug :app:assembleDebugAndroidTest :app:testDebugUnitTest"
       ],
       "continuation": "skills/service-android/continuation.md",
-      "lastReviewedRevision": "c44a62531634aaa6ca4f41eaa6ea93dfbac127ef"
+      "lastReviewedRevision": "82abaebabb277a64697acb5883a1e0e2b1fb30b1"
     }
   ]
 }
