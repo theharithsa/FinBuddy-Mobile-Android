@@ -1,36 +1,22 @@
-<main id="main" class="android" tabindex="-1">
-  <section class="intro-band wrap" aria-labelledby="android-title">
-    <div class="intro-copy">
-      <p class="chapter">FinBuddy for Android</p>
-      <h1 id="android-title">What’s left <em>after bills?</em></h1>
-      <p class="intro-text">Your salary just came in. Rent is due next week. See what you can spend today, what’s already spoken for and how much you can put away.</p>
-      <div class="android-actions">
-        <a class="store" href="https://play.google.com/store/apps/details?id=app.myfinbuddy.android"><img src="../media/google-play.png" width="646" height="250" alt="Get FinBuddy on Google Play"></a>
-        <a class="jump" href="#features">Explore the app <span aria-hidden="true">↓</span></a>
-      </div>
-      <p class="caption">Android 8.0 or later · No account required</p>
-      <a class="browser-link" href="../signin">Use FinBuddy on the web</a>
+<main class="android" id="main" tabindex="-1">
+  <section class="vista" aria-labelledby="android-title">
+    <p class="brand">FinBuddy for Android</p>
+    <h1 id="android-title">After bills, <span>what’s yours?</span></h1>
+    <p>See what’s left of your salary after expenses, rent and EMIs.</p>
+    <div class="actions">
+      <a class="store" href="https://play.google.com/store/apps/details?id=app.myfinbuddy.android"><img src="../media/google-play.png" width="646" height="250" alt="Get FinBuddy on Google Play"></a>
+      <a href="#features">See it in action ↓</a>
     </div>
     <fieldset class="valley">
-      <legend class="sr-android">Choose a sample Home screen</legend>
-      <div class="scenery" aria-hidden="true">
-        <svg viewBox="0 0 600 610" preserveAspectRatio="xMidYMid slice">
-          <circle class="sun" cx="450" cy="157" r="78"/>
-          <path fill="currentColor" opacity=".18" d="M0 267 93 192 224 276 456 211 600 110V610H0Z"/>
-          <path fill="currentColor" opacity=".32" d="M0 242 107 300 274 219 490 320 600 224V610H0Z"/>
-          <path fill="currentColor" opacity=".58" d="M0 329 123 371 300 295 405 378 600 284V610H0Z"/>
-          <path class="lake" d="M0 390H600V610H0Z"/>
-          <path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" d="M85 128q12-3 19 6 5-10 16-10m-54 32q8-2 13 4 4-7 12-7"/>
-          <path stroke="#fff" opacity=".7" stroke-width="3" d="M36 427h82m-42 17h61m305-32h64m-26 18h73m-106 24h61"/>
-          <path fill="currentColor" d="M0 384 96 459 191 477 412 482 514 457 600 357V610H0Z"/>
-          <g class="pines"><path id="pine" d="M22 0 6 49H14L0 83H19V97H25V83H44L30 49H38Z"/>
-            <use href="#pine" x="53" y="25"/><use href="#pine" x="480" y="50"/><use href="#pine" x="510" y="14"/><use href="#pine" x="550" y="-20"/>
-          </g>
-        </svg>
-      </div>
-      <div class="handset" aria-hidden="true">
-        <img src="../media/android-home.png" width="1440" height="2560" fetchpriority="high" alt="Sample Home in daylight with ₹45,560 left after bills">
-        <img src="../media/android-night.png" width="1440" height="2560" alt="Night view with ₹44,310 left after a ₹1,250 dinner">
+      <legend class="sr-android">Preview a sample day on Home</legend>
+      <div class="land" aria-hidden="true"></div>
+      <div class="fleet">
+        <div class="phone left"><img fetchpriority="high" src="../media/android-calendar.png" alt="December spending calendar with the 20th selected"></div>
+        <div class="phone right"><img fetchpriority="high" src="../media/android-categories.png" alt="Shopping accounts for 65% of spending in this sample report"></div>
+        <div class="phone focus">
+          <img src="../media/android-today.png" alt="Ananya’s personal Home with upcoming bills and expenses" fetchpriority="high">
+          <img src="../media/android-night.png" alt="Home after dinner in dark mode" class="framed">
+        </div>
       </div>
       <div class="toggle">
         <label><input type="radio" name="sky" value="day" checked><span>Day</span></label>
@@ -43,70 +29,52 @@
     </fieldset>
   </section>
 
-  <nav class="tour-links wrap" aria-label="Android app tour">
-    <a href="#features">Monthly balance</a><a href="#expenses">Expenses</a><a href="#sms">SMS import</a>
-    <a href="#reports">Calendar &amp; reports</a><a href="#goals">Savings</a><a href="#profiles">Profiles</a><a href="#join">Get started</a>
-  </nav>
-
-  <section class="chapter-row wrap" id="features">
-    <div>
-      <p class="chapter">01 / Home</p>
-      <h2>See where your salary goes.</h2>
-      <p>Add your income and schedule the bills and EMIs you expect this month. Tap the balance on Home to see how it was calculated. Use the eye icon to hide amounts when someone’s nearby.</p>
-      <h3>When the EMI goes through</h3>
-      <p>Open the upcoming bill and record the payment. Already logged the debit? Link that expense to the bill so it counts just once.</p>
+  <section class="capture wrap" id="features">
+    <h2>From chai to EMIs.<br><span>Every rupee counts.</span></h2>
+    <div class="duet">
+      <article id="expenses">
+        <h3>Snap the bill.</h3>
+        <p>Scan a photo or PDF on your phone. Check the total after discounts, date and category before you save.</p>
+        <div class="crop"><div class="phone scan"><img loading="lazy" src="../media/android-expense.png" alt="Add expense with Scan a bill, category shortcuts and a keypad"></div></div>
+      </article>
+      <article id="sms">
+        <h3>Paid by UPI?</h3>
+        <p>Let supported bank, card and UPI alerts add expenses automatically. Or review earlier texts and choose what to import.</p>
+        <div role="group" class="slip" aria-label="Example of an SMS expense">
+          <div class="alert">Bank SMS <small>Just now</small><b>₹285.25 debited via UPI</b></div>
+          <div class="receipt">FinBuddy <small>Imported</small><b>Food &amp; Dining</b><strong>₹285.25</strong></div>
+        </div>
+      </article>
     </div>
-    <figure class="calculation">
-      <figcaption>Sample household · December</figcaption>
-      <dl>
-        <div><dt>Income received</dt><dd>₹84,000</dd></div>
-        <div><dt>Spent so far</dt><dd>− ₹12,740</dd></div>
-        <div><dt>Bills still due</dt><dd>− ₹25,700</dd></div>
-      </dl>
-      <p>Left after bills <strong>₹45,560</strong></p>
-    </figure>
+    <p class="aside">Prefer typing? Save regular purchases as templates and reuse your people, categories and payment methods.</p>
   </section>
 
-  <section class="chapter-row wrap reverse" id="expenses">
-    <div>
-      <p class="chapter">02 / Expenses</p>
-      <h2>From a bill to a saved expense.</h2>
-      <p>Tap <strong>+</strong> to enter an amount and pick a category. Add a note, a person or a payment method when it helps you recognise the purchase later.</p>
-      <h3>Scan a photo or PDF</h3>
-      <p>Choose <strong>Scan a bill</strong> for a file up to 5 MB. Your phone reads the photo or the first three PDF pages. Verify the date, category and final amount after discounts before saving. Choose <strong>Clear file</strong> to keep only the details.</p>
-      <h3>Make the next one faster</h3>
-      <p>Save a recurring template for familiar purchases. In <strong>More</strong>, organise your people and categories, including custom labels and icons. Search and filter Expenses to edit or delete a record later.</p>
-    </div>
-    <figure class="device-stage apricot"><div class="handset"><img src="../media/android-expense.png" width="1440" height="2560" loading="lazy" alt="Add expense screen with Scan a bill, category shortcuts, templates and the number pad"></div></figure>
-  </section>
-
-  <section class="sms-panel" id="sms">
+  <section class="midnight" id="reports">
     <div class="wrap">
-      <p class="chapter">03 / SMS expense import</p>
-      <h2>Let a payment alert do the typing.</h2>
-      <p>In <strong>More → Settings → SMS expense import</strong>, choose the ledger that should receive your payments. SMS access is optional.</p>
-      <div class="columns">
-        <div><h3>New payments</h3><p>With permission, FinBuddy adds supported INR bank, card and UPI alerts to your chosen ledger, even when you’re viewing another profile.</p></div>
-        <div><h3>Earlier messages</h3><p>Select <strong>Import earlier SMS</strong>, choose a date range and review the proposed entries before importing. This works without turning on automatic import.</p></div>
-        <div><h3>Check the original</h3><p>Open an imported expense on the receiving phone to view the encrypted SMS or correct the entry. The original message stays on that phone.</p></div>
+      <h2>Where did it <span>all go?</span></h2>
+      <p>Pick a day on the spending calendar. Then zoom out to see the whole month, quarter or year.</p>
+      <fieldset class="gallery">
+        <legend class="sr-android">Choose a screen to bring forward</legend>
+        <div class="toggle">
+          <label><input type="radio" name="screen" value="budget"><span>Budgets</span></label>
+          <label><input type="radio" name="screen" value="report" checked><span>Reports</span></label>
+          <label><input type="radio" name="screen" value="calendar"><span>Calendar</span></label>
+        </div>
+        <div class="trio">
+        <div class="phone left"><img loading="lazy" src="../media/android-budgets.png" alt="Monthly budget and remaining amounts by category"></div>
+        <div class="phone right"><img loading="lazy" src="../media/android-calendar.png" alt="Spending by day for December"></div>
+        <div class="phone focus"><img loading="lazy" src="../media/android-report.png" alt="Weekly bars showing ₹12,740 spent in December"></div>
       </div>
-      <details><summary>Why was a payment skipped?</summary><p>History import checks the newest alerts first and skips an amount already in the selected ledger, even on another date. If two separate purchases both cost ₹250, check your entries and add the missing one manually.</p></details>
-      <details><summary>Can I use a different phone or profile?</summary><p>Import works in your private ledger and in profiles where you can edit expenses. A signed-in profile can use one phone at a time. Turn off import on the old phone and let it connect to the internet before enabling the new one.</p></details>
-    </div>
-  </section>
-
-  <section class="chapter-row wrap" id="reports">
-    <div>
-      <p class="chapter">04 / Calendar &amp; reports</p>
-      <h2>Which day changed the month?</h2>
-      <p>In <strong>Expenses</strong>, tap the calendar icon. Swipe between months, pick a day and open a purchase to see the details. Back returns you to your search and filters.</p>
-      <h3>Look beyond one month</h3>
-      <p>Use <strong>Overview</strong> to compare months and set category limits in <strong>Budgets</strong>. Save your limits as a template for another month.</p>
-      <p>Open <strong>Money reports</strong> from Home or More to explore a month, quarter or year. Tap a chart bar, category or peak day to see the purchases behind it.</p>
-      <h3>Try a smaller food budget</h3>
-      <p>Money reports lets you test lower spending in one category. Try this example to see how the balance changes without editing a single expense.</p>
-    </div>
-    <fieldset class="scenario">
+      <div class="screen-caption" aria-live="polite">
+          <p class="budget">See how much of each category budget is still yours to spend.</p>
+          <p class="report">Compare weekly totals and spot the week that changed your month.</p>
+          <p class="calendar">Go from a day’s total to the purchases behind it.</p>
+        </div>
+      </fieldset>
+      <div class="experiment">
+        <div><h3>What if you ate out a little less?</h3>
+          <p>Try a smaller dining budget for this sample household. See how much more you could put aside after bills.</p></div>
+        <fieldset class="scenario">
       <legend class="sr-android">Example food spending scenario</legend>
       <p class="chapter">Try it here · Sample figures</p>
       <p class="scenario-title">Food &amp; dining this month</p>
@@ -122,47 +90,47 @@
         <p class="adjusted">Left after bills <strong>₹46,360</strong></p>
       </div>
       <p class="caption">Spending ₹800 less on food leaves ₹800 more for your next goal.</p>
-    </fieldset>
-  </section>
-
-  <section class="chapter-row wrap reverse" id="goals">
-    <div>
-      <p class="chapter">05 / Savings &amp; FinVision</p>
-      <h2>Give your savings a target date.</h2>
-      <p>Record a value and date for savings, mutual funds, SIPs, fixed or recurring deposits, EPF, PPF, NPS, gold and shares. Update the value when you have a new statement.</p>
-      <h3>Build an emergency fund</h3>
-      <p>Set a target date and amount in FinVision. Link existing savings and add a recurring deposit or SIP. For a ₹1,20,000 goal, start with ₹25,000 and plan ten monthly deposits of ₹5,000. That brings you to ₹75,000 before any growth.</p>
-      <p>Adjust the deposit or growth assumption to see the estimate at your target date and the gap still to fill. Leave the rate blank to see deposits alone.</p>
+     </fieldset>
+      </div>
     </div>
-    <figure class="device-stage lilac"><div class="handset"><img src="../media/android-finvision.png" width="1440" height="2560" loading="lazy" alt="Sample FinVision goal showing ₹25,000 linked, ₹50,000 in deposits and ₹1,622.97 in estimated growth"></div></figure>
   </section>
 
-  <section class="chapter-row wrap" id="profiles">
-    <div>
-      <p class="chapter">06 / Profiles</p>
-      <h2>Share the rent. Keep gifts a surprise.</h2>
-      <p>Sign in with Google and tap your photo to move between Personal, Household and Business. Keep the rent in Family, a birthday gift in Personal and a client lunch in Business.</p>
-      <h3>Choose what others can do</h3>
-      <p>Go to <strong>More → Profiles</strong> to create a profile, respond to invitations or restore an archive. Owners choose which tools members can view or edit. Save any draft before you switch profiles.</p>
-      <h3>Make each profile easy to spot</h3>
-      <p>Give each profile a colour. In Settings, change the font, follow the system theme or choose light or dark. Pick a Classic, Porcelain or Origami launcher icon and match it to your palette.</p>
+  <section class="future wrap" id="goals">
+    <div><p class="brand">FinVision</p>
+      <h2>When can I <span>afford it?</span></h2>
+      <p>Start with ₹25,000. Put away ₹5,000 a month for ten months and you’ll have ₹75,000 before growth.</p>
+      <p>Link a recurring deposit or SIP to a goal. Change the monthly amount to see your projected balance and the gap to your target. Growth is an estimate.</p>
     </div>
-    <figure class="device-stage mint"><div class="handset profile-shot"><img src="../media/android-profiles.png" width="900" height="2000" loading="lazy" alt="Profile switcher showing Personal, Family and Maple Studio with different access levels"></div></figure>
+    <div class="orbit"><div class="phone forecast"><img loading="lazy" src="../media/android-finvision.png" alt="Emergency fund projection of ₹76,622.97 against a ₹1,20,000 goal"></div></div>
   </section>
 
-  <section class="start-here" id="join">
+  <section id="profiles" class="together">
     <div class="wrap">
-      <p class="chapter">Getting started</p>
-      <h2>Choose how you want to start.</h2>
-      <div class="columns">
-        <div><h3>Use on this device</h3><p>Work offline without an account. Your private ledger and receipts stay encrypted on this phone. Signing in later keeps those records separate.</p></div>
-        <div><h3>Continue with Google</h3><p>Open the same account you use on the web and work with shared profiles. Use the website for developer tokens and community publishing.</p></div>
-        <div><h3>Explore sample household</h3><p>Try the calendar, reports and savings goals with fictional records. Changes disappear when you leave the sample.</p></div>
+      <h2>Our rent. <span>My coffee.</span></h2>
+      <p>Keep personal spending private. Share household bills or manage business expenses with people you invite. You choose who can view or edit.</p>
+      <div class="pair">
+        <div class="phone left"><img loading="lazy" src="../media/android-profiles.png" alt="Switch between Personal, Family and Maple Studio"></div>
+        <div class="phone right"><img loading="lazy" src="../media/android-family.png" alt="Family profile with school fees and Sunday lunch"></div>
       </div>
-      <div class="android-actions">
-        <a class="button primary" href="https://play.google.com/store/apps/details?id=app.myfinbuddy.android">Get it on Google Play <span aria-hidden="true">↗</span></a>
-        <a class="text-link" href="../signin">Sign in on the web</a>
-      </div>
+    </div>
+  </section>
+
+  <section class="wrap close" id="join">
+    <h2>Start with <span>today.</span></h2>
+    <p>Explore a sample household first. Pick <strong>Use on this device</strong> for an encrypted offline ledger or <strong>Continue with Google</strong> to share a profile.</p>
+    <div class="actions">
+      <a class="button primary" href="https://play.google.com/store/apps/details?id=app.myfinbuddy.android">Get it on Google Play <span aria-hidden="true">↗</span></a>
+      <a href="../signin">Use FinBuddy on the web</a>
+    </div>
+    <p class="aside">Android 8.0 or later · No account required</p>
+    <div class="questions">
+      <details><summary>How does my balance work?</summary><p>FinBuddy subtracts expenses and upcoming bills from income received. Link an existing expense to a paid EMI so it only counts once.</p></details>
+      <details><summary>What can I scan?</summary><p>Choose <strong>Scan a bill</strong> for a file up to 5 MB. Your phone reads the photo or the first three PDF pages. Verify the date, category and final amount after discounts before saving. Choose <strong>Clear file</strong> to keep only the details.</p></details>
+      <details><summary>Do I need to give SMS access?</summary><p>No. Enable SMS expense import in Settings only if you want it. Choose the receiving ledger. The original message stays encrypted on the receiving phone.</p></details>
+      <details><summary>Why was a payment skipped?</summary><p>History import checks the newest alerts first and skips an amount already in the selected ledger, even on another date. If two separate purchases both cost ₹250, check your entries and add the missing one manually.</p></details>
+      <details><summary>Can I use a different phone or profile?</summary><p>Import works in your private ledger and in profiles where you can edit expenses. A signed-in profile can use one phone at a time. Turn off import on the old phone and let it connect to the internet before enabling the new one.</p></details>
+      <details><summary>What investments can I track?</summary><p>Record a value and date for savings, mutual funds, SIPs, fixed or recurring deposits, EPF, PPF, NPS, gold and shares. Update the value when you have a new statement.</p></details>
+      <details><summary>Can I personalise each profile?</summary><p>Pick a profile colour, choose your font and switch between light, dark and system themes. Your private offline records stay separate when you sign in.</p></details>
       <details><summary>How do I keep my private records when updating?</summary><p>Update FinBuddy in place through <a href="https://play.google.com/store/apps/details?id=app.myfinbuddy.android">Google Play</a>. Uninstalling or clearing app storage erases the private ledger. If the listing is unavailable for your device, you can still use your online account in a browser.</p></details>
       <details><summary>Where can I get help?</summary><p>Read about <a href="../docs/privacy-policy.html#android-closed-beta">Android privacy</a> or email <a href="mailto:me@theharithsa.com">me@theharithsa.com</a>. Please leave out private receipts, account numbers and messages.</p></details>
     </div>

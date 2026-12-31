@@ -1,5 +1,7 @@
 # FinBuddy Android continuation
 
+[Android landing page](https://github.com/theharithsa/FinBuddy-Mobile-Android/issues/27) For the Android landing page use only sample screens from the Play listing or review fixtures. Check for private data before publishing. Verify the six landscape and screenshot groups against the generated host page and hash each added PNG in the web integration lock. No Kotlin or Play release is needed for site-only changes. Check the merged revision against the deployed build before claiming publication.
+
 The [website tour](https://github.com/theharithsa/FinBuddy-Mobile-Android/issues/25) is published through [FinBuddy #296](https://github.com/theharithsa/finbuddy/issues/296). The host must pin the merged revision and recalculate both landing file digests. This update does not change the Play build, reviewer recordings, API or privacy notice.
 
 Find the Android source in the [FinBuddy Android repository](https://github.com/theharithsa/finbuddy-mobile-android) and its tracked work on the [Android project board](https://github.com/users/theharithsa/projects/7). [app/build.gradle](../../app/build.gradle) defines the source version and Android build number. Version 1.4.0, build 8 adds the spending calendar and monthly, quarterly and yearly money reports. This repository owns the [hosted Android source](../../integration/README.md). The [FinBuddy web repository](https://github.com/theharithsa/finbuddy) owns the shared deployment and integration. [Transferred issues and original PRs](references/work-history.md)

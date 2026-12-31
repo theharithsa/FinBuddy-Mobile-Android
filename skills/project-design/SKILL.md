@@ -5,7 +5,7 @@ description: Design FinBuddy Android journeys, Compose screens, loading states, 
 
 # FinBuddy Android design
 
-On the Android website use responsive chapter layouts, real device screenshots, keyboard-operable Day and Night and food spending examples, and a static reduced-motion path. Check 320–1366 px and enlarged text including expanded questions.
+Lead with sample Home, Calendar and Shopping captures over the native landscape. Keep the Day and Night controls legible against both skies. Verify that each report can be brought to the front at 320 px with motion disabled.
 
 Use the [approved design review](../../design/Review.md), [walkthrough](../../design/FinBuddy-Android.mp4) and current Compose implementation as the starting point. The [web app](https://myfinbuddy.app/) establishes product behavior and profile semantics. Check what the Android app currently supports before promising parity.
 

@@ -1,195 +1,188 @@
+body:has(.android) { background: #faf9ff; }
 .android {
-  --violet: #584194;
-  --pad: clamp(3rem, 6vw, 5.75rem);
-  --ease: cubic-bezier(.2,0,0,1);
-  --fast: 160ms;
-  --enter: 480ms;
-  font-size: clamp(1rem, .93rem + .3vw, 1.16rem);
-  line-height: 1.65;
+  --violet: #6146c2;
+  --ease: cubic-bezier(.18,.78,.22,1);
+  background: white;
+  text-align: center;
+  line-height: 1.5;
+  overflow: clip;
 }
-.android .wrap { max-width: 1160px; }
-.android :is(h1,h2,h3) { text-wrap: balance; overflow-wrap: anywhere; }
-.android h1 {
-  font-size: clamp(3.25rem, 6.35vw, 6rem);
-  line-height: 1.04;
-  letter-spacing: -.044em;
-  margin: 18px 0 22px;
+.android .wrap { width: min(1100px, 90%); }
+.android :is(h1,h2,h3) {
+  font-family: inherit;
+  font-weight: 670;
+  letter-spacing: -.059em;
+  line-height: 1.02;
+  text-wrap: balance;
   max-width: none;
+  overflow-wrap: anywhere;
+  margin: 0;
 }
-.android h1 em { display: block; color: var(--violet); }
-.android h2 { font-size: clamp(2.35rem, 4vw, 3.85rem); line-height: 1.1; letter-spacing: -.035em; margin: 14px 0 22px; }
-.android h3 { font-size: 1.24rem; line-height: 1.32; letter-spacing: -.018em; max-width: none; margin: 26px 0 8px; }
-.android p { color: var(--muted); max-width: 62ch; text-wrap: pretty; }
-.android p + p { margin-top: 14px; }
-.android strong { color: var(--ink); font-weight: 650; }
-.android .chapter { font-size: .8rem; font-weight: 730; color: var(--violet); letter-spacing: .105em; text-transform: uppercase; }
-.android .caption { font-size: .94rem; }
-.android .intro-text { max-width: 40ch; font-size: clamp(1.12rem, 1.5vw, 1.3rem); line-height: 1.55; }
-.android .intro-band, .android .chapter-row {
-  display: grid;
-  grid-template-columns: minmax(0,1fr) minmax(0,1fr);
-  gap: clamp(36px, 6vw, 96px);
-  align-items: center;
-  padding-block: var(--pad);
+.android h1 { font-size: clamp(3rem,7.4vw,8rem); margin: 12px 0 18px; }
+.android h2 { font-size: clamp(2.6rem,6.4vw,6.4rem); margin-bottom: 24px; }
+.android h3 { font-size: clamp(2rem,3.45vw,3.6rem); margin-bottom: 16px; }
+.android :is(h1,h2) span { color: var(--violet); }
+.android p { font-size: clamp(1.1rem,1.6vw,1.42rem); max-width: 52ch; margin-inline: auto; text-wrap: pretty; }
+.android .brand { font-weight: 660; letter-spacing: -.03em; font-size: 1.2rem; }
+.android .actions { display: flex; align-items: center; justify-content: center; gap: 10px 22px; margin: 15px auto; flex-wrap: wrap; }
+.android .actions a { display: inline-flex; min-height: 46px; align-items: center; font-weight: 590; }
+.android .store { width: 195px; margin: -8px -8px; }
+.android .actions a:hover { text-decoration: underline; }
+.android .vista {
+  position: relative;
+  padding-top: clamp(36px,4vw,76px);
+  background: linear-gradient(#faf9ff,#e2d9ff 45%,#ffe7cf 77%);
 }
-.android .intro-band { padding-block: clamp(36px, 4.5vw, 68px); grid-template-columns: minmax(0,.96fr) minmax(0,1.04fr); }
-.android .android-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; margin-block: 24px 12px; }
-.android .store { width: 186px; margin: -9px -3px -9px -12px; border-radius: 14px; }
-.android .jump, .android .browser-link, .android .tour-links a {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  color: var(--violet);
-  font-size: 1rem;
-  font-weight: 640;
-  text-underline-offset: 5px;
+.android .vista:has([value=night]:checked) { background: linear-gradient(#19162b,#423672 60%,#997ab1); color: white; }
+.android .vista:has([value=night]:checked) h1 span { color: #d7cbff; }
+.android .vista > :not(fieldset) { position: relative; z-index: 1; padding-inline: 16px; }
+.android fieldset { min-width: 0; padding: 0; margin: 0; border: none; }
+.android .valley { position: relative; isolation: isolate; padding: 32px 0 30px; }
+.android .land, .android .land::after, .android .land::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background-position: center bottom; background-size: 100% 100%; background-repeat: no-repeat;
 }
-.android .jump span { font-size: 1.3em; }
-.android .browser-link { font-size: .95rem; text-decoration: underline; }
-.android .tour-links {
-  padding-block: 10px;
-  gap: 4px 22px;
-  border-block: 1px solid var(--border);
-  justify-content: space-between;
+.android .land { background-image: url(media/android-land-day.png); }
+.android .land::before { background-image: url(media/android-birds-day.png),url(media/android-sun-day.png); }
+.android .land::after { background-image: url(media/android-land-night.png),url(media/android-sun-night.png); opacity: 0; }
+.android .valley:has([value=night]:checked) .land::after { opacity: 1; }
+.android .valley:has([value=night]:checked) .land::before { opacity: 0; }
+.android :is(.fleet,.trio,.pair) { display: grid; place-items: center; }
+.android .phone {
+  position: relative;
+  width: clamp(220px,21vw,335px);
+  background: #161325;
+  border: clamp(4px,.5vw,8px) solid #161325;
+  box-shadow: 0 0 0 2px #928d9f, 0 0 0 3px #383541, 0 24px 44px -12px #10092961;
+  border-radius: 12% / 6%;
+  overflow: hidden;
+  grid-area: 1/1;
 }
-.android .tour-links a { font-size: .95rem; }
-.android fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.android .phone img { width: 100%; height: auto; }
+.android .fleet { margin: 0 auto 36px; }
+.android .fleet .phone { width: clamp(225px,19.2vw,315px); }
+.android :is(.forecast,.scan) { aspect-ratio: 9/19; }
+.android .phone :is(.framed), .android :is(.forecast,.scan) img {
+  position: absolute; width: 133.34%; max-width: none; left: -16.67%; top: -6.15%; height: 112.3%;
+}
+.android .focus .framed { opacity: 0; }
+.android .valley:has([value=night]:checked) .framed { opacity: 1; }
+.android .left { transform: translateX(-88%) rotate(-10deg) scale(.94); }
+.android .right { transform: translateX(88%) rotate(10deg) scale(.94); }
+.android .scene-note { width: fit-content; max-width: 95%; margin: 10px auto 0; padding: 6px 14px; background: #211739; border-radius: 22px; color: white; font-size: 1rem; }
+.android .scene-note span + span, .android .valley:has([value=night]:checked) .scene-note span:first-child { display: none; }
+.android .valley:has([value=night]:checked) .scene-note span + span { display: inline; }
 .android .sr-android { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
-.android .valley, .android .device-stage {
-  display: grid;
-  place-items: center;
-  position: relative;
-  isolation: isolate;
-  border-radius: clamp(24px, 3vw, 40px);
-  overflow: hidden;
-}
-.android .valley { padding: 7% 0 5%; gap: 24px; background: #dfd7ff; }
-.android .scenery, .android .scenery svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.android .scenery { z-index: -1; color: #503f87; background: linear-gradient(#ded6ff, #ffe1c2 70%); }
-.android .scenery::before { content: ""; position: absolute; inset: 0; background: linear-gradient(#211b3e, #9277ab); opacity: 0; }
-.android .scene-note { margin: -12px 12px 0; color: white; font-size: .94rem; text-align: center; }
-.android .scene-note span + span,
-.android .valley:has([value="night"]:checked) .scene-note span:first-child { display: none; }
-.android .valley:has([value="night"]:checked) .scene-note span + span { display: inline; }
-.android .sun { fill: #fff0ab; }
-.android .lake { fill: #a495da; }
-.android .pines { transform: translateY(360px); fill: currentColor; }
-.android .handset {
-  position: relative;
-  width: min(45%, 232px);
-  aspect-ratio: 9 / 19;
-  overflow: hidden;
-  border-radius: 13% / 6.16%;
-  background: #fff;
-  box-shadow: 0 0 0 5px #251d35, 0 0 0 7px #756e82, 0 24px 40px #29165b38;
-}
-.android .handset img { position: absolute; width: 133.34%; max-width: none; left: -16.67%; top: -6.15%; height: 112.3%; }
-.android .profile-shot { aspect-ratio: 9 / 20; }
-.android .profile-shot img { width: 100%; height: 100%; inset: 0; }
-.android .handset img + img { opacity: 0; }
-.android .valley:has([value="night"]:checked) .scenery { color: #241d48; }
-.android .valley:has([value="night"]:checked) .scenery::before { opacity: 1; }
-.android .valley:has([value="night"]:checked) .lake { fill: #58487e; }
-.android .valley:has([value="night"]:checked) .handset img + img { opacity: 1; }
 .android .toggle { display: inline-flex; padding: 4px; border-radius: 28px; background: #fffcf7; color: var(--ink); }
 .android .toggle label { position: relative; display: block; cursor: pointer; }
 .android .toggle input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; margin: 0; }
 .android .toggle span { display: grid; place-items: center; min-width: 86px; min-height: 44px; border-radius: 23px; font-size: .98rem; font-weight: 620; padding: 4px 14px; }
 .android .toggle :checked + span { background: var(--violet); color: white; }
 .android .toggle :focus-visible + span { outline: 3px solid #dc913a; outline-offset: 1px; }
-.android .chapter-row + .chapter-row { border-top: 1px solid var(--border); }
-.android .reverse > figure { order: -1; }
-.android .device-stage { padding-block: clamp(32px,4vw,56px); }
-.android .device-stage::before { content: ""; position: absolute; z-index: -1; width: 88%; aspect-ratio: 1; border-radius: 50%; background: #fff6; }
-.android .apricot { background: #f5deca; }
-.android .lilac { background: #ded6ff; }
-.android .mint { background: #cfe7de; }
-.android .calculation, .android .scenario { padding: clamp(22px, 3.4vw, 48px); border-radius: 28px; font-variant-numeric: tabular-nums; }
-.android .calculation { background: #392d62; color: #fff; }
-.android .calculation figcaption { font-size: 1rem; color: #e1d6ff; }
-.android .calculation dl { margin: 18px 0 22px; }
-.android .calculation dl div, .android .scenario [aria-live] p {
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-  flex-wrap: wrap;
-  padding-block: 12px;
-  border-bottom: 1px solid #ffffff40;
-  margin: 0;
-}
-.android .calculation dd { margin: 0; font-weight: 650; }
-.android .calculation p, .android .calculation strong { color: #fff; }
-.android .calculation strong { display: block; font-size: clamp(2.6rem,5.4vw,4.5rem); letter-spacing: -.045em; line-height: 1.2; }
-.android .sms-panel, .android .start-here { background: #ebe5fa; padding-block: var(--pad); }
-.android .sms-panel h2, .android .start-here h2 { max-width: 21ch; }
-.android .columns { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(24px,4vw,68px); margin-block: 36px; }
-.android .columns h3 { border-top: 2px solid #bcaddf; margin: 0 0 12px; padding-top: 18px; }
-.android details { border-top: 1px solid #c9bfdd; }
-.android details:last-child { border-bottom: 1px solid #c9bfdd; }
-.android summary { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 18px .8em 18px 0; font-weight: 650; line-height: 1.45; cursor: pointer; }
-.android summary::-webkit-details-marker { display: none; }
-.android summary::after { content: "+"; display: grid; place-items: center; width: 1em; flex: none; font-size: 1.55rem; font-weight: 400; color: var(--violet); line-height: 1; }
-.android details[open] summary::after { transform: rotate(45deg) scale(.85); }
-.android details p { margin-bottom: 24px; }
-.android details a { color: var(--violet); text-decoration: underline; text-underline-offset: 4px; overflow-wrap: anywhere; }
-.android .scenario { background: #f6dfce; }
-.android .scenario-title { margin-bottom: 16px; font-size: 1.28rem; font-weight: 620; color: var(--ink); }
-.android .food-bar { height: 12px; border-radius: 6px; background: #dfc0b0; margin: 26px 0 12px; }
-.android .food-bar::after { content: ""; display: block; background: var(--violet); border-radius: inherit; height: 100%; transform-origin: left; }
-.android .scenario [aria-live] p { border-color: #d6b6a6; }
-.android .scenario .caption { margin-top: 20px; }
-.android .scenario .adjusted, .android .scenario:has([value="2400"]:checked) .actual { display: none; }
-.android .scenario:has([value="2400"]:checked) .adjusted { display: flex; }
+.android :is(.capture,.midnight,.future,.close) { padding-block: clamp(68px,9vw,144px); }
+.android :is(.duet,.experiment,.future) { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: center; text-align: left; gap: clamp(24px,5vw,82px); }
+.android .duet { align-items: stretch; gap: 22px; margin-top: 54px; }
+.android article { background: #f2efff; padding: clamp(24px,3.6vw,60px); padding-bottom: 0; border-radius: 36px; overflow: hidden; display: flex; flex-direction: column; }
+.android article p { font-size: clamp(1rem,1.42vw,1.21rem); margin: 0 0 28px; }
+.android #sms { background: #ffead7; }
+.android .crop { height: clamp(270px,29vw,383px); margin-top: auto; padding-top: 16px; }
+.android .scan { width: min(93%,340px); margin: auto; }
+.android .slip { padding-bottom: 48px; margin: auto 0; }
+.android .slip div { background: #fff; padding: 20px; border-radius: 22px; box-shadow: 0 18px 38px #6223111c; font-size: .92rem; color: #715363; }
+.android .slip small { float: right; font-size: inherit; }
+.android .slip b { display: block; margin-top: 8px; font-size: 1.08rem; color: var(--ink); }
+.android .slip strong { display: block; font-size: clamp(2rem,4vw,4rem); color: var(--violet); letter-spacing: -.05em; }
+.android .alert { margin-right: 8%; transform: rotate(-4deg); }
+.android .receipt { margin: 18px 0 0 8%; transform: rotate(4deg); }
+.android .aside { margin-top: 28px; font-size: 1.04rem; color: var(--muted); }
+.android .midnight { background: #131022; color: white; }
+.android .midnight h2 span { color: #c4adff; }
+.android .trio { margin: 54px auto; }
+.android .trio .phone { width: clamp(230px,23vw,345px); }
+.android .experiment h3 { font-size: clamp(2rem,4vw,4.2rem); }
+.android .scenario { background: #302952; border-radius: 28px; padding: clamp(18px,3vw,42px); }
+.android .scenario p { font-size: 1rem; margin: 0; }
+.android .scenario .scenario-title { font-size: 1.25rem; margin: 6px 0 16px; }
+.android .scenario [aria-live] p { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; margin-top: 10px; font-variant-numeric: tabular-nums; }
+.android .scenario .chapter, .android .scenario .caption { color: #ddd3ff; font-size: .95rem; }
+.android .scenario .caption { margin-top: 16px; }
+.android .scenario p.adjusted, .android .scenario:has([value="2400"]:checked) p.actual { display: none; }
+.android .scenario:has([value="2400"]:checked) p.adjusted { display: flex; }
+.android .food-bar { margin: 24px 0; height: 8px; background: #514877; border-radius: 6px; }
+.android .food-bar::after { content: ""; display: block; background: #ffd28a; height: 100%; transform-origin: left; border-radius: inherit; }
 .android .scenario:has([value="2400"]:checked) .food-bar::after { transform: scaleX(.75); }
-.android .start-here .android-actions { margin-bottom: 32px; }
-.android .android-actions .button { white-space: normal; text-align: center; font-size: 1rem; }
-@supports not selector(:has(*)) {
-  .android .toggle { display: none; }
-  .android .scenario-title::after { content: " · ₹3,200"; }
+.android .future p { margin: 16px 0; }
+.android .orbit { display: grid; place-items: center; background: repeating-radial-gradient(circle,#f3efff 0 32px,#dfd4ff 33px 34px); border-radius: 50%; }
+.android .together { padding-top: clamp(54px,7vw,105px); background: #e1f7ee; overflow: hidden; }
+.android .together h2 span { color: #007562; }
+.android .pair { margin: 64px auto -90px; }
+.android .pair .left { transform: translate(-49%,0) rotate(-5deg); }
+.android .pair .right { transform: translate(49%,6%) rotate(5deg); }
+.android .close .actions { margin-top: 28px; }
+.android .questions { margin: 60px auto 0; max-width: 760px; text-align: left; }
+.android details { border-bottom: 1px solid var(--border); }
+.android summary { cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 0; font-size: 1.1rem; font-weight: 590; }
+.android summary::after { content: '+'; font-size: 1.5rem; }
+.android details[open] summary::after { content: 'âˆ’'; }
+.android details p { margin: 0 0 20px; font-size: 1rem; max-width: 68ch; }
+.android details a { text-decoration: underline; }
+.android .gallery { margin: 30px 0 clamp(72px,8vw,140px); }
+.android .gallery .phone { transform: scale(.76); }
+.android .gallery .right,
+.android .gallery:has([value=calendar]:checked) .focus { transform: translateX(82%) rotate(8deg) scale(.84); }
+.android .gallery .left,
+.android .gallery:has([value=budget]:checked) .focus { transform: translateX(-82%) rotate(-8deg) scale(.84); }
+.android .gallery:has([value=budget]:checked) .left,
+.android .gallery:has([value=calendar]:checked) .right,
+.android .gallery:has([value=report]:checked) .focus { transform: none; z-index: 1; }
+.android .screen-caption p { display: none; color: #ded6ff; font-size: 1.12rem; }
+.android .gallery:has([value=budget]:checked) .budget,
+.android .gallery:has([value=calendar]:checked) .calendar,
+.android .gallery:has([value=report]:checked) .report { display: block; }
+@media(max-width:760px) {
+  .android :is(.duet,.experiment,.future) { grid-template-columns: 1fr; }
+  .android .future { text-align: center; gap: 42px; }
+  .android .fleet .phone { width: clamp(154px,43vw,224px); }
+  .android .left { transform: translateX(-73%) rotate(-10deg) scale(.9); }
+  .android .right { transform: translateX(73%) rotate(10deg) scale(.9); }
+  .android .pair .phone { width: min(42vw,220px); }
+  .android .pair { margin: 36px auto -30px; }
+  .android .land { inset-inline: -38%; }
+  .android .vista > p { max-width: 38ch; }
+  .android .trio { margin: 36px auto; }
+  .android .gallery .toggle { justify-content: center; }
+  .android .gallery .toggle span { padding: 6px 9px; font-size: .9rem; }
+  .android .trio .phone { width: min(69vw,290px); }
+  .android .actions { gap: 8px 12px; }
+  .android .store { width: 162px; }
+  .android .toggle span { min-width: 0; padding-inline: 16px; }
+  .android .toggle { max-width: 100%; flex-wrap: wrap; }
+  .android .duet { margin-top: 32px; }
+  .android .slip div { margin-inline: 0; padding: 16px; }
 }
-@media (max-width: 900px) {
-  .android .intro-band, .android .chapter-row { grid-template-columns: minmax(0,1fr); gap: 32px; }
-  .android .wrap { max-width: 630px; }
-  .android .intro-band { padding-block: 36px; }
-  .android .intro-copy { text-align: center; }
-  .android .intro-text { margin-inline: auto; }
-  .android .intro-copy .android-actions { justify-content: center; }
-  .android .reverse > figure { order: 0; }
-  .android .columns { grid-template-columns: minmax(0,1fr); gap: 24px; margin-block: 28px; }
-  .android .tour-links { justify-content: flex-start; gap: 2px 20px; }
-  .android .valley { padding-block: 32px 20px; }
-  .android .handset { width: min(54%,236px); }
-}
-@media (max-width: 480px) {
-  .android .wrap { width: calc(100% - 40px); }
-  .android h1 { font-size: clamp(2.85rem,12vw,3.6rem); margin-block: 14px 16px; }
-  .android h2 { font-size: clamp(2.1rem,9.2vw,2.65rem); }
-  .android .android-actions { gap: 12px 18px; }
-  .android .intro-copy .android-actions { margin-top: 20px; }
-  .android .handset { width: 59%; }
-  .android .tour-links { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 4px 14px; }
-  .android .tour-links a { font-size: .9rem; line-height: 1.35; }
-  .android .scenario .toggle span { min-width: 0; padding-inline: 18px; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .android .intro-copy, .android .valley { animation: android-in var(--enter) var(--ease) backwards; }
-  .android .valley { animation-delay: 70ms; }
-  .android .scenery::before, .android .handset img + img, .android .sun, .android .lake, .android .toggle span, .android summary::after,
-  .android .jump span, .android .food-bar::after, .android .store {
-    transition: transform 280ms var(--ease), opacity 280ms ease-out, background-color var(--fast), fill 280ms;
-  }
-  .android .valley:has([value="night"]:checked) .sun { transform: translate(18px,-28px); fill: #fff7dc; }
-  @media (hover:hover) {
-    .android .jump:hover span { transform: translateY(3px); }
-    .android .store:hover { transform: translateY(-2px); }
-  }
-  @supports (animation-timeline:view()) and (animation-range:entry 0% entry 45%) {
-    .android .device-stage .handset, .android .calculation, .android .scenario {
-      animation: android-in linear both;
+@media(prefers-reduced-motion:no-preference) {
+  .android .gallery .phone { transition: transform .64s var(--ease); }
+  .android .valley { animation: android-in .85s var(--ease); }
+  .android .fleet .left,.android .fleet .right { animation: unfold 1.1s var(--ease) both; }
+  .android .land::before,.android .land::after,.android .focus img { transition: opacity .5s ease; }
+  .android .food-bar::after { transition: transform .4s var(--ease); }
+  .android .actions a { transition: transform .22s var(--ease); }
+  .android .actions a:hover { transform: translateY(-3px); }
+  @supports (animation-timeline: view()) and (animation-range: entry) {
+    .android :is(.trio,.pair,.orbit,.scan,.receipt,.alert) {
+      animation: rise linear both;
       animation-timeline: view();
-      animation-range: entry 0% entry 45%;
+      animation-range: entry 0% entry 75%;
     }
+    .android .pair .phone {
+      animation: unfold linear both;
+      animation-timeline: view();
+      animation-range: entry 10% entry 90%;
+    }
+    .android .fleet { animation: drift linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
   }
 }
-@keyframes android-in { from { opacity:.72; translate:0 16px; } }
+@keyframes android-in { from { opacity: 0; translate: 0 32px; } }
+@keyframes unfold { from { transform: translateY(8%) scale(.82); } }
+@keyframes rise { from { translate: 0 52px; opacity: .45; } }
+@keyframes drift { to { translate: 0 4%; } }
