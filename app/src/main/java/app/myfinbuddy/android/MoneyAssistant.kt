@@ -32,7 +32,7 @@ internal data class MoneyAnswer(
 internal val clarify = MoneyAnswer("Try a more specific question",
     "Try one topic, such as spending last month, or describe a single record to review.")
 internal val noAccess = MoneyAnswer("Unavailable in this profile",
-    "This question needs access to more tools. Choose one of the questions below.")
+    "This question needs access to more tools. Open prompts to see available questions.")
 internal val periodPhrase = Regex("""\b(?:in |for )?(this|last|previous) month\b""")
 private val unsupported = Regex(
     """\b(add|update|edit|remove|delete|pay now|send|transfer|change|record|create|move|other profile|all profiles|""" +

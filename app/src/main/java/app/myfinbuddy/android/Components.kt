@@ -81,6 +81,10 @@ val LocalNight=staticCompositionLocalOf { false }
 
 private lateinit var glyphs:JSONObject
 @Composable fun Glyph(name:String,size:Int=24,tint:Color=LocalContentColor.current) {
+    if (name == "BuddyMark") {
+        BuddyMark(Modifier.size(size.dp))
+        return
+    }
     categoryArtwork[name]?.let { artwork ->
         Icon(painterResource(artwork), contentDescription = null, Modifier.size(size.dp), tint)
         return

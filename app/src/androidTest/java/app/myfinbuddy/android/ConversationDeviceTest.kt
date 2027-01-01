@@ -35,6 +35,30 @@ class ConversationDeviceTest {
         }
     }
 
+    @Test fun libraryPrefillsButNeverSendsAWriteAndLeavesNoHiddenDraft() = sample { vm ->
+        tap("All prompts")
+        tap("Add ₹240 for lunch")
+        rule.onNode(hasSetTextAction()).assertTextContains("Add ₹240 for lunch")
+        rule.onNodeWithText("Review expense").assertDoesNotExist()
+        rule.onNodeWithContentDescription("Clear question").performClick()
+        tap("Where did I spend the most?")
+        visible("From your records")
+        rule.onNodeWithText("Prepare a record").assertDoesNotExist()
+        rule.onNodeWithText("Which bills are due?").assertDoesNotExist()
+        rule.onNodeWithContentDescription("Open prompts").performClick()
+        tap("Set my food budget to ₹4,000")
+        rule.onNodeWithContentDescription("Ask FinBuddy now").performClick()
+        visible("Draft · Not saved")
+        visible("Review budget")
+        tap("Discard draft")
+        visible("Draft discarded. Nothing was saved.")
+        rule.onNodeWithText("Review budget").assertDoesNotExist()
+        rule.runOnIdle {
+            assertEquals(6, vm.rows("expenses").size)
+            assertEquals(4500.0, vm.rows("budgets").single { it.str("category") == "Food & Dining" }.num("limit"), 0.0)
+        }
+    }
+
     @Test fun followUpCorrectionCancellationAndFreshBalances() = sample { vm ->
         ask("How much did I spend on groceries?")
         visible("₹8,270")
@@ -117,6 +141,21 @@ class ConversationDeviceTest {
         rule.runOnIdle { assertEquals("Other", vm.rows("expenses").single { it.str("id") == "breakfast" }.str("category")) }
     }
 
+    @Test fun stoppingTheThinkingSquirrelRestoresTheUnsentPrompt() {
+        assumeTrue(runBlocking { LocalChat(rule.activity.applicationContext).installed() })
+        sample { vm ->
+            val question = "What is an emergency fund?"
+            ask(question)
+            rule.waitUntil(5_000) { has("Stop reply") }
+            rule.onNodeWithContentDescription("Preparing reply").performScrollTo().assertIsDisplayed()
+            tap("Stop reply")
+            rule.onNode(hasSetTextAction()).assertTextContains(question)
+            rule.onNodeWithContentDescription("Preparing reply").assertDoesNotExist()
+            rule.onNodeWithText("On-device AI · Check suggestions").assertDoesNotExist()
+            rule.runOnIdle { assertEquals(6, vm.rows("expenses").size) }
+        }
+    }
+
     @Test fun optionalOpenEndedChatIsLocalAndCanBeCleared() {
         assumeTrue(runBlocking { LocalChat(rule.activity.applicationContext).installed() })
         sample { vm ->
@@ -124,9 +163,9 @@ class ConversationDeviceTest {
             visible("On-device AI · Check suggestions")
             ask("Give me an example of when to use it.")
             visible("On-device AI · Check suggestions")
-            rule.onNodeWithText("You · What is an emergency fund?").assertExists()
+            rule.onNodeWithText("What is an emergency fund?").assertExists()
             rule.onNodeWithContentDescription("Clear chat").performClick()
-            rule.onNodeWithText("You · What is an emergency fund?").assertDoesNotExist()
+            rule.onNodeWithText("What is an emergency fund?").assertDoesNotExist()
             rule.runOnIdle { assertEquals(6, vm.rows("expenses").size) }
         }
     }

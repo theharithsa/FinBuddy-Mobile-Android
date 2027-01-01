@@ -1,5 +1,13 @@
 # FinBuddy Android continuation
 
+## 1 January 2027 · Ask FinBuddy 1.6.0 build 10
+
+This is a candidate for Internal testing and Closed testing – Alpha. Production stays on 1.5.0 build 9. Keep the internal QA list, Alpha group and regions intact. Check Play Console and the maintainer’s local Play-1.6.0 record for the actual upload, review and availability. The Android privacy source includes the optional model download. Check the host pin before a future public rollout.
+
+In Home or More, open **Ask FinBuddy**. The [squirrel](../../app/src/main/java/app/myfinbuddy/android/AssistantMark.kt) reuses the existing app mark. It moves while the reply is pending and settles when the answer arrives. **Stop reply** restores the question. The [prompt library](../../app/src/main/java/app/myfinbuddy/android/AssistantExamples.kt) shows permitted questions and editable starters. Only the current draft can open the ordinary confirmation editor.
+
+Run the [agent checks](../../TESTING.md#agent-screen-and-test-track-upgrade) on the actual candidate. The initial signed comparison detected an unused AI Pack permission. The manifest now excludes its foreground service and data sync grant. Verify the final signed APK and exercise the download, offline model and minified follow-up again for each runtime update.
+
 ## 1 January 2027 · Open conversation and reviewed changes
 
 Based on Android e290aeb. Open **Ask FinBuddy** from Home or More. Ledger questions, comparisons, what-if purchases and seven kinds of [proposals](../../app/src/main/java/app/myfinbuddy/android/MoneyActions.kt) work with the bundled model. Free-form chat uses the optional 347 MB [Qwen3 download and CPU runtime](../../tools/assistant/README.md). Only editor confirmation changes a record. The assistant cannot access a bank or move funds.

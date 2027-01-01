@@ -15,6 +15,15 @@ import java.time.YearMonth
 class MoneyAssistantDeviceTest {
     @get:Rule val rule = createAndroidComposeRule<FinBuddyActivity>()
 
+    @Test fun assistantDoesNotRequestBackgroundModelDelivery() {
+        val app = rule.activity
+        @Suppress("DEPRECATION")
+        val info = app.packageManager.getPackageInfo(app.packageName,
+            android.content.pm.PackageManager.GET_PERMISSIONS or android.content.pm.PackageManager.GET_SERVICES)
+        assertFalse("android.permission.FOREGROUND_SERVICE_DATA_SYNC" in info.requestedPermissions.orEmpty())
+        assertFalse(info.services.orEmpty().any { it.name == "com.google.android.play.core.assetpacks.ExtractionForegroundService" })
+    }
+
     @Test fun androidDecoderAndAsset() {
         val model = FinBuddyLanguageModel.load(rule.activity)
         val day = LocalDate.of(2027, 1, 2)
@@ -48,9 +57,11 @@ class MoneyAssistantDeviceTest {
             rule.onNodeWithContentDescription("Ask FinBuddy now").performClick()
             visible("₹7,400")
             rule.onNodeWithText("Chai and breakfast").assertDoesNotExist()
+            rule.onNodeWithContentDescription("Open prompts").performClick()
             tap("Which bills are due?")
             visible("₹25,700")
             rule.onNodeWithText("Broadband").assertDoesNotExist()
+            rule.onNodeWithContentDescription("Open prompts").performClick()
             tap("What are my savings?")
             visible("₹2,25,000")
             rule.onNodeWithContentDescription("Back").performClick()
@@ -76,6 +87,7 @@ class MoneyAssistantDeviceTest {
             }
             rule.waitUntil(10_000) { !vm.busy && vm.message == null }
             tap("Ask FinBuddy")
+            rule.onNodeWithContentDescription("Open prompts").performClick()
             tap("Which expenses need a category?")
             visible("Expenses to review")
             tap("Dentist")
@@ -92,6 +104,7 @@ class MoneyAssistantDeviceTest {
                 assertEquals(28100L, row.expensePaise)
                 assertEquals(7, vm.rows("expenses").size)
             }
+            rule.onNodeWithContentDescription("Open prompts").performClick()
             tap("Which expenses need a category?")
             visible("Categories up to date")
         } finally {

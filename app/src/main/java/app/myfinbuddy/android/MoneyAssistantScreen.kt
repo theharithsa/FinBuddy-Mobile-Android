@@ -8,7 +8,9 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.border
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
@@ -24,11 +26,11 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
@@ -50,7 +52,7 @@ private fun BuddyModel.actions() = LedgerAction.entries.filter { canWrite(it.kin
 @Composable
 internal fun AssistantEntry(vm: BuddyModel) {
     if (vm.availableQuestions().isNotEmpty() || vm.actions().isNotEmpty()) {
-        Item("Lightbulb", "Ask FinBuddy", "Chat, check totals and prepare entries", tone = "mint") {
+        Item("BuddyMark", "Ask FinBuddy", "Ask about your money or draft an entry", tone = "purple") {
             vm.go("assistant")
         }
     }
@@ -68,7 +70,7 @@ internal fun MoneyAssistantScreen(vm: BuddyModel) {
             Column(Modifier.weight(1f)) {
                 Text("Ask FinBuddy", Modifier.semantics { heading() }, style = MaterialTheme.typography.titleLarge)
                 Text(if (vm.cloud) vm.activeProfileName else vm.name, color = colors.primary,
-                    style = MaterialTheme.typography.labelMedium)
+                    maxLines = 1, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.labelMedium)
             }
             SmallButton(if (vm.masked) "EyeOff" else "Eye", if (vm.masked) "Show amounts" else "Hide amounts") {
                 vm.masked = !vm.masked
@@ -112,6 +114,7 @@ private fun ColumnScope.ConversationPanel(
     val scope = rememberCoroutineScope()
     val chat = remember { LocalChat(context) }
     var installed by remember { mutableStateOf(false) }
+    var library by remember { mutableStateOf(false) }
     var setup by remember { mutableStateOf(false) }
     var download by remember { mutableStateOf<Job?>(null) }
     var percent by remember { mutableIntStateOf(0) }
@@ -126,6 +129,10 @@ private fun ColumnScope.ConversationPanel(
     var anchor by remember { mutableIntStateOf(0) }
     val busy = waiting.isNotEmpty()
     val latest = turns.lastOrNull()
+    fun prepare(action: LedgerAction) {
+        library = false
+        field.setTextAndPlaceCursorAtEnd(action.example)
+    }
     fun ask(text: String) {
         val query = text.trim()
         if (query.isEmpty() || waiting.isNotEmpty() || editor != null || vm.busy) return
@@ -155,26 +162,27 @@ private fun ColumnScope.ConversationPanel(
         withFrameNanos { }
         scroll.scrollTo(anchor)
     }
-    BoxWithConstraints(Modifier.fillMaxWidth()) {
-        val hasThread = turns.isNotEmpty() || busy
-        val narrow = maxWidth < 310.dp * LocalDensity.current.fontScale
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Row(Modifier.weight(1f).semantics { contentDescription = "On device" },
-                verticalAlignment = Alignment.CenterVertically) {
-                Glyph("LockKeyhole", 16, colors.primary)
-                if (!narrow || !hasThread) Text("On device", Modifier.padding(start = 6.dp),
-                    maxLines = 1, style = type.labelMedium)
-            }
-            if (hasThread) {
-                if (narrow) SmallButton("Trash2", "Clear chat", clear)
-                else TextButton(onClick = clear, modifier = Modifier.semantics { contentDescription = "Clear chat" }) {
-                    Text("Clear chat")
+    if (library) PromptLibrary(options, actions, installed, { library = false }, {
+        library = false
+        ask(it)
+    }, ::prepare)
+
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        BoxWithConstraints(Modifier.weight(1f).semantics { contentDescription = "On device" }) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Glyph("LockKeyhole", 15, colors.primary)
+                if (this@BoxWithConstraints.maxWidth >= 87.dp * LocalDensity.current.fontScale) {
+                    Text("On device", Modifier.padding(start = 5.dp), style = type.labelSmall,
+                        color = colors.onSurfaceVariant)
                 }
             }
-            TextButton(onClick = { setup = true }, enabled = !busy && download == null) {
-                Text(if (installed) "Chat ready" else "Free-form chat")
-            }
         }
+        TextButton(onClick = { setup = true }, enabled = !busy && download == null,
+            contentPadding = PaddingValues(horizontal = 10.dp, vertical = 5.dp)) {
+            Glyph(if (installed) "Check" else "Download", 16)
+            Text(if (installed) "Chat ready" else "Free-form chat", Modifier.padding(start = 6.dp), style = type.labelMedium)
+        }
+        if (latest != null || busy) SmallButton("Trash2", "Clear chat", clear)
     }
     if (download != null) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -209,94 +217,92 @@ private fun ColumnScope.ConversationPanel(
     }
 
     Column(Modifier.fillMaxWidth().weight(1f).verticalScroll(scroll).padding(bottom = 14.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        verticalArrangement = Arrangement.spacedBy(13.dp)) {
         if (latest == null && !busy) {
-            Panel("mint") {
-                Text(month.format(insightMonthFormat), style = type.labelMedium)
-                Text("What’s on your mind?", style = type.headlineSmall)
-                Spacer(Modifier.height(6.dp))
-                Text(if (actions.isEmpty()) "Ask about this profile, then try “What about last month?”"
-                    else "Check a total, ask a follow-up or describe a record. You’ll review every change.", style = type.bodyMedium)
-                if (installed) TextButton(onClick = { ask("How can I build a savings habit?") }) {
-                    Text("How can I build a savings habit?")
-                }
-            }
+            WelcomePrompts(options, actions, month.format(insightMonthFormat), installed,
+                { library = true }, ::ask, ::prepare)
         }
         val earlier = if (busy) turns else turns.dropLast(1)
         earlier.forEach { turn ->
-            Text("You · " + turn.question, color = colors.primary, style = type.labelLarge)
+            UserMessage(turn.question)
             val summary = turn.action?.let { if (it.draft != null) "Earlier draft · inactive" else it.message }
                 ?: turn.message.ifBlank { turn.answer?.let { a ->
                     listOfNotNull(a.title, a.total?.let(::money), a.period.takeIf(String::isNotBlank)).joinToString(" · ")
                 }.orEmpty() }
-            Text((if (turn.generated) "AI · " else "") + summary, style = type.bodyMedium, color = colors.onSurfaceVariant)
-            HorizontalDivider()
+            Row(horizontalArrangement = Arrangement.spacedBy(9.dp)) {
+                BuddyMark(Modifier.size(26.dp))
+                Text((if (turn.generated) "AI · " else "") + summary, Modifier.weight(1f),
+                    style = type.bodyMedium, color = colors.onSurfaceVariant)
+            }
         }
         if (busy || latest != null) {
-            val entrance = remember(waiting.ifBlank { latest?.question.orEmpty() }) { Animatable(0f) }
-            LaunchedEffect(entrance) { entrance.animateTo(1f, tween(190)) }
+            val question = if (busy) waiting else latest!!.question
             Box(Modifier.fillMaxWidth().onGloballyPositioned {
-                // Anchor the stable layout, outside the animated bubble.
                 anchor = it.positionInParent().y.roundToInt()
-            }, contentAlignment = Alignment.CenterEnd) {
-                Text(if (busy) waiting else latest!!.question,
-                    Modifier.graphicsLayer {
-                        alpha = entrance.value
-                        translationY = 10.dp.toPx() * (1f - entrance.value)
-                    }.background(colors.primary, RoundedCornerShape(18.dp, 18.dp, 4.dp, 18.dp))
-                        .padding(horizontal = 15.dp, vertical = 10.dp), color = colors.onPrimary, style = type.bodyLarge)
+            }) {
+                key(question, earlier.size) { MessageArrival { UserMessage(question) } }
             }
         }
         if (busy) {
-            LinearProgressIndicator(Modifier.fillMaxWidth().semantics { contentDescription = "Preparing reply" })
-            TextButton(onClick = {
+            Column(Modifier.fillMaxWidth().padding(top = 8.dp).semantics(mergeDescendants = true) {
+                contentDescription = "Preparing reply"
+                liveRegion = LiveRegionMode.Polite
+            }, horizontalAlignment = Alignment.CenterHorizontally) {
+                BuddyMark(Modifier.size(104.dp), SquirrelPose.Thinking)
+                Text("Thinking on this device…", style = type.labelLarge, color = colors.primary)
+            }
+            TextButton(modifier = Modifier.align(Alignment.CenterHorizontally), onClick = {
                 job?.cancel()
                 field.setTextAndPlaceCursorAtEnd(waiting)
                 waiting = ""
             }) { Text("Stop reply") }
-        } else {
-            if (latest != null) {
-                if (latest.message.isNotEmpty()) {
-                    if (latest.generated) Text("On-device AI · Check suggestions", style = type.labelMedium, color = colors.primary)
-                    Text(latest.message, Modifier.semantics { liveRegion = LiveRegionMode.Polite }, style = type.bodyLarge)
-                    if (latest.offerDownload && !installed)
-                        TextButton(onClick = { setup = true }, enabled = download == null) { Text("Set up free-form chat") }
-                }
-                latest.answer?.let { answer ->
-                    AnswerView(vm, answer, ::ask) {
-                        answer.sourceMonth?.let { vm.month = it }
-                        vm.go(answer.destination)
-                    }
-                }
-                latest.action?.let { response ->
-                    if (response.draft == null) {
-                        Text(response.title,
-                            style = type.titleMedium)
-                    }
-                    Text(response.message, Modifier.semantics { liveRegion = LiveRegionMode.Polite })
-                    response.draft?.let { draft ->
-                        DraftCard(vm, draft, { editor = draft }, { ask("Cancel") })
+        } else if (latest != null) {
+            key(latest) {
+                MessageArrival {
+                    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                        Row(verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            BuddyMark(Modifier.size(35.dp), SquirrelPose.Reply)
+                            Text(when {
+                                latest.generated -> "On-device AI · Check suggestions"
+                                latest.action?.draft != null -> "Draft · Not saved"
+                                latest.answer?.source?.isNotBlank() == true -> "From your records"
+                                else -> "FinBuddy"
+                            }, style = type.labelMedium, color = colors.primary)
+                        }
+                        if (latest.message.isNotEmpty()) {
+                            Text(latest.message, Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+                                style = type.bodyLarge)
+                            if (latest.offerDownload && !installed)
+                                TextButton(onClick = { setup = true }, enabled = download == null) {
+                                    Text("Set up free-form chat")
+                                }
+                        }
+                        latest.answer?.let { answer ->
+                            AnswerView(vm, answer, ::ask) {
+                                answer.sourceMonth?.let { vm.month = it }
+                                vm.go(answer.destination)
+                            }
+                        }
+                        latest.action?.let { response ->
+                            if (response.draft == null && response.title != "FinBuddy")
+                                Text(response.title, style = type.titleMedium)
+                            Text(response.message, Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+                            response.draft?.let { draft ->
+                                DraftCard(vm, draft, { editor = draft }, { ask("Cancel") })
+                            }
+                        }
+                        if (latest.answer?.total == null && latest.action == null && !latest.generated) {
+                            OutlinedButton(onClick = { library = true }) { Text("Browse prompts") }
+                        }
                     }
                 }
             }
-            if (actions.isNotEmpty()) {
-                Text("Prepare a record", style = type.titleMedium)
-                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    actions.forEach { item ->
-                        AssistChip(onClick = { field.setTextAndPlaceCursorAtEnd(item.example) },
-                            label = { Text(item.label.replaceFirstChar { it.uppercase() }) })
-                    }
-                }
-            }
-            if (options.isNotEmpty()) {
-                Text("Try asking", Modifier.semantics { heading() }, style = type.titleMedium)
-                AssistantExamples(options.filterNot { it.example == latest?.question }, ::ask)
-            }
-            Text("Uses records loaded for this profile. Up to eight messages and replies stay here until you leave, hide amounts or change records. A cloud save syncs as usual.",
-                style = type.bodySmall, color = colors.onSurfaceVariant)
         }
     }
-    if (!busy) Box(Modifier.padding(vertical = 6.dp)) { QueryField(field) { ask(field.text.toString()) } }
+    if (!busy) Box(Modifier.padding(vertical = 6.dp)) {
+        QueryField(field, actions.isNotEmpty(), { focus.clearFocus(); library = true }) { ask(field.text.toString()) }
+    }
     editor?.let { draft ->
         if (!vm.masked && vm.loaded && vm.dest == "assistant" && vm.canWrite(draft.action.kind)) {
             DraftEditor(vm, draft) { editor = null }
@@ -305,11 +311,35 @@ private fun ColumnScope.ConversationPanel(
 }
 
 @Composable
-private fun QueryField(field: TextFieldState, send: () -> Unit) {
+private fun MessageArrival(content: @Composable () -> Unit) {
+    val entrance = remember { Animatable(0f) }
+    LaunchedEffect(entrance) { entrance.animateTo(1f, tween(220)) }
+    Box(Modifier.fillMaxWidth().graphicsLayer {
+        alpha = entrance.value
+        translationY = 10.dp.toPx() * (1f - entrance.value)
+    }) { content() }
+}
+
+@Composable
+private fun UserMessage(text: String) {
+    val colors = MaterialTheme.colorScheme
+    Box(Modifier.fillMaxWidth().padding(start = 30.dp), contentAlignment = Alignment.CenterEnd) {
+        Text(text, Modifier.background(colors.primary, RoundedCornerShape(21.dp, 21.dp, 5.dp, 21.dp))
+            .padding(horizontal = 16.dp, vertical = 11.dp), color = colors.onPrimary,
+            style = MaterialTheme.typography.bodyLarge)
+    }
+}
+
+@Composable
+private fun QueryField(field: TextFieldState, writable: Boolean, browse: () -> Unit, send: () -> Unit) {
     val value = field.text
     val colors = MaterialTheme.colorScheme
-    Row(Modifier.fillMaxWidth().background(colors.surfaceContainer, RoundedCornerShape(20.dp))
-        .padding(start = 14.dp, end = 4.dp, top = 4.dp, bottom = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+    val shape = RoundedCornerShape(27.dp)
+    Row(Modifier.fillMaxWidth().background(colors.surfaceContainerLow, shape)
+        .border(1.dp, if (value.isNotBlank()) colors.primary else colors.outlineVariant, shape)
+        .padding(4.dp), verticalAlignment = Alignment.CenterVertically) {
+        if (value.isEmpty()) SmallButton("Grid3x3", "Open prompts", browse)
+        else Spacer(Modifier.width(12.dp))
         BasicTextField(state = field, textStyle = MaterialTheme.typography.bodyLarge.copy(color = colors.onSurface),
             modifier = Modifier.weight(1f).semantics { contentDescription = "Ask a question" },
             inputTransformation = InputTransformation.maxLengthReject(360),
@@ -317,13 +347,20 @@ private fun QueryField(field: TextFieldState, send: () -> Unit) {
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send, autoCorrectEnabled = false),
             onKeyboardAction = { send() }, decorator = { input ->
                 Box(Modifier.heightIn(min = 48.dp), contentAlignment = Alignment.CenterStart) {
-                    if (value.isEmpty()) Text("Ask or add a record…", color = colors.onSurfaceVariant)
+                    if (value.isEmpty()) {
+                        val hint = when {
+                            LocalDensity.current.fontScale > 1.2f -> "Ask FinBuddy…"
+                            writable -> "Ask or draft a record…"
+                            else -> "Ask a question…"
+                        }
+                        Text(hint, style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
+                    }
                     input()
                 }
             })
         if (value.isNotBlank()) SmallButton("X", "Clear question") { field.setTextAndPlaceCursorAtEnd("") }
         FilledIconButton(send, enabled = value.isNotBlank(),
-            modifier = Modifier.semantics { contentDescription = "Ask FinBuddy now" }) { Glyph("ArrowRight", 22) }
+            modifier = Modifier.semantics { contentDescription = "Ask FinBuddy now" }) { Box(Modifier.graphicsLayer { rotationZ = -90f }) { Glyph("ArrowRight", 22) } }
     }
 }
 
@@ -333,11 +370,11 @@ private fun AnswerView(vm: BuddyModel, answer: MoneyAnswer, ask: (String) -> Uni
     val type = MaterialTheme.typography
     var expanded by remember(answer) { mutableStateOf(false) }
     Column(Modifier.fillMaxWidth().animateContentSize(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp))
-            .background(Brush.linearGradient(listOf(colors.primaryContainer, itemColors("mint").first)))
+        Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(23.dp))
+            .background(lerp(colors.primaryContainer, colors.surface, .32f))
             .padding(18.dp).semantics { liveRegion = LiveRegionMode.Polite },
             verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            if (answer.period.isNotEmpty()) Text(answer.period, style = type.labelMedium)
+            if (answer.period.isNotEmpty()) Text(answer.period, style = type.labelMedium, color = colors.primary)
             Text(answer.title, style = type.titleMedium)
             answer.total?.let {
                 Text(money(it), style = type.displaySmall, maxLines = 1,
@@ -359,6 +396,9 @@ private fun AnswerView(vm: BuddyModel, answer: MoneyAnswer, ask: (String) -> Uni
         if (answer.evidence.isNotEmpty()) {
             val canReview = answer.evidence.any { it.reviewId != null } && vm.canWrite("expenses")
             Text(if (canReview) "Tap an expense to review" else "Breakdown", style = type.titleMedium)
+            val showShare = answer.focus?.intent in listOf(MoneyQuestion.Spend, MoneyQuestion.Held, MoneyQuestion.Income) &&
+                answer.evidence.size > 1 && answer.evidence.all { it.amount >= 0 } &&
+                answer.total != null && answer.total > 0 && answer.evidence.sumOf { it.amount } == answer.total
             val rows = if (expanded) answer.evidence.take(30) else answer.evidence.take(4)
             for (line in rows) {
                 val edit = if (canReview && line.reviewId != null) Modifier.clickable(onClickLabel = "Review category") {
@@ -373,7 +413,15 @@ private fun AnswerView(vm: BuddyModel, answer: MoneyAnswer, ask: (String) -> Uni
                         Text(line.label, style = type.titleSmall)
                         if (line.detail.isNotEmpty()) Text(line.detail, style = type.bodySmall, color = colors.onSurfaceVariant)
                     }
-                    Text(money(line.amount), Modifier.widthIn(max = 124.dp), style = type.labelLarge)
+                    Column(Modifier.widthIn(max = 124.dp), horizontalAlignment = Alignment.End,
+                        verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                        Text(money(line.amount), style = type.labelLarge)
+                        if (showShare) {
+                            val share = line.amount.toFloat() / requireNotNull(answer.total)
+                            LinearProgressIndicator(progress = { share }, modifier = Modifier.width(86.dp).height(5.dp),
+                                color = colors.primary, trackColor = colors.primaryContainer, drawStopIndicator = {})
+                        }
+                    }
                 }
             }
             if (answer.evidence.size > 4) {

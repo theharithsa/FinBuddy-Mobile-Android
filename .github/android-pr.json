@@ -26,6 +26,8 @@
     "offline-assistant": "app.myfinbuddy.android.MoneyAssistantDeviceTest#asksOfflineAndClearsWhenHidden",
     "suggest-category": "app.myfinbuddy.android.MoneyAssistantDeviceTest#suggestionsAreDraftsUntilExplicitlySaved",
     "conversation-actions": "app.myfinbuddy.android.ConversationDeviceTest#followUpCorrectionCancellationAndFreshBalances",
+    "agent-permissions": "app.myfinbuddy.android.MoneyAssistantDeviceTest#assistantDoesNotRequestBackgroundModelDelivery",
+    "agent-prompt-library": "app.myfinbuddy.android.ConversationDeviceTest#libraryPrefillsButNeverSendsAWriteAndLeavesNoHiddenDraft",
     "household-drafts": "app.myfinbuddy.android.ConversationDeviceTest#householdAndPlanningEditsUseNativeConfirmation"
   }
 }

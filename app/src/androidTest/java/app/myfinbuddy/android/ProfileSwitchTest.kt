@@ -111,6 +111,9 @@ class ProfileSwitchTest {
             rule.onNode(hasSetTextAction()).performTextInput("income")
             rule.onNode(hasSetTextAction()).performImeAction()
             rule.waitUntil(10_000) { rule.onAllNodesWithText("Unavailable in this profile").fetchSemanticsNodes().isNotEmpty() }
+            rule.onNodeWithContentDescription("Open prompts").performClick()
+            rule.onNodeWithText("Prepare a record").assertDoesNotExist()
+            rule.onNodeWithText("What are my savings?").assertDoesNotExist()
             rule.onNodeWithText("Where did I spend the most?").performScrollTo().performClick()
             rule.waitUntil(10_000) { rule.onAllNodesWithText("₹123").fetchSemanticsNodes().isNotEmpty() }
             rule.onNodeWithText("₹39").assertDoesNotExist()

@@ -106,7 +106,7 @@ internal class MoneyConversation(
         }
         if (answerText == null) return ChatTurn(question,
             if (evidence != null && guide) explain(evidence, topic) else evidence,
-            message = "I couldn’t give a reliable chat answer. Try a shorter question or use a ledger example below.")
+            message = "I couldn’t give a reliable chat answer. Try a shorter question or choose a question from Open prompts.")
         return ChatTurn(question, evidence, message = answerText, generated = true)
     }
 
