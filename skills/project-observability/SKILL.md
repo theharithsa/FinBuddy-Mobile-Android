@@ -12,3 +12,5 @@ Start with [FinBuddyDiagnostics.kt](../../app/src/main/java/app/myfinbuddy/andro
 - For changes crossing into Firebase, use the [backend repository](https://github.com/theharithsa/finbuddy) and the [pinned dt-obs reference](../README.md) for API and expense audit traces. A named mobile action confirms the client observation. Use the backend's committed result and trace evidence for claims about writes or client-to-server correlation.
 
 Ask FinBuddy keeps prompts, retrieved records, predictions and summaries local. Do not log them or include them in Dynatrace actions, crash descriptions or analytics. The [assistant](../../app/src/main/java/app/myfinbuddy/android/MoneyAssistantScreen.kt) uses transient state and does not start a telemetry session.
+
+The [chat model download](../../app/src/main/java/app/myfinbuddy/android/LocalChat.kt) is a static file request. Keep credentials, conversation context and ledger information out of the request, logs and diagnostics. Use only synthetic inputs for native and release testing. Confirmed changes follow the ordinary editor path. A generated sentence or an opened draft must never count as a saved record.

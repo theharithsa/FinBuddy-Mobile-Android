@@ -24,6 +24,8 @@
     "sample-create-expense": "app.myfinbuddy.android.WorkspaceTest#animatedExpenseEntryChangesBalance",
     "calendar-and-reports": "app.myfinbuddy.android.MoneyInsightsDeviceTest#sampleCalendarAndReportsWorkOffline",
     "offline-assistant": "app.myfinbuddy.android.MoneyAssistantDeviceTest#asksOfflineAndClearsWhenHidden",
-    "suggest-category": "app.myfinbuddy.android.MoneyAssistantDeviceTest#suggestionsAreDraftsUntilExplicitlySaved"
+    "suggest-category": "app.myfinbuddy.android.MoneyAssistantDeviceTest#suggestionsAreDraftsUntilExplicitlySaved",
+    "conversation-actions": "app.myfinbuddy.android.ConversationDeviceTest#followUpCorrectionCancellationAndFreshBalances",
+    "household-drafts": "app.myfinbuddy.android.ConversationDeviceTest#householdAndPlanningEditsUseNativeConfirmation"
   }
 }

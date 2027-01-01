@@ -20,6 +20,27 @@ Use the isolated Firebase procedure below for [MoneyInsightsDeviceTest](app/src/
 
 On 1 January 2027 the development build passed 47 JVM tests and four assistant instrumentation cases offline on an API 37 emulator at 320 dp with dark mode, 1.4 font scale and animations disabled. Both lint variants reported zero errors and the existing Gradle wrapper update warning. The debug APK and minified unsigned bundle contained identical model bytes. Repeating training produced the same model digest. The local debug APK uses the sample and private workspaces. The separate demo-finbuddy emulator build passed all 25 device tests using fictional accounts against the isolated web backend from `ddb55d1`. The suite included private, Personal and shared grant transitions and the assistant. The temporary backend ran on Node 24 with Firebase CLI 15.37.0. Live Google authentication and physical-device performance were outside this verification.
 
+### Conversation and reviewed actions
+
+[MoneyConversationTest](app/src/test/java/app/myfinbuddy/android/MoneyConversationTest.kt) covers follow-up scope, equal-day comparisons, what-if purchases, denied access, corrections, exact paise, duplicate warnings, untrusted responses and model integrity. [ConversationDeviceTest](app/src/androidTest/java/app/myfinbuddy/android/ConversationDeviceTest.kt) opens native editors for seven types of proposals. Verify the ledger is unchanged before Save, a closed sheet can be discarded and a confirmed change refreshes totals. Two offline journeys in the PR flow list run without optional weights or network access.
+
+For the optional model, use a dedicated 64-bit emulator with 5 GB RAM and spare storage. Install both emulator APKs using the instructions below. Run the first command online only on the disposable test installation. It removes any previous test model and downloads 347 MB from the pinned source. For manual verification, choose **Ask FinBuddy → Free-form chat**, cancel an initial download, retry and confirm **Chat ready**. Check **Remove model** separately.
+
+~~~sh
+adb shell am instrument -w -e testDownload true -e class app.myfinbuddy.android.LocalChatDeviceTest app.myfinbuddy.android.emulator.test/androidx.test.runner.AndroidJUnitRunner
+adb shell cmd connectivity airplane-mode enable
+adb shell svc wifi disable
+adb shell am instrument -w -e class app.myfinbuddy.android.ConversationDeviceTest,app.myfinbuddy.android.LocalChatDeviceTest,app.myfinbuddy.android.MoneyAssistantDeviceTest app.myfinbuddy.android.emulator.test/androidx.test.runner.AndroidJUnitRunner
+~~~
+
+[LocalChatDeviceTest](app/src/androidTest/java/app/myfinbuddy/android/LocalChatDeviceTest.kt) runs real CPU inference. Both optional inference checks skip without installed weights. Inspect the run for skipped cases. Test a minified package separately on a disposable device. Ask “What is an emergency fund?” then “Give me an example of when to use it.” Verify the AI label, a follow-up and an editable draft. An early minified build lost a sampler getter required by the native runtime. Keep [the R8 rules](app/assistant-rules.pro) with the runtime and repeat this check on library upgrades.
+
+For profile isolation run the full suite with connectivity to the local backend. The private and Personal checks now record initial purchases through Ask FinBuddy. A shared viewer must see a denial when asking to add an expense. After the grant changes to editor, revoke access while a review sheet is open. Check that the editor, draft and prior answers disappear. On narrow screens scroll to the sheet’s Close button. Prefer the keyboard Send action if the keyboard moves a control during test input.
+
+On 1 January 2027 the development build passed 56 JVM tests, debug and release lint with only the existing Gradle wrapper version warning, a debug APK build and a minified release APK and bundle build. The optional model downloaded on the isolated ARM64 API 37 emulator and passed an integrity check. All eight assistant tests ran in airplane mode at 320 dp with 1.4 font scale, dark mode and motion disabled. The full isolated suite passed all 29 tests against the demo Firebase project built from the reviewed web revision ddb55d1. That suite includes private and Personal saves, viewer denial and revocation during draft review. The temporary backend used Node 24.
+
+The minified APK ran under a disposable local QA signature. The offline walkthrough uses the sample household. It demonstrates open-ended chat, a follow-up, retrieval of the highest spending category, a proposed limit, a correction from ₹9,000 to ₹9,500, native confirmation and a refreshed budget of ₹7,010 remaining. The release bundle is unsigned. Physical devices, live Google sign-in and Play distribution were outside these tests.
+
 ## Isolated Android and Firebase tests
 
 Use a dedicated Android emulator with no active accounts in the test installation. The Android test build has a separate package, `app.myfinbuddy.android.emulator`. Its Firebase client targets `demo-finbuddy` on the local machine. The emulator build ignores any production `google-services.json` in the app directory. These tests create temporary example accounts and financial records.

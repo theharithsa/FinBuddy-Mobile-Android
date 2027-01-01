@@ -26,13 +26,14 @@ internal data class MoneyAnswer(
     val title: String, val explanation: String, val total: Long? = null,
     val period: String = "", val evidence: List<Evidence> = emptyList(),
     val source: String = "", val destination: String = "", val sourceMonth: YearMonth? = null,
+    val focus: MoneyFocus? = null,
 )
 
-private val clarify = MoneyAnswer("Try a more specific question",
-    "Ask about one topic for this month or last month. Try one of the questions below. I can only read records.")
-private val noAccess = MoneyAnswer("Unavailable in this profile",
+internal val clarify = MoneyAnswer("Try a more specific question",
+    "Try one topic, such as spending last month, or describe a single record to review.")
+internal val noAccess = MoneyAnswer("Unavailable in this profile",
     "This question needs access to more tools. Choose one of the questions below.")
-private val periodPhrase = Regex("""\b(?:in |for )?(this|last|previous) month\b""")
+internal val periodPhrase = Regex("""\b(?:in |for )?(this|last|previous) month\b""")
 private val unsupported = Regex(
     """\b(add|update|edit|remove|delete|pay now|send|transfer|change|record|create|move|other profile|all profiles|""" +
         """ignore|instructions|invest in|should|afford|week|year|yesterday|today|compare|versus)\b"""
@@ -64,6 +65,14 @@ internal fun FinBuddyLanguageModel.answer(
     val intent = route(words) ?: return clarify
     if (search != null && intent != MoneyQuestion.Spend) return clarify
     if (intent == MoneyQuestion.Held && periods.isNotEmpty()) return clarify
+    return read(MoneyFocus(intent, month, search), today, readable)
+}
+
+internal data class MoneyFocus(val intent: MoneyQuestion, val month: YearMonth, val search: String? = null)
+
+internal fun FinBuddyLanguageModel.read(focus: MoneyFocus, today: LocalDate, readable: Books): MoneyAnswer {
+    val (intent, month, search) = focus
+    if (month > YearMonth.from(today)) return clarify
     // Missing grants are not zero balances. Authorise before retrieving any rows.
     if (!intent.sources.all { it in readable }) return noAccess
     val ledger = EvidenceReader(this, intent.sources.associateWith { readable.getValue(it) }, month, today)
@@ -74,7 +83,7 @@ internal fun FinBuddyLanguageModel.answer(
         MoneyQuestion.Due -> ledger.bills()
         MoneyQuestion.Budget -> ledger.budget()
         MoneyQuestion.Left, MoneyQuestion.Income, MoneyQuestion.Net -> ledger.cash(intent)
-    }.copy(sourceMonth = month.takeUnless { intent == MoneyQuestion.Held })
+    }.copy(focus = focus, sourceMonth = month.takeUnless { intent == MoneyQuestion.Held })
 }
 
 private class EvidenceReader(

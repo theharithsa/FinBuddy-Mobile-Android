@@ -1,5 +1,13 @@
 # FinBuddy Android continuation
 
+## 1 January 2027 · Open conversation and reviewed changes
+
+Based on Android e290aeb. Open **Ask FinBuddy** from Home or More. Ledger questions, comparisons, what-if purchases and seven kinds of [proposals](../../app/src/main/java/app/myfinbuddy/android/MoneyActions.kt) work with the bundled model. Free-form chat uses the optional 347 MB [Qwen3 download and CPU runtime](../../tools/assistant/README.md). Only editor confirmation changes a record. The assistant cannot access a bank or move funds.
+
+[Verification](../../TESTING.md#conversation-and-reviewed-actions) covers 56 JVM tests, 29 isolated device cases, eight offline compact-screen checks and the minified package. The original release build lost a native sampler getter during shrinking. [Keep the LiteRT-LM accessors](../../app/assistant-rules.pro) and recheck native replies on upgrades. Synthetic screenshots and a walkthrough are under the maintainer’s ignored artifacts/FinBuddy-Chat folder. The local debug APK SHA-256 is 01b2fee285f2edadc14a18ab14433d552d1db5970f5c2b24d0980c81d4dfe8e7. It has no production Firebase configuration. Do not replace a Play installation with this APK.
+
+No new Android permission, backend schema or hosted release. The Android [privacy paragraph](../../integration/site/android-privacy.json) is prepared in the repository. The main website still needs the reviewed Android pin before publication. A Play release would also need a new version code, the usual production configuration, signing and device checks. Current build identifiers remain 1.5.0 build 9.
+
 ## 1 January 2027 · Ask FinBuddy
 
 The local feature branch starts from Android `918bc45`. Open **Home → Ask FinBuddy** or **More → Ask FinBuddy**. The bundled [model and training guide](../../tools/assistant/README.md) covers eight read operations and expense category suggestions, including evidence from prior choices in the active profile. The model asset contains only synthetic training results. The user confirms edits through [the existing expense sheet](../../app/src/main/java/app/myfinbuddy/android/LedgerComposer.kt).

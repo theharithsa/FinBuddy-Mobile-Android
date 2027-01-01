@@ -26,3 +26,5 @@ Use the [approved design review](../../design/Review.md), [walkthrough](../../de
 ## Ask FinBuddy
 
 Show the active workspace, month and amount visibility control on the [assistant screen](../../app/src/main/java/app/myfinbuddy/android/MoneyAssistantScreen.kt). Use the readable operations for examples. Keep the answer topic, period, source and breakdown together. Clear the full draft and answer on masking or workspace changes. Show suggestions in the ordinary expense editor and leave the save decision with the user.
+
+Keep the composer reachable above the keyboard. Place follow-ups directly below the answer, allowing the buttons to wrap. Use the compact clear-chat icon when the action row cannot fit the labels. Verify the conversation at 320 dp with enlarged text, including an active reply and draft. Show the model download size, source and removal control. Distinguish generated suggestions from ledger totals and identify the destination, existing value, possible duplicate and payment effect in [draft review](../../app/src/main/java/app/myfinbuddy/android/AssistantReview.kt).

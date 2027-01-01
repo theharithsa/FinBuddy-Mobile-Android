@@ -65,13 +65,13 @@ internal fun LedgerIncome(vm: BuddyModel) {
 }
 
 @Composable
-private fun HouseholdEditor(vm: BuddyModel, kind: String, row: Rec, done: () -> Unit) {
+internal fun HouseholdEditor(vm: BuddyModel, kind: String, row: Rec, done: () -> Unit) {
     val bill = kind == "bills"
     val noun = if (bill) "bill" else "income"
     val editing = row.str("id").isNotBlank()
     val dateKey = if (bill) "dueDate" else "date"
     var name by rememberSaveable { mutableStateOf(row.str("name")) }
-    var amount by rememberSaveable { mutableStateOf(if (editing) ledgerInput(row.long("amountPaise")) else "") }
+    var amount by rememberSaveable { mutableStateOf(if (row.long("amountPaise") > 0) ledgerInput(row.long("amountPaise")) else "") }
     var selectedDate by rememberSaveable { mutableStateOf(row.str(dateKey).ledgerDate ?:
         if (vm.month == YearMonth.from(vm.today)) vm.today else vm.month.atDay(1)) }
     var repeat by rememberSaveable { mutableStateOf(row.str("repeat").ifEmpty { "once" }) }
@@ -219,7 +219,7 @@ internal fun LedgerBills(vm: BuddyModel) {
 }
 
 @Composable
-private fun RecordPayment(vm: BuddyModel, occurrence: Occurrence, dismiss: () -> Unit, done: () -> Unit) {
+internal fun RecordPayment(vm: BuddyModel, occurrence: Occurrence, dismiss: () -> Unit, done: () -> Unit) {
     val bill = occurrence.bill
     var paidOn by rememberSaveable { mutableStateOf(vm.today) }
     var paidAmount by rememberSaveable { mutableStateOf(ledgerInput(bill.long("amountPaise"))) }

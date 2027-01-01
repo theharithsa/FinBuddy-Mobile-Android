@@ -87,6 +87,7 @@
       "dependsOn": [],
       "contracts": [
         "app/build.gradle",
+        "app/assistant-rules.pro",
         "app/src/main/AndroidManifest.xml",
         "app/src/main/java/app/myfinbuddy/android/DataContract.kt",
         "integration/api/src/android/routes.ts",
@@ -98,7 +99,7 @@
         "./gradlew -PfinbuddyEmulators=true :app:assembleDebug :app:assembleDebugAndroidTest :app:testDebugUnitTest"
       ],
       "continuation": "skills/service-android/continuation.md",
-      "lastReviewedRevision": "918bc45749c629bd51c15a7290436c05b26a968c"
+      "lastReviewedRevision": "e290aeb69e586a5463bc5232972eb2967cd623b6"
     }
   ]
 }

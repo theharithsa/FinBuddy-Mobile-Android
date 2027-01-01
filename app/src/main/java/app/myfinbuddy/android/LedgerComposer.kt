@@ -87,8 +87,8 @@ private fun NumberPad(value: String, change: (String) -> Unit) {
 }
 
 @Composable
-fun ExpenseSheet(vm: BuddyModel) {
-    val row = vm.addExpense ?: return
+fun ExpenseSheet(vm: BuddyModel, initial: Rec? = vm.addExpense, dismiss: () -> Unit = { vm.addExpense = null }) {
+    val row = initial ?: return
     val editing = row.str("id").isNotEmpty() && row.str("frequency").isBlank()
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -123,7 +123,7 @@ fun ExpenseSheet(vm: BuddyModel) {
     fun close() {
         clearFile()
         cameraPath?.let { File(it).delete() }
-        vm.addExpense = null
+        dismiss()
     }
     fun scan(camera: Boolean, source: suspend () -> File) {
         scanning = true
