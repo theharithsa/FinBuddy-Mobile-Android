@@ -75,7 +75,8 @@
         "app",
         "gradle",
         "integration",
-        "tools/build-local.sh"
+        "tools/build-local.sh",
+        "tools/assistant"
       ],
       "entrypoints": [
         "app/src/main/java/app/myfinbuddy/android/MainActivity.kt",
@@ -89,14 +90,15 @@
         "app/src/main/AndroidManifest.xml",
         "app/src/main/java/app/myfinbuddy/android/DataContract.kt",
         "integration/api/src/android/routes.ts",
-        "skills/service-android/references/sms-import.md"
+        "skills/service-android/references/sms-import.md",
+        "tools/assistant/README.md"
       ],
       "testCommands": [
         "./gradlew :app:testDebugUnitTest :app:lintDebug :app:assembleDebug",
         "./gradlew -PfinbuddyEmulators=true :app:assembleDebug :app:assembleDebugAndroidTest :app:testDebugUnitTest"
       ],
       "continuation": "skills/service-android/continuation.md",
-      "lastReviewedRevision": "82abaebabb277a64697acb5883a1e0e2b1fb30b1"
+      "lastReviewedRevision": "918bc45749c629bd51c15a7290436c05b26a968c"
     }
   ]
 }

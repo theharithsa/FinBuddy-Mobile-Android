@@ -22,3 +22,7 @@ Use the [approved design review](../../design/Review.md), [walkthrough](../../de
 - Open **Money reports** from Home or More. Give each story the full screen, with controls inside the system bars. Offer swipe and button navigation and an accessible frequency menu when the monthly, quarterly and yearly tabs do not fit. Keep the chart and caption scrollable at large text sizes.
 - Compare in-progress periods over matched days. Label the current limits used in historical reports and distinguish holding balances from recorded cash flow. Chart bars, categories and peak days open the transactions behind those figures. Spending scenarios recalculate locally and never write to the ledger.
 - Use the active workspace’s read grants and respect the Home amount-visibility setting throughout the reader. Verify private, Personal and shared profiles with fictional records.
+
+## Ask FinBuddy
+
+Show the active workspace, month and amount visibility control on the [assistant screen](../../app/src/main/java/app/myfinbuddy/android/MoneyAssistantScreen.kt). Use the readable operations for examples. Keep the answer topic, period, source and breakdown together. Clear the full draft and answer on masking or workspace changes. Show suggestions in the ordinary expense editor and leave the save decision with the user.

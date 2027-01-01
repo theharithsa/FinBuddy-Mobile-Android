@@ -1,5 +1,13 @@
 # FinBuddy Android continuation
 
+## 1 January 2027 · Ask FinBuddy
+
+The local feature branch starts from Android `918bc45`. Open **Home → Ask FinBuddy** or **More → Ask FinBuddy**. The bundled [model and training guide](../../tools/assistant/README.md) covers eight read operations and expense category suggestions, including evidence from prior choices in the active profile. The model asset contains only synthetic training results. The user confirms edits through [the existing expense sheet](../../app/src/main/java/app/myfinbuddy/android/LedgerComposer.kt).
+
+[Verification](../../TESTING.md#on-device-assistant) covers independent question phrasing, withheld grants, profile changes, amount masking and explicit saving. Run the decoder on Android as well as the JVM. An early unescaped closing brace compiled on the desktop and failed on Android. Both delimiters are escaped now. No backend change, new permission, data migration, telemetry event or Play submission accompanies this work. The installed version identifiers still correspond to 1.5.0 build 9. Choose a new release version before a future store upload.
+
+## Previous work
+
 [Android landing page](https://github.com/theharithsa/FinBuddy-Mobile-Android/issues/27) For the Android landing page use only sample screens from the Play listing or review fixtures. Check for private data before publishing. Verify the six landscape and screenshot groups against the generated host page and hash each added PNG in the web integration lock. No Kotlin or Play release is needed for site-only changes. Check the merged revision against the deployed build before claiming publication.
 
 The [website tour](https://github.com/theharithsa/FinBuddy-Mobile-Android/issues/25) is published through [FinBuddy #296](https://github.com/theharithsa/finbuddy/issues/296). The host must pin the merged revision and recalculate both landing file digests. This update does not change the Play build, reviewer recordings, API or privacy notice.

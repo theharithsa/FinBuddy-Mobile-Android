@@ -25,3 +25,5 @@ The offline calendar test measures each selectable tile in the displayed month a
 Select the intended device with `ANDROID_SERIAL` when more than one is connected. The emulator variant app ID is `app.myfinbuddy.android.emulator` and its Firebase project is `demo-finbuddy`. Keep this build and its synthetic records isolated, then rebuild without the emulator flag for normal distribution. Both variants use the same Gradle output path.
 
 Record the version or source, command, environment and result. For a failing check, record the failure and any successful retry. Keep emulator behavior, Play-installed behavior and provider-side verification separately attributable to their evidence.
+
+Use the [on-device assistant checks](../../TESTING.md#on-device-assistant) for model, retrieval or editor changes. Exercise the checked-in model on both the JVM and Android. Include unseen questions, unknown prompts, filtered totals, absent tool grants and membership revocation. Rebuild and compare the [synthetic training output](../../tools/assistant/README.md) on model changes.

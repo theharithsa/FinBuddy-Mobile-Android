@@ -6,6 +6,20 @@ Use the checked-in Gradle wrapper with Android platform 37. Run `./gradlew :app:
 
 The 1.1.1 baseline had 21 JVM tests for decimal parsing, month-end bill dates, duplicate payment prevention, receipt recognition, planning maths, device-hour greetings, allowed Google photo URLs, restoring icon preferences, fixed colours and all 30 launcher names.
 
+## On-device assistant
+
+Run the Android JVM suite from the project root. [MoneyAssistantTest](app/src/test/java/app/myfinbuddy/android/MoneyAssistantTest.kt) decodes the packaged weights. It checks all eight examples, independent paraphrases, period and category retrieval, absent grants, linked payments, overdue bills, cash-flow arithmetic, custom category history, refusals and evidence-dependent sentences.
+
+On a dedicated emulator with the debug app and test APK installed, run the following command in airplane mode. Repeat in dark mode at 320 dp, 1.4 font scale and zero motion. [MoneyAssistantDeviceTest](app/src/androidTest/java/app/myfinbuddy/android/MoneyAssistantDeviceTest.kt) checks the Android decoder, hidden amounts, leaving the assistant, unsupported commands, category review and explicit saving. Android and desktop regex parsers differ, so keep the packaged decoder check. Wait for the Saved snackbar to clear before tapping controls near the bottom of a compact screen.
+
+```sh
+adb shell am instrument -w -e class app.myfinbuddy.android.MoneyAssistantDeviceTest app.myfinbuddy.android.test/androidx.test.runner.AndroidJUnitRunner
+```
+
+Use the isolated Firebase procedure below for [MoneyInsightsDeviceTest](app/src/androidTest/java/app/myfinbuddy/android/MoneyInsightsDeviceTest.kt) and [ProfileSwitchTest](app/src/androidTest/java/app/myfinbuddy/android/ProfileSwitchTest.kt). Verify the different private and Personal totals, a shared viewer’s permitted expenses and refused income query, and removal of the previous result when access is revoked. See [the training guide](tools/assistant/README.md) for model reproduction.
+
+On 1 January 2027 the development build passed 47 JVM tests and four assistant instrumentation cases offline on an API 37 emulator at 320 dp with dark mode, 1.4 font scale and animations disabled. Both lint variants reported zero errors and the existing Gradle wrapper update warning. The debug APK and minified unsigned bundle contained identical model bytes. Repeating training produced the same model digest. The local debug APK uses the sample and private workspaces. The separate demo-finbuddy emulator build passed all 25 device tests using fictional accounts against the isolated web backend from `ddb55d1`. The suite included private, Personal and shared grant transitions and the assistant. The temporary backend ran on Node 24 with Firebase CLI 15.37.0. Live Google authentication and physical-device performance were outside this verification.
+
 ## Isolated Android and Firebase tests
 
 Use a dedicated Android emulator with no active accounts in the test installation. The Android test build has a separate package, `app.myfinbuddy.android.emulator`. Its Firebase client targets `demo-finbuddy` on the local machine. The emulator build ignores any production `google-services.json` in the app directory. These tests create temporary example accounts and financial records.

@@ -137,6 +137,15 @@ class MoneyInsightsDeviceTest {
             waitForText("Total spent")
         }
 
+        fun verifyAssistant(total: String, forbidden: String) {
+            rule.onNodeWithText("Ask FinBuddy").performScrollTo().performClick()
+            rule.onNodeWithText("Where did I spend the most?").performScrollTo().performClick()
+            waitForText("Total spent")
+            rule.onAllNodesWithText(total).onFirst().performScrollTo().assertIsDisplayed()
+            rule.onNodeWithText(forbidden).assertDoesNotExist()
+            rule.onNodeWithContentDescription("Back").performClick()
+        }
+
         fun openCalendar(amount: String) {
             rule.onNodeWithText("Expenses").performClick()
             rule.onNodeWithContentDescription("Calendar").performClick()
@@ -163,6 +172,7 @@ class MoneyInsightsDeviceTest {
             save("budgets", mapOf("category" to "Shopping", "limit" to 1_000.0))
             save("holdings", mapOf("name" to "Private savings", "kind" to "Savings", "asOf" to today, "amountPaise" to 52_000L))
 
+            verifyAssistant("₹530", "₹840")
             openCalendar("₹530")
             rule.onNodeWithText("2 expenses").performScrollTo().assertIsDisplayed()
             calendarExpense("Private groceries")
@@ -197,6 +207,7 @@ class MoneyInsightsDeviceTest {
                 assertTrue(vm.rows("expenses").isEmpty())
             }
             save("expenses", mapOf("description" to "Cloud groceries", "category" to "Shopping", "date" to today, "amount" to 840.0))
+            verifyAssistant("₹840", "₹530")
             openCalendar("₹840")
             calendarExpense("Cloud groceries")
             rule.onNodeWithText("Private groceries").assertDoesNotExist()
@@ -211,6 +222,7 @@ class MoneyInsightsDeviceTest {
             rule.runOnIdle { vm.exit() }
             rule.onNodeWithText("Use on this device").performScrollTo().performClick()
             ready()
+            verifyAssistant("₹530", "₹840")
             openCalendar("₹530")
             calendarExpense("Private groceries")
             rule.onNodeWithText("Cloud groceries").assertDoesNotExist()

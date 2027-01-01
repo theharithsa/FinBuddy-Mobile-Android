@@ -99,6 +99,15 @@ class ProfileSwitchTest {
             rule.onNodeWithContentDescription("Add expense").assertDoesNotExist()
             rule.onNodeWithText("Personal fruit").assertDoesNotExist()
             rule.onNodeWithText("More").performClick()
+            rule.onNodeWithText("Ask FinBuddy").performScrollTo().performClick()
+            rule.onNodeWithText("What are my savings?").assertDoesNotExist()
+            rule.onNode(hasSetTextAction()).performTextInput("income")
+            rule.onNodeWithContentDescription("Ask FinBuddy now").performClick()
+            rule.waitUntil(10_000) { rule.onAllNodesWithText("Unavailable in this profile").fetchSemanticsNodes().isNotEmpty() }
+            rule.onNodeWithText("Where did I spend the most?").performScrollTo().performClick()
+            rule.waitUntil(10_000) { rule.onAllNodesWithText("₹123").fetchSemanticsNodes().isNotEmpty() }
+            rule.onNodeWithText("₹39").assertDoesNotExist()
+            rule.onNodeWithContentDescription("Back").performClick()
             rule.onNodeWithText("Money reports").performScrollTo().performClick()
             rule.waitUntil(10_000) { rule.onAllNodesWithText("Total spent").fetchSemanticsNodes().isNotEmpty() }
             rule.onNodeWithContentDescription("Insight 1 of 3").assertExists()
@@ -130,6 +139,9 @@ class ProfileSwitchTest {
             rule.runOnIdle { vm.refreshProfiles() }
             settled()
             rule.onNodeWithContentDescription("Add expense").assertExists()
+            rule.onNodeWithText("Ask FinBuddy").performScrollTo().performClick()
+            rule.onNodeWithText("Where did I spend the most?").performScrollTo().performClick()
+            rule.waitUntil(10_000) { rule.onAllNodesWithText("₹123").fetchSemanticsNodes().isNotEmpty() }
             rule.runOnIdle {
                 assertTrue(vm.canWrite("expenses"))
                 assertFalse(vm.canWrite("income"))
@@ -144,6 +156,8 @@ class ProfileSwitchTest {
                 assertEquals("Personal fruit",vm.rows("expenses").single().str("description"))
                 assertTrue(vm.rows("profiles").isEmpty())
             }
+            rule.onNodeWithText("₹123").assertDoesNotExist()
+            rule.onNodeWithText("Total spent").assertDoesNotExist()
             verifyIcon(vm.palette)
         } finally {
             rule.runOnIdle { if (!vm.busy) vm.exit() }

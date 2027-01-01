@@ -4,6 +4,16 @@
 
 FinBuddy is a Kotlin and Jetpack Compose app for Android 8.0 and later. The maintainer's 1.1.0 walkthrough in `artifacts/FinBuddy-1.1.0-Walkthrough.mp4` shows an Android emulator opening a test account, switching from Personal to a shared household and managing profiles. The name and records are fictional. The recording uses a simulated network delay and the initials fallback for an account without a photo.
 
+## Ask FinBuddy · Android development build
+
+Open **Ask FinBuddy** on Home or under More. Select a question or type one in English. The assistant uses the profile shown at the top. Try “How much did I spend on groceries last month?”, “Which bills are due?” or “Am I over budget?”. Tap the source button to check the original records.
+
+* Spending uses the selected month unless you ask for this month or last month. Search terms match categories first, then words in expense notes. Bills include earlier unpaid occurrences. The budget view uses current limits and spending in those categories.
+* “What are my savings?” shows recorded holdings by type. “How much did I save?” shows income less spending. “What’s left after bills?” also subtracts unpaid bills.
+* Ask “Which expenses need a category?” to find expenses under Other or without a specific category. If you have edit access, tap an expense, review the suggestion under Note and choose **Save changes**. Suggestions also work when adding an expense under **+ Note & details**. Choosing a hint changes only the draft.
+
+A bundled [FinBuddy language model](tools/assistant/README.md) runs locally in private, sample and signed-in workspaces. It was trained on fictional examples. The assistant reads the records already loaded for this profile. Use **More → Refresh workspace** for newer cloud edits. Hiding amounts, leaving the assistant or changing profiles clears your question and answer. Questions cannot make payments or change records. Check the topic, period and breakdown if a question is misunderstood.
+
 ## Category icons and SMS expense import
 
 The category picker, expense history, Home, recurring templates and budgets share the same category icons. The Categories screen shows all nine standard designs and preserves saved custom labels and icon choices.

@@ -263,6 +263,12 @@ fun ExpenseSheet(vm: BuddyModel) {
                     category = it; categoryTouched = true
                 }
                 Field("Note", note, { note = it.take(1000) })
+                if (!locked && !vm.masked && note.isNotBlank() && vm.canWrite("expenses")) {
+                    ExpenseSuggestion(vm, note, row.str("id"), category) {
+                        category = it
+                        categoryTouched = true
+                    }
+                }
                 LedgerDate("Date", date, vm.today) { date = it; dateTouched = true; needDate = false }
                 if (addMethod) {
                     Field("New payment app", method, { method = it.take(80) })
