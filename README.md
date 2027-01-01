@@ -4,6 +4,34 @@
 
 FinBuddy is a Kotlin and Jetpack Compose app for Android 8.0 and later. The maintainer's 1.1.0 walkthrough in `artifacts/FinBuddy-1.1.0-Walkthrough.mp4` shows an Android emulator opening a test account, switching from Personal to a shared household and managing profiles. The name and records are fictional. The recording uses a simulated network delay and the initials fallback for an account without a photo.
 
+## Ask FinBuddy · Android 1.6.0
+
+From Home or More, choose **Ask FinBuddy**. Check the profile at the top. Type in English or tap a question. Choose **All prompts** or use the grid beside the empty input to see the questions available in this profile. A question runs immediately. Under **Prepare a record**, choosing an example fills in a message you can edit before sending. The built-in tools work in Private offline, the sample household, Personal and shared profiles with the relevant permissions.
+
+| Try this | Then try |
+| --- | --- |
+| How much did I spend on groceries? | What about last month? → Compare |
+| Where did I spend the most? | Set a budget of ₹9,000 for that category |
+| I spent ₹240 on lunch via UPI yesterday | Make it ₹260 → Review expense |
+| Add monthly water bill ₹350 | Tomorrow → Review bill |
+| Mark rent as paid | Link the expense you already recorded or record one |
+| Record ₹5,000 income from tutoring | Review income |
+| Add savings ₹10,000 for holiday fund | Review holding |
+| Categorise dentist as Healthcare | Review category |
+| What if I spend ₹500? | Inspect the calculation without changing your records |
+
+**Review every change.** You can correct the draft, discard it or open the regular editor. Check the destination, amount, date and other fields before tapping Save or confirming a bill entry. An expense defaults to today and Cash when those details are omitted. Use a single positive INR amount, with up to two decimal places. For dates, try today, yesterday, tomorrow for bills, or YYYY-MM-DD. A chat message alone cannot commit an edit. FinBuddy records payments you have made. It cannot pay a bill, transfer money or delete a record by prompt.
+
+**Check the evidence.** Spending uses the selected month by default. A search checks categories first, then expense notes. Compare uses matching days this month and last month. Budgets use current limits. Bills include earlier unpaid occurrences. “What are my savings?” shows the latest holdings. “How much did I save?” subtracts spending from income. “What’s left after bills?” also deducts unpaid bills. Open the source to inspect the originals. Use **More → Refresh workspace** for recent cloud edits.
+
+While the squirrel is thinking, **Stop reply** returns your question to the input for editing.
+
+**Chat on this device.** For open-ended questions such as “What is an emergency fund?” and “When would I use it?”, choose **Free-form chat → Download 347 MB**. On supported 64-bit devices with about 4 GB RAM or more, this downloads an optional model from Hugging Face. Keep the assistant open until it finishes. After that it runs offline. Choose **Chat ready → Remove model** to free storage. Generated suggestions can be wrong. Check the separate figures and sources.
+
+**Review a draft.** A message labelled **Draft · Not saved** shows the profile and proposed change. Check the amount, category and any warnings. Send a corrected amount or choose **Discard draft** to start over. Review opens the regular editor. Only its final confirmation saves the entry. Recording a payment in FinBuddy never sends money.
+
+The [FinBuddy model and chat guide](tools/assistant/README.md) explains the two models. The app keeps a temporary thread of up to eight exchanges. Clear chat, leave the assistant, hide amounts or switch profiles to clear it. A changed ledger snapshot also resets the thread. Chats are excluded from sync and training. Confirmed entries follow the usual storage and sharing rules for that profile. Use **Which expenses need a category?** to review unclassified purchases. The expense editor also offers local suggestions from your note and matching history.
+
 ## Category icons and SMS expense import
 
 The category picker, expense history, Home, recurring templates and budgets share the same category icons. The Categories screen shows all nine standard designs and preserves saved custom labels and icon choices.
@@ -91,7 +119,7 @@ The 1.1.1 build passed 21 JVM tests and 14 Android tests. An offline upgrade fro
 
 ## Pull requests
 
-Update the relevant project skill or its guidance in each PR. GitHub requires **FinBuddy skills**, **FinBuddy Android** and **GitGuardian Security Checks** to pass against the current `main`. The Android job runs JVM tests, debug and release lint, and debug APK and release bundle builds. [Project skills](skills/README.md) · [FinBuddy Android project](https://github.com/users/theharithsa/projects/7)
+Update the relevant project skill or its guidance in each PR. GitHub requires **FinBuddy skills**, the five Android jobs, **FinBuddy Android** and **GitGuardian Security Checks** to pass against the current `main`. The Android jobs run JVM tests, emulator journeys, debug and release lint, and debug APK and release bundle builds. [Project skills](skills/README.md) · [FinBuddy Android project](https://github.com/users/theharithsa/projects/7)
 
 ## Design sources
 

@@ -99,6 +99,25 @@ class ProfileSwitchTest {
             rule.onNodeWithContentDescription("Add expense").assertDoesNotExist()
             rule.onNodeWithText("Personal fruit").assertDoesNotExist()
             rule.onNodeWithText("More").performClick()
+            rule.onNodeWithText("Ask FinBuddy").performScrollTo().performClick()
+            rule.onNodeWithText("What are my savings?").assertDoesNotExist()
+            rule.onNodeWithText("Prepare a record").assertDoesNotExist()
+            rule.onNode(hasSetTextAction()).performTextInput("Add 500 for lunch")
+            rule.onNode(hasSetTextAction()).performImeAction()
+            rule.waitUntil(10_000) {
+                rule.onAllNodesWithText("You don’t have edit access for this action in this profile.").fetchSemanticsNodes().isNotEmpty()
+            }
+            rule.onNodeWithText("Review expense").assertDoesNotExist()
+            rule.onNode(hasSetTextAction()).performTextInput("income")
+            rule.onNode(hasSetTextAction()).performImeAction()
+            rule.waitUntil(10_000) { rule.onAllNodesWithText("Unavailable in this profile").fetchSemanticsNodes().isNotEmpty() }
+            rule.onNodeWithContentDescription("Open prompts").performClick()
+            rule.onNodeWithText("Prepare a record").assertDoesNotExist()
+            rule.onNodeWithText("What are my savings?").assertDoesNotExist()
+            rule.onNodeWithText("Where did I spend the most?").performScrollTo().performClick()
+            rule.waitUntil(10_000) { rule.onAllNodesWithText("₹123").fetchSemanticsNodes().isNotEmpty() }
+            rule.onNodeWithText("₹39").assertDoesNotExist()
+            rule.onNodeWithContentDescription("Back").performClick()
             rule.onNodeWithText("Money reports").performScrollTo().performClick()
             rule.waitUntil(10_000) { rule.onAllNodesWithText("Total spent").fetchSemanticsNodes().isNotEmpty() }
             rule.onNodeWithContentDescription("Insight 1 of 3").assertExists()
@@ -130,11 +149,18 @@ class ProfileSwitchTest {
             rule.runOnIdle { vm.refreshProfiles() }
             settled()
             rule.onNodeWithContentDescription("Add expense").assertExists()
+            rule.onNodeWithText("Ask FinBuddy").performScrollTo().performClick()
+            rule.onNodeWithText("Where did I spend the most?").performScrollTo().performClick()
+            rule.waitUntil(10_000) { rule.onAllNodesWithText("₹123").fetchSemanticsNodes().isNotEmpty() }
             rule.runOnIdle {
                 assertTrue(vm.canWrite("expenses"))
                 assertFalse(vm.canWrite("income"))
-                vm.addExpense = mapOf("description" to "Private draft")
             }
+            rule.onNode(hasSetTextAction()).performTextInput("Add 500 for Private draft")
+            rule.onNode(hasSetTextAction()).performImeAction()
+            rule.waitUntil(10_000) { rule.onAllNodesWithText("Review expense").fetchSemanticsNodes().isNotEmpty() }
+            rule.onNodeWithText("Review expense").performScrollTo().performClick()
+            rule.onNodeWithText("Save expense").assertExists()
             runBlocking { owner.json("DELETE", "$team/members/$uid") }
             rule.runOnIdle { vm.refreshProfiles() }
             settled()
@@ -144,6 +170,10 @@ class ProfileSwitchTest {
                 assertEquals("Personal fruit",vm.rows("expenses").single().str("description"))
                 assertTrue(vm.rows("profiles").isEmpty())
             }
+            rule.onNodeWithText("₹123").assertDoesNotExist()
+            rule.onNodeWithText("Total spent").assertDoesNotExist()
+            rule.onNodeWithText("Private draft").assertDoesNotExist()
+            rule.onNodeWithText("Save expense").assertDoesNotExist()
             verifyIcon(vm.palette)
         } finally {
             rule.runOnIdle { if (!vm.busy) vm.exit() }

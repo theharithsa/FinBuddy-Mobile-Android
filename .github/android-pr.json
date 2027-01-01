@@ -22,6 +22,12 @@
     "denied-or-invalid": "app.myfinbuddy.android.SmsDeviceTest#missingPermissionPausesAndPreservesTheSelectedLedger",
     "offline-recovery": "app.myfinbuddy.android.WorkspaceTest#encryptedWorkspaceReopensWithAttachment",
     "sample-create-expense": "app.myfinbuddy.android.WorkspaceTest#animatedExpenseEntryChangesBalance",
-    "calendar-and-reports": "app.myfinbuddy.android.MoneyInsightsDeviceTest#sampleCalendarAndReportsWorkOffline"
+    "calendar-and-reports": "app.myfinbuddy.android.MoneyInsightsDeviceTest#sampleCalendarAndReportsWorkOffline",
+    "offline-assistant": "app.myfinbuddy.android.MoneyAssistantDeviceTest#asksOfflineAndClearsWhenHidden",
+    "suggest-category": "app.myfinbuddy.android.MoneyAssistantDeviceTest#suggestionsAreDraftsUntilExplicitlySaved",
+    "conversation-actions": "app.myfinbuddy.android.ConversationDeviceTest#followUpCorrectionCancellationAndFreshBalances",
+    "agent-permissions": "app.myfinbuddy.android.MoneyAssistantDeviceTest#assistantDoesNotRequestBackgroundModelDelivery",
+    "agent-prompt-library": "app.myfinbuddy.android.ConversationDeviceTest#libraryPrefillsButNeverSendsAWriteAndLeavesNoHiddenDraft",
+    "household-drafts": "app.myfinbuddy.android.ConversationDeviceTest#householdAndPlanningEditsUseNativeConfirmation"
   }
 }

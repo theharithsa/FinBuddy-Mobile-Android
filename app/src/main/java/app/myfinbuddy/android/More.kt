@@ -31,6 +31,7 @@ import androidx.compose.ui.unit.*
                 if (vm.demo) "Changes reset when you leave" else "Private offline mode") {vm.go("settings")}
             if(vm.local && googleAvailable) OfflineSignIn(vm)
             Section("Money tools")
+            AssistantEntry(vm)
             if(vm.hasMoneyReports())Item("Sparkles","Money reports","Monthly, quarterly and yearly",tone="purple"){vm.go("reports")}
             if(vm.canRead("goals"))Item("Target","FinVision","Goals and forecasts"){vm.go("vision")}
             if(vm.canRead("income"))Item("Wallet","Income","Money received",tone="mint"){vm.go("income")}

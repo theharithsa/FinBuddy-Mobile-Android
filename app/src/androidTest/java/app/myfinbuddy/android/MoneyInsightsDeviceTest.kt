@@ -137,6 +137,34 @@ class MoneyInsightsDeviceTest {
             waitForText("Total spent")
         }
 
+        fun saveGroceries(amount: Int, note: String) {
+            rule.onNodeWithText("Ask FinBuddy").performScrollTo().performClick()
+            rule.onNode(hasSetTextAction()).performTextInput("Add $amount for $note")
+            rule.onNodeWithContentDescription("Ask FinBuddy now").performClick()
+            waitForText("Review expense")
+            rule.onNodeWithText("Review expense").performScrollTo().performClick()
+            rule.runOnIdle { assertTrue(vm.rows("expenses").isEmpty()) }
+            rule.onNodeWithText("Save expense").performScrollTo().performClick()
+            ready()
+            rule.runOnIdle {
+                assertNull(vm.problem)
+                val item = vm.rows("expenses").single()
+                assertEquals(note, item.str("description"))
+                assertEquals(amount * 100L, item.expensePaise)
+                assertEquals("Shopping", item.str("category"))
+            }
+            rule.onNodeWithContentDescription("Back").performClick()
+        }
+
+        fun verifyAssistant(total: String, forbidden: String) {
+            rule.onNodeWithText("Ask FinBuddy").performScrollTo().performClick()
+            rule.onNodeWithText("Where did I spend the most?").performScrollTo().performClick()
+            waitForText("Total spent")
+            rule.onAllNodesWithText(total).onFirst().performScrollTo().assertIsDisplayed()
+            rule.onNodeWithText(forbidden).assertDoesNotExist()
+            rule.onNodeWithContentDescription("Back").performClick()
+        }
+
         fun openCalendar(amount: String) {
             rule.onNodeWithText("Expenses").performClick()
             rule.onNodeWithContentDescription("Calendar").performClick()
@@ -155,7 +183,7 @@ class MoneyInsightsDeviceTest {
             ready()
             val today = vm.today.toString()
             val priorMonth = YearMonth.from(vm.today).minusMonths(1)
-            save("expenses", mapOf("description" to "Private groceries", "category" to "Shopping", "date" to today, "amount" to 450.0))
+            saveGroceries(450, "Private groceries")
             save("expenses", mapOf("description" to "Private ride", "category" to "Transportation", "date" to today, "amount" to 80.0))
             save("expenses", mapOf("description" to "Earlier groceries", "category" to "Shopping",
                 "date" to priorMonth.atDay(4).toString(), "amount" to 75.0))
@@ -163,6 +191,7 @@ class MoneyInsightsDeviceTest {
             save("budgets", mapOf("category" to "Shopping", "limit" to 1_000.0))
             save("holdings", mapOf("name" to "Private savings", "kind" to "Savings", "asOf" to today, "amountPaise" to 52_000L))
 
+            verifyAssistant("₹530", "₹840")
             openCalendar("₹530")
             rule.onNodeWithText("2 expenses").performScrollTo().assertIsDisplayed()
             calendarExpense("Private groceries")
@@ -196,7 +225,8 @@ class MoneyInsightsDeviceTest {
                 assertTrue(vm.problem, vm.cloud && !vm.local)
                 assertTrue(vm.rows("expenses").isEmpty())
             }
-            save("expenses", mapOf("description" to "Cloud groceries", "category" to "Shopping", "date" to today, "amount" to 840.0))
+            saveGroceries(840, "Cloud groceries")
+            verifyAssistant("₹840", "₹530")
             openCalendar("₹840")
             calendarExpense("Cloud groceries")
             rule.onNodeWithText("Private groceries").assertDoesNotExist()
@@ -211,6 +241,7 @@ class MoneyInsightsDeviceTest {
             rule.runOnIdle { vm.exit() }
             rule.onNodeWithText("Use on this device").performScrollTo().performClick()
             ready()
+            verifyAssistant("₹530", "₹840")
             openCalendar("₹530")
             calendarExpense("Private groceries")
             rule.onNodeWithText("Cloud groceries").assertDoesNotExist()

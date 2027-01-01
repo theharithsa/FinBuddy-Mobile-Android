@@ -1,5 +1,29 @@
 # FinBuddy Android continuation
 
+## 1 January 2027 · Ask FinBuddy 1.6.0 build 10
+
+This is a candidate for Internal testing and Closed testing – Alpha. Production stays on 1.5.0 build 9. Keep the internal QA list, Alpha group and regions intact. Check Play Console and the maintainer’s local Play-1.6.0 record for the actual upload, review and availability. The Android privacy source includes the optional model download. Check the host pin before a future public rollout.
+
+In Home or More, open **Ask FinBuddy**. The [squirrel](../../app/src/main/java/app/myfinbuddy/android/AssistantMark.kt) reuses the existing app mark. It moves while the reply is pending and settles when the answer arrives. **Stop reply** restores the question. The [prompt library](../../app/src/main/java/app/myfinbuddy/android/AssistantExamples.kt) shows permitted questions and editable starters. Only the current draft can open the ordinary confirmation editor.
+
+Run the [agent checks](../../TESTING.md#agent-screen-and-test-track-upgrade) on the actual candidate. The initial signed comparison detected an unused AI Pack permission. The manifest now excludes its foreground service and data sync grant. Verify the final signed APK and exercise the download, offline model and minified follow-up again for each runtime update.
+
+## 1 January 2027 · Open conversation and reviewed changes
+
+Based on Android e290aeb. Open **Ask FinBuddy** from Home or More. Ledger questions, comparisons, what-if purchases and seven kinds of [proposals](../../app/src/main/java/app/myfinbuddy/android/MoneyActions.kt) work with the bundled model. Free-form chat uses the optional 347 MB [Qwen3 download and CPU runtime](../../tools/assistant/README.md). Only editor confirmation changes a record. The assistant cannot access a bank or move funds.
+
+[Verification](../../TESTING.md#conversation-and-reviewed-actions) covers 56 JVM tests, 29 isolated device cases, eight offline compact-screen checks and the minified package. The original release build lost a native sampler getter during shrinking. [Keep the LiteRT-LM accessors](../../app/assistant-rules.pro) and recheck native replies on upgrades. Synthetic screenshots and a walkthrough are under the maintainer’s ignored artifacts/FinBuddy-Chat folder. The local debug APK SHA-256 is 01b2fee285f2edadc14a18ab14433d552d1db5970f5c2b24d0980c81d4dfe8e7. It has no production Firebase configuration. Do not replace a Play installation with this APK.
+
+No new Android permission, backend schema or hosted release. The Android [privacy paragraph](../../integration/site/android-privacy.json) is prepared in the repository. The main website still needs the reviewed Android pin before publication. A Play release would also need a new version code, the usual production configuration, signing and device checks. Current build identifiers remain 1.5.0 build 9.
+
+## 1 January 2027 · Ask FinBuddy
+
+The local feature branch starts from Android `918bc45`. Open **Home → Ask FinBuddy** or **More → Ask FinBuddy**. The bundled [model and training guide](../../tools/assistant/README.md) covers eight read operations and expense category suggestions, including evidence from prior choices in the active profile. The model asset contains only synthetic training results. The user confirms edits through [the existing expense sheet](../../app/src/main/java/app/myfinbuddy/android/LedgerComposer.kt).
+
+[Verification](../../TESTING.md#on-device-assistant) covers independent question phrasing, withheld grants, profile changes, amount masking and explicit saving. Run the decoder on Android as well as the JVM. An early unescaped closing brace compiled on the desktop and failed on Android. Both delimiters are escaped now. No backend change, new permission, data migration, telemetry event or Play submission accompanies this work. The installed version identifiers still correspond to 1.5.0 build 9. Choose a new release version before a future store upload.
+
+## Previous work
+
 [Android landing page](https://github.com/theharithsa/FinBuddy-Mobile-Android/issues/27) For the Android landing page use only sample screens from the Play listing or review fixtures. Check for private data before publishing. Verify the six landscape and screenshot groups against the generated host page and hash each added PNG in the web integration lock. No Kotlin or Play release is needed for site-only changes. Check the merged revision against the deployed build before claiming publication.
 
 The [website tour](https://github.com/theharithsa/FinBuddy-Mobile-Android/issues/25) is published through [FinBuddy #296](https://github.com/theharithsa/finbuddy/issues/296). The host must pin the merged revision and recalculate both landing file digests. This update does not change the Play build, reviewer recordings, API or privacy notice.

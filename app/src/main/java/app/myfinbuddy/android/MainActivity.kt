@@ -156,7 +156,7 @@ private val symbols=listOf("House","ReceiptText","Plus","Landmark","LayoutDashbo
     BackHandler(enabled=vm.dest !in listOf("home","welcome","start","retry") && vm.addExpense==null){vm.back()}
     var calendarOpen by rememberSaveable(vm.dest) { mutableStateOf(false) }
     val reportOpen = vm.dest == "reports"
-    Scaffold(bottomBar={if(vm.loaded && !reportOpen && !calendarOpen) Dock(vm)},snackbarHost={SnackbarHost(snacks)}) {pad->
+    Scaffold(bottomBar={if(vm.loaded && !reportOpen && !calendarOpen && vm.dest != "assistant") Dock(vm)},snackbarHost={SnackbarHost(snacks, if (vm.dest == "assistant") Modifier.padding(bottom = 84.dp) else Modifier)}) {pad->
         // Report artwork extends behind the system bars. The reader insets its own controls.
         val insets = if (reportOpen) Modifier else Modifier.padding(pad).consumeWindowInsets(pad)
         Box(Modifier.fillMaxSize().then(insets).imePadding(),contentAlignment=Alignment.TopCenter) {
@@ -184,6 +184,7 @@ private val symbols=listOf("House","ReceiptText","Plus","Landmark","LayoutDashbo
                     !vm.loaded->Unit
                     dest=="home"->Home(vm)
                     dest=="reports"->MoneyReportsScreen(vm)
+                    dest=="assistant"->MoneyAssistantScreen(vm)
                     dest=="expenses"->LedgerExpenses(vm, calendarOpen) { calendarOpen = it }
                     dest=="income"->LedgerIncome(vm)
                     dest=="bills"->LedgerBills(vm)
